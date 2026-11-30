@@ -22,7 +22,7 @@ in the kit, so the instructions shrink to a few lines.
   danger, and its reviewer and assignee steps are best effort; host memory
   holds pointers only; uploads are copied by Copies; a thread is resolved
   only after its close is pushed and reported; and what the coordinator
-  does when it starts a thread and relays a close.
+  does when it starts a thread and relays a close and its questions.
 - Developers: a prefix the developer's instructions to the host name wins
   over the branch, and a host's own prefix, such as `claude/`, or a
   detached checkout gives none.
@@ -33,7 +33,10 @@ in the kit, so the instructions shrink to a few lines.
   name.
 - `session-close` puts the host's required lines first in a pull request
   body and resolves a thread only after its report.
-- `README.md` gives the short Project instructions to paste.
+- `README.md` gives the short Project instructions to paste. They carry
+  the coordinator's rules inline, because the coordinator may not read the
+  repository, and the permission to push and merge, which only the owner
+  can grant.
 
 A repository that updates adds `- **Title prefix:** <ACRONYM>` as the last
 line of its Session Settings: the acronym it already uses for titles, or

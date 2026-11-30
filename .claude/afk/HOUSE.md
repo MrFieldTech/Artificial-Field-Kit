@@ -234,12 +234,16 @@ so do these:
 - **Resolving.** A thread is resolved only after its close is pushed and
   its report posted. A temporary session that opened no task is resolved
   once its answer is given.
-- **The coordinator.** Starts each repository thread with a task slug, or
-  `temp` for a question, at the top of its opening request, so the thread
-  never has to guess which task is meant. When a thread closes, it relays
-  the close by quoting the report's `Task:`, `Branch:` and `Parked:` lines
-  as they are, and relays every open question the thread raised in full,
-  never shortened, because the owner answers them from the project's chat.
+- **The coordinator.** May have no copy of the repository, so its rules
+  travel in the Project instructions, by the kit's `README.md`, and are
+  repeated here so a thread knows what to expect. It starts each repository
+  thread with a task slug, or `temp` for a question, at the top of its
+  opening request, and titles it by Titles above, which the thread corrects
+  from its Title prefix. It relays a close by quoting the report's
+  `Task:`, `Branch:` and `Parked:` lines as they are, and every open
+  question a thread raises in full, never shortened, with the owner's
+  answers carried back to the thread. A thread asks its questions in its
+  own replies, so the owner may answer there or in the project's chat.
 
 ## Developers
 

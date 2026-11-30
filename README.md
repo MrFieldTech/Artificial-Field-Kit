@@ -245,13 +245,14 @@ Project whose repositories all use the kit needs only this in its
 instructions, with your own developer prefix in place of `<PREFIX>`:
 
 ```text
-Each repository here uses Artificial Field Kit: follow its CLAUDE.md, and its house rules under Project threads, in every thread and in the coordinator. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch.
+Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it.
 ```
 
-The last sentence stays in the instructions rather than the kit, because a
-host's permission checks take a grant only from you, never from a file in
-the repository. The kit still merges into the default branch only when you
-ask in the thread.
+Two parts stay in the instructions rather than only in the kit. The
+permission sentence, because a host's permission checks take a grant only
+from you, never from a file in the repository. And the coordinator's part,
+because the coordinator may have no copy of the repository to read. The kit
+still merges into the default branch only when you ask in the thread.
 
 ## Update
 
