@@ -150,6 +150,23 @@ documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
 
+### Refresh The Mirrored Design Skills
+
+DROPPED | GRM / MRFIELDTECH | 261130 235702
+HOLDING | GRM / MRFIELDTECH | 261130 235542
+
+**Slug:** `emil-skills-refresh`
+**Status:** DONE
+**Opened:** 2026-11-30
+**Closed:** 2026-11-30
+
+**Why.** MrFieldTech, 2026-11-30, in `project-threads`: `bash refresh.sh
+--check` reported `emilkowalski-skills f7ce8c0..cdc447a available`, and
+MrFieldTech chose to update now, as a release of its own.
+
+**Done.** Release 2.6.0 in `7e22222..0e41495`: the mirror at `cdc447a`, with
+the new `ask-emil` skill.
+
 ### Move The Project Thread Rules Into The Kit
 
 DROPPED | GRM / MRFIELDTECH | 261130 235243

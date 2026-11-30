@@ -4,6 +4,24 @@ Every change to a kit-owned file is a release, recorded here with the version
 `VERSION` carries. A project's `/session-open` reports when a newer release
 exists, and the project takes it by `afk.sh update` when its owner asks.
 
+## 2.6.0
+
+The mirror of emilkowalski/skills is refreshed from upstream, `f7ce8c0` to
+`cdc447a`.
+
+- A new skill, `ask-emil`, finds the right one of the other skills for a
+  situation, and installs in every repository with them.
+- Fixes to wrong APIs and to contradictions between the skills, across
+  nearly every skill, and a recommendation of Base UI's Drawer for drawers
+  and bottom sheets.
+- Upstream now packages the skills as a Claude Code plugin. The mirror
+  carries its `.claude-plugin/` folder, which no install copies.
+
+A repository that updates takes the new and changed skills with the
+update and does nothing more, unless it has a skill of its own named
+`ask-emil`, which stops the update as a clash, by Mirrored skills in
+`HOUSE.md`.
+
 ## 2.5.0
 
 The rules a Claude Code Project's instructions carried for its threads are
