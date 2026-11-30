@@ -55,6 +55,65 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Move The Project Thread Rules Into The Kit
+
+HOLDING | GRM / MRFIELDTECH | 261130 234116
+
+**Slug:** `project-threads`
+**Status:** ACTIVE
+**Opened:** 2026-11-30
+
+**Why.** MrFieldTech, 2026-11-30, in a Claude Code Project thread: every
+future Claude Code Project, thread and session will be attached to a
+repository that uses the kit, so the rules now carried in each Project's
+instructions should live in the kit, leaving only a short pointer there.
+
+**What was asked.** Release the next minor version, with a `CHANGELOG.md`
+entry and `check.sh` passing, that puts in `HOUSE.md` and the skills:
+
+1. Skills that cannot be invoked. When `session-open` or `session-close`
+   cannot run as a command, as in a Project thread, read its `SKILL.md`
+   and follow it. A thread's opening request counts as `/session-open`
+   with the slug it names, and a question that changes nothing counts as
+   `temp`.
+2. Project threads, a new `HOUSE.md` section: push `task/` branches and
+   never the branch the host assigned; take the developer prefix from the
+   Project instructions when the assigned branch has a host prefix such as
+   `claude/`; the house format wins over the host's reply rules, and the
+   fenced report blocks are posted unchanged; in a pull request body the
+   host's required lines go first, then Summary, Evidence and Merge
+   danger, and the host's reviewer and assignee steps are best effort and
+   never replace the kit's own merge; host memory holds pointers only;
+   uploads to the host's folder are copied by Copies; a thread is resolved
+   only after its close is pushed and reported.
+3. The coordinator: start each repository thread with a task slug or
+   `temp`; relay a close by quoting its Task, Branch and Parked lines, and
+   relay open questions in full.
+4. A title standard, `[PREFIX] Short Title`, with a new Session Settings
+   key, Title prefix, holding the repository's acronym. `session-open`
+   sets the title at open, and it changes when the task changes.
+5. Name what a repository does after updating, including adding the Title
+   prefix key.
+
+The Project instructions in use on 2026-11-30 add: merge pull requests a
+thread opened into the integration branch, never into the default branch
+unless the owner asks in that thread, and use `GRM` as the developer
+prefix.
+
+**Decisions made.**
+
+- MrFieldTech, 2026-11-30: titles are Title Case words with spaces, as in
+  `[EXP] Project Repo Practices`, which the current Project instructions
+  say; the older brief's "Pascal Case" used the same spaced example.
+- MrFieldTech, 2026-11-30: the developer prefix itself is the developer's,
+  not the kit's, so the kit says it comes from the Project instructions and
+  never names one.
+- The request settles every branch of the design, so no grilling round
+  was asked.
+
+**Stopping point.** Claimed. First step: write the Project threads section
+in `HOUSE.md`.
+
 ### Review The Mirrored Cybersecurity Skills
 
 **Slug:** `security-skill-review`
