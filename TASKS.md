@@ -111,8 +111,14 @@ prefix.
 - The request settles every branch of the design, so no grilling round
   was asked.
 
-**Stopping point.** Claimed. First step: write the Project threads section
-in `HOUSE.md`.
+**Unverified.** Whether a Claude Code Project's coordinator loads a
+repository's `CLAUDE.md` and so reads Project threads itself; the pointer
+in `README.md` names the section for it in case it does not. Whether a
+thread session can set its own title from the kit's instruction.
+
+**Stopping point.** Release 2.5.0 written and `bash check.sh` passing at
+commit `d118d5d`. The work is done; next step: `/session-close`, which marks
+it `DONE` and merges it into `preview`.
 
 ### Review The Mirrored Cybersecurity Skills
 
