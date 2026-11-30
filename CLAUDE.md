@@ -34,6 +34,7 @@ here, never in a kit-owned file.
 - **Secrets checks:** none
 - **State file format:** kit templates
 - **Security skills:** none
+- **Title prefix:** AFK
 
 ## Project rules
 

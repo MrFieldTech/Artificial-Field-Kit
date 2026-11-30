@@ -4,6 +4,43 @@ Every change to a kit-owned file is a release, recorded here with the version
 `VERSION` carries. A project's `/session-open` reports when a newer release
 exists, and the project takes it by `afk.sh update` when its owner asks.
 
+## 2.5.0
+
+The rules a Claude Code Project's instructions carried for its threads are
+in the kit, so the instructions shrink to a few lines.
+
+- `HOUSE.md`, under Sessions and branches: where a skill cannot run as a
+  command, as in a Project thread, the owner's words stand for it, and a
+  thread's opening request counts as `/session-open`, with the slug it
+  names, as `temp` for a question that changes nothing, or otherwise as
+  new work.
+- A new Project threads section: push only `task/` branches and never the
+  branch the host assigned; merge into the integration branch and into the
+  default branch only when asked; the house format wins over the host's
+  reply rules, and the report blocks are posted unchanged; the host's
+  required pull request lines go first, then Summary, Evidence and Merge
+  danger, and its reviewer and assignee steps are best effort; host memory
+  holds pointers only; uploads are copied by Copies; a thread is resolved
+  only after its close is pushed and reported; and what the coordinator
+  does when it starts a thread and relays a close.
+- Developers: a prefix the developer's instructions to the host name wins
+  over the branch, and a host's own prefix, such as `claude/`, or a
+  detached checkout gives none.
+- A new Titles section and a Session Settings key, Title prefix: every
+  session and thread is titled `[<Title prefix>] <Short Title>`, in Title
+  Case with spaces. `session-open` sets it at its report and again when
+  the task changes, and First Run settles the key from the repository's
+  name.
+- `session-close` puts the host's required lines first in a pull request
+  body and resolves a thread only after its report.
+- `README.md` gives the short Project instructions to paste.
+
+A repository that updates adds `- **Title prefix:** <ACRONYM>` as the last
+line of its Session Settings: the acronym it already uses for titles, or
+the first letter of each word of its name, in capitals. Its Claude Code
+Projects can then replace their instructions with the lines in the kit's
+`README.md`, keeping their own developer prefix.
+
 ## 2.4.0
 
 Any AI coding tool can run the kit, not only Claude Code, through an

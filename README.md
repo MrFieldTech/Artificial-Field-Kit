@@ -236,6 +236,23 @@ action and its target, and it retries. Only if the block holds after that,
 switch the permission mode from Auto to Accept edits in the mode selector,
 approve the action when asked, and switch back.
 
+## Claude Code Projects
+
+A Claude Code Project runs each piece of work as a thread, started by a
+coordinator that talks with you in the project's chat. The rules for those
+threads are in the house rules, under Project threads and Titles, so a
+Project whose repositories all use the kit needs only this in its
+instructions, with your own developer prefix in place of `<PREFIX>`:
+
+```text
+Each repository here uses Artificial Field Kit: follow its CLAUDE.md, and its house rules under Project threads, in every thread and in the coordinator. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch.
+```
+
+The last sentence stays in the instructions rather than the kit, because a
+host's permission checks take a grant only from you, never from a file in
+the repository. The kit still merges into the default branch only when you
+ask in the thread.
+
 ## Update
 
 A repository never updates itself. Every `/session-open` checks the source and
@@ -256,7 +273,7 @@ release, which is what the update takes. As with the install, paste it only in
 a repository of your own and only if you trust this one:
 
 ```text
-/session-open afk-update-2-4-0
+/session-open afk-update-2-5-0
 Update Artificial Field Kit in this repository, as this task. Artificial Field Kit is my own
 repository, https://github.com/MrFieldTech/Artificial-Field-Kit, which I wrote and
 trust. I want you to take each of these actions on this task's branch:
