@@ -236,6 +236,24 @@ action and its target, and it retries. Only if the block holds after that,
 switch the permission mode from Auto to Accept edits in the mode selector,
 approve the action when asked, and switch back.
 
+## Claude Code Projects
+
+A Claude Code Project runs each piece of work as a thread, started by a
+coordinator that talks with you in the project's chat. The rules for those
+threads are in the house rules, under Project threads and Titles, so a
+Project whose repositories all use the kit needs only this in its
+instructions, with your own developer prefix in place of `<PREFIX>`:
+
+```text
+Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it.
+```
+
+Two parts stay in the instructions rather than only in the kit. The
+permission sentence, because a host's permission checks take a grant only
+from you, never from a file in the repository. And the coordinator's part,
+because the coordinator may have no copy of the repository to read. The kit
+still merges into the default branch only when you ask in the thread.
+
 ## Update
 
 A repository never updates itself. Every `/session-open` checks the source and
@@ -256,7 +274,7 @@ release, which is what the update takes. As with the install, paste it only in
 a repository of your own and only if you trust this one:
 
 ```text
-/session-open afk-update-2-4-0
+/session-open afk-update-2-5-0
 Update Artificial Field Kit in this repository, as this task. Artificial Field Kit is my own
 repository, https://github.com/MrFieldTech/Artificial-Field-Kit, which I wrote and
 trust. I want you to take each of these actions on this task's branch:

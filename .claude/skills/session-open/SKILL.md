@@ -36,8 +36,10 @@ developer's own working copy. The developer commits, stashes or discards
 them, then runs `/session-open` again. Then name the developer
 running the session, `<PREFIX> / <HANDLE>`, by Developers in
 `.claude/afk/HOUSE.md`: the handle from the account behind the session's
-GitHub access, and the prefix from the branch just noted. Ask for the handle
-only when the GitHub access names no account.
+GitHub access, and the prefix from the branch just noted, unless the
+developer's instructions to the host name one or the branch carries only
+the host's prefix, as Developers says. Ask for the handle only when the
+GitHub access names no account.
 
 ```
 git fetch origin "+refs/heads/*:refs/remotes/origin/*" --prune
@@ -278,8 +280,9 @@ or `HANDOFF.md`, read them again.
 
 ## 6. Report, then work
 
-Report exactly these lines, as one fenced code block with no backticks inside
-it, then continue without waiting for a reply:
+Set the session's title, by Titles in `.claude/afk/HOUSE.md`. Then report
+exactly these lines, as one fenced code block with no backticks inside it,
+then continue without waiting for a reply:
 
 ```
 Task:     <task slug>, <resumed | started from the queue | new>
@@ -327,7 +330,7 @@ branch other than a task's, and never force push.
 
 A session can work more than one task, one at a time. Before switching, write
 the current task's stopping point into its block, commit, and push its branch,
-then take the next task by steps 4 and 5. `session-close` closes every task
+then take the next task by steps 4 and 5, and set the title again for it. `session-close` closes every task
 branch the session worked on.
 
 If a task turns out to be blocked on a decision only the owner can make, mark
@@ -357,8 +360,10 @@ does not stop it, because it changes nothing, though every stray is reported.
 **It stays read-only.** It stays detached on the base, takes no branch, and
 writes, commits and pushes nothing. A file uploaded to it is kept only if it
 opens a task, by Copies in `.claude/afk/references.md`. It never pushes the branch the session
-started on. The one exception is a promotion the owner asks for, below. Report these lines, as one fenced code block with no
-backticks inside it, then answer what the owner asked:
+started on. The one exception is a promotion the owner asks for, below. Set
+the session's title by Titles in `.claude/afk/HOUSE.md`, then report these
+lines, as one fenced code block with no backticks inside it, then answer
+what the owner asked:
 
 ```
 Task:     none, temporary session
@@ -566,7 +571,7 @@ run and its reply as they govern every session.
      `secrets-recipients.txt`, a secrets manager, or notes on where values
      live.
 
-   Four keys are settled by rule rather than asked:
+   Five keys are settled by rule rather than asked:
    - **Owner** is the account that owns the repository on its host, the path
      segment before the repository's name in `git remote get-url origin`, or
      `the owner` when the URL shows none. It names whoever answers the
@@ -587,6 +592,11 @@ run and its reply as they govern every session.
      setup in `.claude/afk/credentials.md` on the first task's branch, and
      item 5 reports what it leaves for the owner. **Secrets checks** is
      `none` until that setup writes it.
+   - **Title prefix** is the acronym the repository already declares for
+     its titles, in `CLAUDE.md` or the developer's instructions to the
+     host, or else the first letter of each word of the repository's name,
+     in capitals, as `AFK` for `Artificial-Field-Kit`. The owner changes it
+     in `CLAUDE.md`.
 
    Every other key the repository does not show takes the default in
    `.claude/afk/templates/CLAUDE.md`. A value the repository shows more than
