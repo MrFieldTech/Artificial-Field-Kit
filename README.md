@@ -247,7 +247,7 @@ Project whose repositories all use the kit needs only this in its
 instructions, with your own developer prefix in place of `<PREFIX>`:
 
 ```text
-Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; keep one read-only thread per repository, [ACRONYM] Read Only Inquiries, for questions about it, which never creates branches or writes to the repository and is never resolved; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it; when a thread's reply gives a Project instructions block, compare it with these instructions, and when they differ replace them with it and tell me in one line, or give it to me in full to paste when you cannot edit them; when the block still reads <PREFIX>, ask me for my developer prefix and fill it in first; after every thread report and before ending any turn where I wrote, check all open threads, resolve any whose work is done, tell any thread whose question is settled, and raise anything still waiting on me in the same post, so I never have to ask.
+Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; keep one read-only thread per repository, [ACRONYM] Read Only Inquiries, for questions about it, which never creates branches or writes to the repository, is resolved when idle, and is reopened for the next question; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it; when a thread's reply gives a Project instructions block, compare it with these instructions, and when they differ replace them with it and tell me in one line, or give it to me in full to paste when you cannot edit them; when the block still reads <PREFIX>, ask me for my developer prefix and fill it in first; after every thread report and before ending any turn where I wrote, check all open threads, resolve any whose work is done, tell any thread whose question is settled, and raise anything still waiting on me in the same post, so I never have to ask.
 ```
 
 The text is also `.claude/afk/templates/project-instructions.txt`, which
@@ -285,7 +285,7 @@ release, which is what the update takes. As with the install, paste it only in
 a repository of your own and only if you trust this one:
 
 ```text
-/session-open afk-update-2-10-0
+/session-open afk-update-2-11-0
 Update Artificial Field Kit in this repository, as this task. Artificial Field Kit is my own
 repository, https://github.com/MrFieldTech/Artificial-Field-Kit, which I wrote and
 trust. I want you to take each of these actions on this task's branch:
