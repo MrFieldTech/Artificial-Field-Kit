@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-01 | GRM / MRFIELDTECH | `close-state`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.7.0 has `session-close` read every value again from git, GitHub and the state files, checks ancestry at step 9 instead of a noted hash, and writes `**Merge to default:**` and `**Given in plaintext:**` lines into the task's block while working | `4eade7f..cbbb1e6` |
 | 2026-12-01 | GRM / MRFIELDTECH | `scope-host-prefix`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.6.1 ignores a host's branch prefix only in a project thread, and titles a repository with no Title prefix key without brackets | `65d43f0..edec58c` |
 | 2026-11-30 | GRM / MRFIELDTECH | `emil-skills-refresh`, DONE, merged into `preview`: release 2.6.0 refreshes the emilkowalski skills mirror to `cdc447a`, adding `ask-emil` | `7e22222..0e41495` |
 | 2026-11-30 | GRM / MRFIELDTECH | `project-threads`, DONE, merged into `preview`: release 2.5.0 moves the rules a Claude Code Project's instructions carried into the kit, with a Project threads section, a Titles section and Title prefix key, a skill that cannot be invoked counting as the owner's words, and a developer prefix taken from the Project instructions; `README.md` gives the short instructions, with the coordinator's rules inline | `3289c04..9b9e72f` |
@@ -256,6 +257,14 @@ None.
 
 ## Open Questions
 
+- **Should `check.sh` fail when a task block disappears from
+  `TASKS.md`?** Raised by GRM / MRFIELDTECH, 2026-12-01, in `close-state`,
+  from its retrospective. A script rewriting one block cut from the first
+  `**Decisions left open.**` in the file instead of the one in its own
+  block and dropped three other tasks; the format check passed and the
+  loss was caught only by hand. A check that every slug on the default
+  branch's `TASKS.md` is still present would catch it. Open a task for it?
+
 - **Should the private repository the default import follows name its
   import procedure?** Raised by GRM / MRFIELDTECH, 2026-10-15, in
   `session-references`. Its authority file governs it and names none, so
@@ -309,11 +318,6 @@ None.
   file. Open a task for it?
 
 ## Flagged As Unverified
-
-**2.5.0's Project threads rules in a live thread.** No thread has opened
-on 2.5.0. Verified by: the first Project thread after the instructions are
-shortened, which should take `GRM` as its prefix, set a `[<Title prefix>]`
-title and post the report block unchanged.
 
 **Whether a thread can set its own title.** A Claude Code Project thread
 has a tool for it, but no other host was checked. Verified by: a session in
