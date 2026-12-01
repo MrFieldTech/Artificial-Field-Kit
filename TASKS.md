@@ -148,16 +148,20 @@ Claude Code session.
 **Stopping point.** Not started. First step: check each target tool's own
 documentation for where it reads instruction files and skills.
 
+## Closed Tasks
+
 ### Keep What A Close Notes Where A Re-Read Finds It
 
+DROPPED | GRM / MRFIELDTECH | 261201 004824
 HOLDING | GRM / MRFIELDTECH | 261201 001712
 DROPPED | GRM / MRFIELDTECH | 261114 001102
 HOLDING | GRM / MRFIELDTECH | 261114 000917
 
 **Slug:** `close-state`
-**Status:** ACTIVE
+**Status:** DONE
 **Opened:** 2026-11-14
 **Merge to default:** asked by GRM / MRFIELDTECH, 261201 001635
+**Closed:** 2026-12-01
 
 **Why.** MrFieldTech, 2026-11-14, answering the retrospective of
 `vendor-neutral-update`: open a task for later. A cold read of the
@@ -196,10 +200,12 @@ task's top `HOLDING` line.
   task's block written when it is given, and removed at close once the
   session reference lists the label under Credentials.
 
-**Stopping point.** Grilling done. Next: edit `session-close`, `session-open`
-and `HOUSE.md` by the decisions, then release 2.7.0.
-
-## Closed Tasks
+**Outcome.** Release 2.7.0 built by the decisions above, `bash check.sh`
+passing: `session-close` reads every value again from git, GitHub and the
+state files, step 9 checks ancestry instead of a noted hash, and
+`session-open` While working writes the `**Merge to default:**` and
+`**Given in plaintext:**` lines. Merged into `preview`, then `main` at
+MrFieldTech's request, 2026-12-01.
 
 ### Keep The Host Prefix Rule To Project Threads
 

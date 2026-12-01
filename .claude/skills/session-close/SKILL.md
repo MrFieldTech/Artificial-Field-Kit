@@ -26,13 +26,16 @@ conversation was summarized, so it takes what it needs from git, GitHub and
 the state files, which a summary cannot lose:
 
 - **The tasks this session worked:** each task whose top holder line, on its
-  branch, is `HOLDING` for the developer running this session. When more
-  than one is, ask the owner which this session worked, because the same
-  developer may have another session open.
-- **The developer:** the one on the task's top `HOLDING` line.
+  branch, is `HOLDING` for the handle behind this session's GitHub access,
+  found by Developers in `.claude/afk/HOUSE.md`. When more than one is, ask
+  the owner which this session worked, because the same developer may have
+  another session open.
+- **The developer:** `<PREFIX> / <HANDLE>` as the task's top `HOLDING` line
+  gives it.
 - **The commit range:** the commits on the task branch after the one that
-  added that `HOLDING` line, which
-  `git log --format=%h -S'<that line>' -- TASKS.md` names.
+  added that `HOLDING` line: the last hash
+  `git log --format=%h -S'<that line>' -- TASKS.md` prints, which is the
+  oldest.
 - **The repository's visibility and each pull request's URL:** read from
   GitHub when the step needs them.
 - **Whether the owner asked for the merge into the default branch:** the
