@@ -44,7 +44,7 @@
 ## Credentials
 
 - **<Label>**: <in the companion | in the close report only, because
-  <reason>>. Unlocks <what>.
+  <reason>>. Unlocks <what>. <Given in plaintext, only when it was.>
 
 ## Subjects
 

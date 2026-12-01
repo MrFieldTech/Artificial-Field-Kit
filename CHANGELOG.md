@@ -4,6 +4,29 @@ Every change to a kit-owned file is a release, recorded here with the version
 `VERSION` carries. A project's `/session-open` reports when a newer release
 exists, and the project takes it by `afk.sh update` when its owner asks.
 
+## 2.7.0
+
+A close no longer depends on values kept only in the conversation, so a
+context summarized partway through one loses nothing.
+
+- `session-close` reads again, from git, GitHub and the state files, the
+  tasks the session worked, the developer, the Session Log's commit range,
+  the repository's visibility and each pull request's URL. When more than
+  one task is held by the same developer, it asks which this session
+  worked.
+- Step 9 no longer compares against a hash step 8 noted. It checks that
+  the integration branch head's first parent is an ancestor of its second,
+  which proves from git alone that the merge holds the tree its checks ran
+  on.
+- The two things nothing else holds are written into the task's block as
+  they happen, by While working in `session-open`: a `**Merge to
+  default:**` line when the owner asks for that merge, and a `**Given in
+  plaintext:**` line naming, by label only, each credential given in the
+  conversation. The close moves those labels into the session reference,
+  marked given in plaintext, and removes the line.
+
+A repository that updates needs nothing more.
+
 ## 2.6.1
 
 Two rules from 2.5.0 kept to where they belong, so sessions outside a

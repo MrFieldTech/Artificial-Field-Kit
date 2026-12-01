@@ -65,8 +65,9 @@ That changes the encryption, not the record, and is the one edit a
 reference's files take.
 
 A value given to the session in plaintext stays in the conversation after
-it is placed. The close report says so for each one, by label, and that the
-conversation should be erased once the value is placed.
+it is placed. The reference marks its label `Given in plaintext` under
+Credentials, and the close report says so for each one, by label, and that
+the conversation should be erased once the value is placed.
 
 ## Copies
 
