@@ -247,15 +247,17 @@ Project whose repositories all use the kit needs only this in its
 instructions, with your own developer prefix in place of `<PREFIX>`:
 
 ```text
-Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it.
+Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; keep one read-only thread per repository, [ACRONYM] Read Only Inquiries, for questions about it, which never creates branches or writes to the repository and is never resolved; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it; when a thread's reply gives a Project instructions block, compare it with these instructions, and when they differ replace them with it and tell me in one line, or give it to me in full to paste when you cannot edit them.
 ```
 
 The text is also `.claude/afk/templates/project-instructions.txt`, which
 every install copies. When an install or update brings it new or changed,
-a session in a Project thread asks you, as a numbered question, to replace
-the instructions with it, quoted whole with your prefix filled in. The
-coordinator relays a thread's questions in full, so the text reaches you
-in the project's chat too.
+the thread's reply gives it whole, with your prefix filled in, under a
+line reading `Project instructions:`. The coordinator compares it with the
+Project's instructions, replaces them when they differ and tells you in
+one line, or gives it to you to paste when it cannot edit them. The
+prefix stays in the instructions because a Project thread's branch names
+the host, not you, so the kit has no other way to learn it.
 
 Two parts stay in the instructions rather than only in the kit. The
 permission sentence, because a host's permission checks take a grant only
@@ -338,7 +340,7 @@ rather than replaying each release. After the kit-owned files and the
 - prints what it changed, under `Brought up to date:`, and one numbered
   checklist, `Left for the session:`, of what only a session can do, such
   as checking a derived Title prefix, a file that still names the kit's
-  old paths, or, in a Claude Code Project, asking you to paste Project
+  old paths, or, in a Claude Code Project, giving the coordinator Project
   instructions that changed. A second update prints no changes.
 
 `CHANGELOG.md` is the history of the kit, not a list of steps for a

@@ -19,12 +19,14 @@ need replacing, and gives the text to paste.
   quotes and `check.sh` keeps equal.
 - `afk.sh install` and `update` compare it with the copy the repository
   had. When it is new or changed, the checklist `Left for the session:`
-  gains an item: in a Project thread, ask the owner as a numbered
-  question to replace the instructions with the text, quoted whole, with
-  the developer prefix filled in. The coordinator relays a thread's
-  questions in full, so the text reaches the project's chat.
-- `session-open`'s First Run asks the same in a Project thread, and the
-  house rules say so under Project threads.
+  gains an item: in a Project thread, give the text whole in the reply,
+  under a line reading `Project instructions:`, with the developer prefix
+  filled in. `session-open`'s First Run does the same.
+- The instructions tell the coordinator to compare that block with the
+  Project's instructions, replace them when they differ and say so in
+  one line, or give the block to the owner when it cannot edit them; and
+  to keep one read-only thread per repository, `[ACRONYM] Read Only
+  Inquiries`. The house rules repeat both under Project threads.
 
 ## 2.8.0
 

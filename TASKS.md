@@ -75,34 +75,28 @@ in full in the thread's reply.
 under Claude Code Projects, which no repository installs. `afk.sh` has no
 way to tell whether it changed since the release a repository had.
 
-**Open questions.**
+**Decisions.**
 
-1. Where the text lives and when it is shown.
-   a. (recommended) A kit-owned file, `.claude/afk/templates/project-instructions.txt`,
-      which `README.md` quotes and `check.sh` keeps equal. `afk.sh install`
-      compares it with the installed copy before replacing it, and adds a
-      checklist item only when it is new or changed.
-   b. Shown on every install and update, whether or not it changed.
-2. How it reaches the owner.
-   a. (recommended) The checklist item has the session ask a numbered
-      question holding the whole text in a fenced block, because the
-      current instructions already have the coordinator relay open
-      questions in full.
-   b. An `Action needed:` line, which the current instructions do not
-      have the coordinator relay.
-3. Whether the text gains the standing read-only thread rule: "Keep one
-   read-only thread, [ACRONYM] Read Only Inquiries, for repo questions; it
-   never creates branches or writes to the repo."
-   a. Yes.
-   b. No, not now.
-4. The `<PREFIX>` placeholder.
-   a. (recommended) The session fills in the developer prefix the current
-      Project instructions name, and leaves `<PREFIX>` only when none does.
-   b. Always left for the owner to fill in.
+- MrFieldTech, 2026-12-01: the text lives in a kit-owned file,
+  `.claude/afk/templates/project-instructions.txt`, which `README.md`
+  quotes and `check.sh` keeps equal, and an install or update raises it
+  only when it is new to the repository or changed.
+- MrFieldTech, 2026-12-01: the coordinator handles it without asking. The
+  thread's reply gives the whole text under a line reading `Project
+  instructions:`; the coordinator compares it with the Project's
+  instructions, replaces them when they differ and says so in one line,
+  and gives it to the owner to paste only when it cannot edit them. The
+  instructions themselves carry that clause.
+- MrFieldTech, 2026-12-01: the instructions gain the standing read-only
+  thread, `[ACRONYM] Read Only Inquiries`, which never creates a branch
+  or writes to the repository.
+- MrFieldTech, 2026-12-01: the session fills in the developer prefix the
+  current instructions name. The prefix stays in the instructions because
+  a Project thread's branch names the host, so the kit cannot learn it
+  any other way.
 
-**Stopping point.** Release 2.9.0 is built on the branch with the
-recommended answers to 1, 2 and 4, and without the rule in 3. `check.sh`
-passes. Next: apply the owner's answers, then close into `preview`.
+**Stopping point.** Release 2.9.0 is built with every decision above, and
+`check.sh` passes. Next: close into `preview`.
 
 ### Fail The Check When A Task Block Disappears
 
