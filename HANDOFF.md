@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-01 | GRM / MRFIELDTECH | `self-sufficient-update`, DONE, merged into `preview`: release 2.8.0 has `afk.sh update` add missing Session Settings keys, bring `TASKS.md` and `HANDOFF.md` to the current format, and print one checklist of what is left, so no changelog steps are read | `4ca1154..28f6007` |
 | 2026-12-01 | GRM / MRFIELDTECH | `queue-block-guard`, DONE, merged into `preview` and then `main` at MrFieldTech's request: queues `task-block-guard` from `close-state`'s retrospective | none, handoff only |
 | 2026-12-01 | GRM / MRFIELDTECH | `close-state`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.7.0 has `session-close` read every value again from git, GitHub and the state files, checks ancestry at step 9 instead of a noted hash, and writes `**Merge to default:**` and `**Given in plaintext:**` lines into the task's block while working | `4eade7f..cbbb1e6` |
 | 2026-12-01 | GRM / MRFIELDTECH | `scope-host-prefix`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.6.1 ignores a host's branch prefix only in a project thread, and titles a repository with no Title prefix key without brackets | `65d43f0..edec58c` |
@@ -256,6 +257,11 @@ None.
   skills key. How sessions here offer upstream updates moved to
   `CLAUDE.md` as a project rule.
 
+- **An update brings a repository to the current release in one pass,
+  and the changelog gives no steps.** MrFieldTech, 2026-12-01, in
+  `self-sufficient-update`: a repository should not read every release
+  since its own. Moved to `CLAUDE.md` as a project rule.
+
 ## Open Questions
 
 - **Should the private repository the default import follows name its
@@ -311,6 +317,17 @@ None.
   file. Open a task for it?
 
 ## Flagged As Unverified
+
+**No repository has taken 2.8.0's update.** `check.sh` ran it on a
+scratch repository built to look several releases behind. Verified by:
+the first real repository to update, whose `Brought up to date:` lines
+and checklist should match its diff, and whose second update should
+print no changes.
+
+**Whether rewriting the kit's text above the first section of `TASKS.md`
+and `HANDOFF.md` ever loses a repository's own words.** The update
+assumes that text is always the template's. Verified by: the diff of
+the first updates, checked for anything the repository wrote there.
 
 **Whether a thread can set its own title.** A Claude Code Project thread
 has a tool for it, but no other host was checked. Verified by: a session in
