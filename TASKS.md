@@ -55,6 +55,31 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Fail The Check When A Task Block Disappears
+
+**Slug:** `task-block-guard`
+**Status:** TODO
+**Opened:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-12-01, answering the retrospective of
+`close-state`: open a task for later. A script rewriting one block in
+`TASKS.md` cut from the first `**Decisions left open.**` in the file
+instead of the one in its own block and dropped three other tasks.
+`check.sh`'s task block format check passed, and the loss was caught only
+by hand.
+
+**Background.** The proposal: `check.sh` fails when a slug in the default
+branch's `TASKS.md` is missing from the working tree's.
+
+**Decisions left open.**
+
+1. What the check compares against: the default branch, the integration
+   branch, or the task branch's merge base.
+2. Whether it also runs in `afk.sh` for installed repositories, which
+   would make it a kit change and a release.
+
+**Stopping point.** Not started. First step: grill the open decisions.
+
 ### Review The Mirrored Cybersecurity Skills
 
 **Slug:** `security-skill-review`
@@ -149,6 +174,22 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Queue The Task Block Guard
+
+DROPPED | GRM / MRFIELDTECH | 261201 012218
+HOLDING | GRM / MRFIELDTECH | 261201 012218
+
+**Slug:** `queue-block-guard`
+**Status:** DONE
+**Opened:** 2026-12-01
+**Closed:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-12-01, answering yes to `close-state`'s
+retrospective question: queue `task-block-guard` for later.
+
+**Outcome.** `task-block-guard` queued under Open Tasks, and its question
+removed from Open Questions in `HANDOFF.md`.
 
 ### Keep What A Close Notes Where A Re-Read Finds It
 
