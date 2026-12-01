@@ -587,6 +587,14 @@ bring_up_to_date() {
   fi
 }
 
+# The Project instructions are new to the repository or changed in this
+# release. A Claude Code Project keeps them in its settings, which no file
+# reaches, and its coordinator relays a thread's open questions in full but
+# cannot read the repository, so the session asks for them whole.
+project_instructions() {
+  left "When this session is a thread of a Claude Code Project: the Project instructions are new to this repository or changed in this release. Ask the owner, as a numbered question in the session's own reply, to replace the Project's instructions with the text of .claude/afk/templates/project-instructions.txt, quoted whole in a fenced block, with the developer prefix the current instructions name in place of <PREFIX>, or <PREFIX> left when they name none. Outside a Claude Code Project, skip this item"
+}
+
 print_report() {
   local line n=0
   if [ "${#UPDATED[@]}" -gt 0 ]; then
@@ -670,6 +678,11 @@ cmd_install() {
     done
   fi
 
+  # The Project instructions the repository had, to tell after the install
+  # whether this release changed them.
+  local instructions="templates/project-instructions.txt" before=""
+  [ -f "$target/.claude/afk/$instructions" ] && before="$(cat "$target/.claude/afk/$instructions")"
+
   local dir
   for dir in "${AFK_DIRS[@]}"; do
     rm -rf "${target:?}/$dir"
@@ -711,6 +724,9 @@ cmd_install() {
   agents_pointer "$target" "$target/.claude/afk/templates/AGENTS.md"
   [ -z "$old" ] || move_old "$target"
   [ -z "$had" ] || bring_up_to_date "$target"
+  if [ "$(cat "$target/.claude/afk/$instructions")" != "$before" ]; then
+    project_instructions
+  fi
   print_report
 }
 
