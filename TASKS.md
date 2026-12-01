@@ -57,34 +57,6 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
-### Resolve The Idle Read Only Thread
-
-HOLDING | GRM / MRFIELDTECH | 261201 060348
-
-**Slug:** `resolve-idle-readonly`
-**Status:** ACTIVE
-**Opened:** 2026-12-01
-
-**Why.** MrFieldTech, 2026-12-01, through the coordinator of a Claude Code
-Project: the read-only inquiry thread is resolved when idle and the same
-thread reopened for the next question, instead of never being resolved.
-
-**Decisions.**
-
-- MrFieldTech, 2026-12-01: in `.claude/afk/templates/project-instructions.txt`,
-  the `README.md` quote and Project threads in `HOUSE.md`, "which never
-  creates branches or writes to the repository and is never resolved"
-  becomes "which never creates branches or writes to the repository, is
-  resolved when idle, and is reopened for the next question", kept generic.
-- MrFieldTech, 2026-12-01: released as the next minor version, closed into
-  `preview` only; the merge to `main` is asked at the end.
-- MrFieldTech, 2026-12-01: the open question from `thread-sweep` about a
-  merge asked in a thread's opening request is answered no: the close rule
-  stays as it is.
-
-**Stopping point.** Not started. First step: change the wording in the
-three places and release 2.11.0.
-
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
@@ -204,6 +176,38 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Resolve The Idle Read Only Thread
+
+DROPPED | GRM / MRFIELDTECH | 261201 060707
+HOLDING | GRM / MRFIELDTECH | 261201 060348
+
+**Slug:** `resolve-idle-readonly`
+**Status:** DONE
+**Opened:** 2026-12-01
+**Closed:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-12-01, through the coordinator of a Claude Code
+Project: the read-only inquiry thread is resolved when idle and the same
+thread reopened for the next question, instead of never being resolved.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-01: in `.claude/afk/templates/project-instructions.txt`,
+  the `README.md` quote and Project threads in `HOUSE.md`, "which never
+  creates branches or writes to the repository and is never resolved"
+  becomes "which never creates branches or writes to the repository, is
+  resolved when idle, and is reopened for the next question", kept generic.
+- MrFieldTech, 2026-12-01: released as the next minor version, closed into
+  `preview` only; the merge to `main` is asked at the end.
+- MrFieldTech, 2026-12-01: the open question from `thread-sweep` about a
+  merge asked in a thread's opening request is answered no: the close rule
+  stays as it is.
+
+**Done.** Release 2.11.0 has the coordinator resolve the read-only
+inquiry thread when idle and reopen it for the next question, in the
+Project instructions, the `README.md` quote and Project threads in
+`HOUSE.md`.
 
 ### Have The Coordinator Sweep Open Threads
 

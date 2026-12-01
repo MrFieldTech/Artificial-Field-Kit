@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-01 | GRM / MRFIELDTECH | `resolve-idle-readonly`, DONE, merged into `preview`: release 2.11.0 has the coordinator resolve the read-only inquiry thread when idle and reopen it for the next question | `f00e38d` |
 | 2026-12-01 | GRM / MRFIELDTECH | `thread-sweep`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.10.0 ends the Project instructions with the coordinator checking every open thread after each report and before ending a turn where the owner wrote | `37d8fce` |
 | 2026-12-01 | GRM / MRFIELDTECH | `project-instructions`, DONE, merged into `preview` and then `main` at MrFieldTech's request, with 2.8.0: release 2.9.0 makes the Project instructions a kit-owned file, has an install or update give them whole for the coordinator when they are new or changed, and adds the read-only thread and the coordinator's compare and replace clause to them | `064b291..6cbf3fb` |
 | 2026-12-01 | GRM / MRFIELDTECH | `self-sufficient-update`, DONE, merged into `preview`: release 2.8.0 has `afk.sh update` add missing Session Settings keys, bring `TASKS.md` and `HANDOFF.md` to the current format, and print one checklist of what is left, so no changelog steps are read | `4ca1154..28f6007` |
@@ -55,6 +56,12 @@ file at the same time.
 None.
 
 ## Decisions Made
+
+- **A merge asked for in a thread's opening request does not count for
+  `session-close` step 9.** MrFieldTech, 2026-12-01, answering the
+  question raised in `thread-sweep`, recorded in `resolve-idle-readonly`:
+  the close rule stays as it is, so the ask must come after the `HOLDING`
+  line.
 
 - **The coordinator keeps a Project's instructions current on its own.**
   MrFieldTech, 2026-12-01, in `project-instructions`. A thread gives the
@@ -270,15 +277,6 @@ None.
   since its own. Moved to `CLAUDE.md` as a project rule.
 
 ## Open Questions
-
-- **Should a merge to the default branch asked for in a thread's opening
-  request count?** Raised by GRM / MRFIELDTECH, 2026-12-01, in
-  `thread-sweep`. The owner asked for the promotion in the message that
-  opened the thread, before `session-open` wrote the `HOLDING` line, so
-  the task's `**Merge to default:**` time is earlier than that line and
-  `session-close` step 9, read literally, would skip the merge. This close
-  promoted anyway, because the ask was made in this session. Open a task
-  to have step 9 accept an ask from the opening request?
 
 - **Should the private repository the default import follows name its
   import procedure?** Raised by GRM / MRFIELDTECH, 2026-10-15, in
