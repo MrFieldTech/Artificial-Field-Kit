@@ -268,7 +268,9 @@ it means nothing posted one, not that something is still running.
 is the review record: the one place a later reader sees what changed and why
 it was safe to merge. Write three parts, briefly, in the words the repository
 already uses. When the repository has a pull request template, fill it and
-carry the three parts inside it.
+carry the three parts inside it. When the host requires lines of its own at
+the top of the body, they go first, by Project threads in
+`.claude/afk/HOUSE.md`.
 
 - **Summary.** The task slug and what changed, shown as the smallest picture
   that makes it clear: a short file tree for files added or moved, a `diff`
@@ -452,6 +454,10 @@ else".
 A parked task's preview address serves the newest build of its branch. A
 merged task's work is on the integration preview once the host has built the
 merge, a few minutes after it.
+
+In a project thread, post the block unchanged through the host's way of
+posting, and resolve the thread only once this report is posted, by
+Project threads in `.claude/afk/HOUSE.md`.
 
 ---
 

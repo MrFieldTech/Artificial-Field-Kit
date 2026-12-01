@@ -4,6 +4,78 @@ Every change to a kit-owned file is a release, recorded here with the version
 `VERSION` carries. A project's `/session-open` reports when a newer release
 exists, and the project takes it by `afk.sh update` when its owner asks.
 
+## 2.6.1
+
+Two rules from 2.5.0 kept to where they belong, so sessions outside a
+Claude Code Project behave as before.
+
+- Developers: the host's own branch prefix is ignored only in a project
+  thread. A plain cloud session, or any other tool, takes its branch's
+  prefix whatever it is, `claude` included.
+- Titles: a repository with no Title prefix key yet titles its sessions
+  without brackets, as with `none`.
+
+A repository that updates needs nothing more. Adding the Title prefix key,
+by 2.5.0, is still how its titles take a prefix.
+
+## 2.6.0
+
+The mirror of emilkowalski/skills is refreshed from upstream, `f7ce8c0` to
+`cdc447a`.
+
+- A new skill, `ask-emil`, finds the right one of the other skills for a
+  situation, and installs in every repository with them.
+- Fixes to wrong APIs and to contradictions between the skills, across
+  nearly every skill, and a recommendation of Base UI's Drawer for drawers
+  and bottom sheets.
+- Upstream now packages the skills as a Claude Code plugin. The mirror
+  carries its `.claude-plugin/` folder, which no install copies.
+
+A repository that updates takes the new and changed skills with the
+update and does nothing more, unless it has a skill of its own named
+`ask-emil`, which stops the update as a clash, by Mirrored skills in
+`HOUSE.md`.
+
+## 2.5.0
+
+The rules a Claude Code Project's instructions carried for its threads are
+in the kit, so the instructions shrink to a few lines.
+
+- `HOUSE.md`, under Sessions and branches: where a skill cannot run as a
+  command, as in a Project thread, the owner's words stand for it, and a
+  thread's opening request counts as `/session-open`, with the slug it
+  names, as `temp` for a question that changes nothing, or otherwise as
+  new work.
+- A new Project threads section: push only `task/` branches and never the
+  branch the host assigned; merge into the integration branch and into the
+  default branch only when asked; the house format wins over the host's
+  reply rules, and the report blocks are posted unchanged; the host's
+  required pull request lines go first, then Summary, Evidence and Merge
+  danger, and its reviewer and assignee steps are best effort; host memory
+  holds pointers only; uploads are copied by Copies; a thread is resolved
+  only after its close is pushed and reported; and what the coordinator
+  does when it starts a thread and relays a close and its questions.
+- Developers: a prefix the developer's instructions to the host name wins
+  over the branch, and a host's own prefix, such as `claude/`, or a
+  detached checkout gives none.
+- A new Titles section and a Session Settings key, Title prefix: every
+  session and thread is titled `[<Title prefix>] <Short Title>`, in Title
+  Case with spaces. `session-open` sets it at its report and again when
+  the task changes, and First Run settles the key from the repository's
+  name.
+- `session-close` puts the host's required lines first in a pull request
+  body and resolves a thread only after its report.
+- `README.md` gives the short Project instructions to paste. They carry
+  the coordinator's rules inline, because the coordinator may not read the
+  repository, and the permission to push and merge, which only the owner
+  can grant.
+
+A repository that updates adds `- **Title prefix:** <ACRONYM>` as the last
+line of its Session Settings: the acronym it already uses for titles, or
+the first letter of each word of its name, in capitals. Its Claude Code
+Projects can then replace their instructions with the lines in the kit's
+`README.md`, keeping their own developer prefix.
+
 ## 2.4.0
 
 Any AI coding tool can run the kit, not only Claude Code, through an
