@@ -57,6 +57,34 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Have The Coordinator Sweep Open Threads
+
+HOLDING | GRM / MRFIELDTECH | 261201 042019
+
+**Slug:** `thread-sweep`
+**Status:** ACTIVE
+**Opened:** 2026-12-01
+**Merge to default:** asked by GRM / MRFIELDTECH, 261201 041940
+
+**Why.** MrFieldTech, 2026-12-01, through the coordinator of a Claude Code
+Project: the Project instructions gain a clause so the owner never has to
+ask what is still open: "after every thread report and before ending any
+turn where I wrote, check all open threads, resolve any whose work is
+done, tell any thread whose question is settled, and raise anything still
+waiting on me in the same post, so I never have to ask."
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-01: the clause goes at the end of the coordinator's
+  part of `.claude/afk/templates/project-instructions.txt`, word for word,
+  with the `README.md` quote and the coordinator item under Project
+  threads in `HOUSE.md` matching, and no value of one owner's.
+- MrFieldTech, 2026-12-01: released as 2.10.0, closed into `preview`,
+  and `preview` promoted into `main`.
+
+**Stopping point.** Claimed. First step: add the clause to the three files
+and release 2.10.0.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
