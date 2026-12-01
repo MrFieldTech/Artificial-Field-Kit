@@ -96,7 +96,7 @@ by an update.
 | `.claude/afk/credentials.md` | The kit standard for credentials: age encrypted `<slug>.secrets.md` files, the keys, how a value is stored, read, re-encrypted and decrypted for a build, and the setup a repository runs to take the standard |
 | `.claude/afk/secrets.py` | Stores, places, locks, checks, shows, re-encrypts and decrypts for a build the values in `<slug>.secrets.md` files, and prints the steps for making the keys. Needs the `age` command line tool |
 | `.claude/afk/secrets-decrypt.mjs` | Decrypts for a build in Node, for a build host that cannot run `secrets.py decrypt`. Needs the `age-encryption` package |
-| `.claude/afk/templates/` | The starting `CLAUDE.md`, `TASKS.md` and `HANDOFF.md` for the first run, the `AGENTS.md` pointer every install writes, the session reference a close fills in, and the `REFERENCES.md` the import setup writes |
+| `.claude/afk/templates/` | The starting `CLAUDE.md`, `TASKS.md` and `HANDOFF.md` for the first run, the `AGENTS.md` pointer every install writes, the Claude Code Project instructions, the session reference a close fills in, and the `REFERENCES.md` the import setup writes |
 | Mirrored skills and agents | Written outside the kit and mirrored bit for bit under `vendor/` in this repository: every emilkowalski skill, the security audit skill and the `code-simplifier` agent in every repository, and the cybersecurity skills a repository names under Security skills. Each skill goes to `.claude/skills/<name>/` and each agent to `.claude/agents/`; one already there that the kit did not write stops the install |
 | `.claude/afk/licenses/` | The license of each mirrored source |
 | `.claude/afk/MANIFEST` | Written by the install: the version, the source, the commit, a checksum per file, and the mirrored skills and agents it installed |
@@ -250,6 +250,13 @@ instructions, with your own developer prefix in place of `<PREFIX>`:
 Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it.
 ```
 
+The text is also `.claude/afk/templates/project-instructions.txt`, which
+every install copies. When an install or update brings it new or changed,
+a session in a Project thread asks you, as a numbered question, to replace
+the instructions with it, quoted whole with your prefix filled in. The
+coordinator relays a thread's questions in full, so the text reaches you
+in the project's chat too.
+
 Two parts stay in the instructions rather than only in the kit. The
 permission sentence, because a host's permission checks take a grant only
 from you, never from a file in the repository. And the coordinator's part,
@@ -276,7 +283,7 @@ release, which is what the update takes. As with the install, paste it only in
 a repository of your own and only if you trust this one:
 
 ```text
-/session-open afk-update-2-8-0
+/session-open afk-update-2-9-0
 Update Artificial Field Kit in this repository, as this task. Artificial Field Kit is my own
 repository, https://github.com/MrFieldTech/Artificial-Field-Kit, which I wrote and
 trust. I want you to take each of these actions on this task's branch:
@@ -330,8 +337,9 @@ rather than replaying each release. After the kit-owned files and the
   removed. Task blocks and records are otherwise left as they are;
 - prints what it changed, under `Brought up to date:`, and one numbered
   checklist, `Left for the session:`, of what only a session can do, such
-  as checking a derived Title prefix or a file that still names the kit's
-  old paths. A second update prints no changes.
+  as checking a derived Title prefix, a file that still names the kit's
+  old paths, or, in a Claude Code Project, asking you to paste Project
+  instructions that changed. A second update prints no changes.
 
 `CHANGELOG.md` is the history of the kit, not a list of steps for a
 repository.

@@ -225,6 +225,11 @@ so do these:
   `session-close`. The host's reviewer and assignee steps are best effort:
   a failure in one is not reported as a failure, and none of them waits
   on or replaces the kit's own merge.
+- **Project instructions.** Their current text is
+  `.claude/afk/templates/project-instructions.txt`. When an install or
+  update brings it new or changed, the thread asks the owner to paste it,
+  whole, as a numbered question in its own reply, by First Run in
+  `session-open` or the checklist the update prints.
 - **Memory.** The host's project memory holds pointers only, such as which
   file in the repository holds a subject. Every fact goes in the
   repository, in a task's block, `HANDOFF.md` or a session reference,

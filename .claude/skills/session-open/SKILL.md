@@ -681,6 +681,14 @@ run and its reply as they govern every session.
      session reference, and push protection refuses a push that holds a
      credential in a format GitHub knows.
 
+   In a thread of a Claude Code Project, by Project threads in `HOUSE.md`,
+   ask as a numbered question that the owner set the Project's instructions
+   to the text of `.claude/afk/templates/project-instructions.txt`, quoted
+   whole in a fenced block, with the developer prefix the current
+   instructions name in place of `<PREFIX>`. The question goes in the
+   thread's own reply, because the coordinator relays a thread's open
+   questions in full and cannot read the repository.
+
    Then ask, as numbered questions, about each rule in the repository's own
    files that contradicts `HOUSE.md`, such as a release process that pushes
    straight to the default branch. Leave the file as it is until the owner

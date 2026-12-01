@@ -78,7 +78,7 @@ way to tell whether it changed since the release a repository had.
 **Open questions.**
 
 1. Where the text lives and when it is shown.
-   a. (recommended) A kit-owned file, `.claude/afk/templates/PROJECT.md`,
+   a. (recommended) A kit-owned file, `.claude/afk/templates/project-instructions.txt`,
       which `README.md` quotes and `check.sh` keeps equal. `afk.sh install`
       compares it with the installed copy before replacing it, and adds a
       checklist item only when it is new or changed.
@@ -99,6 +99,10 @@ way to tell whether it changed since the release a repository had.
    a. (recommended) The session fills in the developer prefix the current
       Project instructions name, and leaves `<PREFIX>` only when none does.
    b. Always left for the owner to fill in.
+
+**Stopping point.** Release 2.9.0 is built on the branch with the
+recommended answers to 1, 2 and 4, and without the rule in 3. `check.sh`
+passes. Next: apply the owner's answers, then close into `preview`.
 
 ### Fail The Check When A Task Block Disappears
 

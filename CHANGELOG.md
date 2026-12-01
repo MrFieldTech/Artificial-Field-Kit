@@ -9,6 +9,23 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.9.0
+
+An install or update tells a Claude Code Project when its instructions
+need replacing, and gives the text to paste.
+
+- The Project instructions are a kit-owned file,
+  `.claude/afk/templates/project-instructions.txt`, which `README.md`
+  quotes and `check.sh` keeps equal.
+- `afk.sh install` and `update` compare it with the copy the repository
+  had. When it is new or changed, the checklist `Left for the session:`
+  gains an item: in a Project thread, ask the owner as a numbered
+  question to replace the instructions with the text, quoted whole, with
+  the developer prefix filled in. The coordinator relays a thread's
+  questions in full, so the text reaches the project's chat.
+- `session-open`'s First Run asks the same in a Project thread, and the
+  house rules say so under Project threads.
+
 ## 2.8.0
 
 An update brings a repository to the current release in one pass,
