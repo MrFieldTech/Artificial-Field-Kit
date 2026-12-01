@@ -9,6 +9,20 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.10.0
+
+The coordinator of a Claude Code Project sweeps its open threads, so the
+owner never has to ask what is still waiting.
+
+- The Project instructions end with a clause: after every thread report,
+  and before ending any turn where the owner wrote, the coordinator checks
+  every open thread, resolves each whose work is done, tells each thread
+  whose question is settled, and raises everything still waiting on the
+  owner in the same post. The house rules repeat it under Project threads,
+  for the coordinator.
+- The instructions changed, so an update gives them whole for the
+  coordinator to apply.
+
 ## 2.9.0
 
 An install or update tells a Claude Code Project when its instructions

@@ -262,7 +262,11 @@ so do these:
   Project's instructions, and when they differ replaces them and tells
   the owner in one line, or, when it cannot edit them, gives the block to
   the owner in full to paste. A block that still reads `<PREFIX>` waits
-  until the owner gives their developer prefix.
+  until the owner gives their developer prefix. After every thread's
+  report, and before it ends any turn in which the owner wrote, it checks
+  every open thread: it resolves each whose work is done, tells each
+  thread whose question is settled, and raises everything still waiting
+  on the owner in that same post, so the owner never has to ask.
 
 ## Developers
 
