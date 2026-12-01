@@ -231,6 +231,13 @@ grep -qx "/session-open afk-update-${version//./-}" README.md \
   || fail "README.md's update block does not open with /session-open afk-update-${version//./-}"
 echo "check: version $version is recorded"
 
+# The Project instructions README.md gives are the ones an install or update
+# asks a Claude Code Project to paste.
+readme_instructions="$(awk '/^## Claude Code Projects$/{f=1} f&&/^```text$/{g=1;next} g&&/^```$/{exit} g' README.md)"
+[ "$readme_instructions" = "$(cat .claude/afk/templates/project-instructions.txt)" ] \
+  || fail "README.md's Project instructions differ from .claude/afk/templates/project-instructions.txt"
+echo "check: README.md quotes the Project instructions the kit installs"
+
 # 6. End to end, in a scratch repository with nothing of its own.
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
@@ -405,6 +412,20 @@ for file in CLAUDE.md TASKS.md HANDOFF.md; do
 done
 grep -q '^Brought up to date' <<< "$again" && fail "a second update reported changes"
 echo "check: an update brings a repository's own files to the current release in one pass"
+
+# An install asks a Claude Code Project to paste its instructions when they
+# are new to the repository or changed, and not otherwise.
+asks='When this session is a thread of a Claude Code Project: the Project instructions'
+fresh="$scratch/fresh"
+git init --quiet "$fresh"
+grep -qF "$asks" <<< "$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$fresh")" \
+  || fail "a first install did not ask for the Project instructions"
+grep -qF "$asks" <<< "$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$fresh")" \
+  && fail "an install that kept the Project instructions asked for them"
+printf 'older instructions\n' > "$fresh/.claude/afk/templates/project-instructions.txt"
+grep -qF "$asks" <<< "$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$fresh" --discard-local-edits)" \
+  || fail "an install that changed the Project instructions did not ask for them"
+echo "check: an install asks for the Project instructions only when they are new or changed"
 
 # The mirrors: every skill and agent vendor/SOURCES installs everywhere is
 # installed and listed, a by-name skill only when Security skills names it,

@@ -177,6 +177,52 @@ documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
 
+### Flag Project Instructions Updates
+
+DROPPED | GRM / MRFIELDTECH | 261201 022204
+HOLDING | GRM / MRFIELDTECH | 261201 021600
+
+**Slug:** `project-instructions`
+**Status:** DONE
+**Opened:** 2026-12-01
+**Merge to default:** asked by GRM / MRFIELDTECH, 261201 023038
+**Closed:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-12-01: when installing or updating the kit, the
+session should tell the coordinator that a new set of Project instructions
+needs to be pasted into the project settings. The coordinator relays a
+thread's report and cannot read the repository, so the text has to appear
+in full in the thread's reply.
+
+**Background.** The Project instructions text lives only in `README.md`,
+under Claude Code Projects, which no repository installs. `afk.sh` has no
+way to tell whether it changed since the release a repository had.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-01: the text lives in a kit-owned file,
+  `.claude/afk/templates/project-instructions.txt`, which `README.md`
+  quotes and `check.sh` keeps equal, and an install or update raises it
+  only when it is new to the repository or changed.
+- MrFieldTech, 2026-12-01: the coordinator handles it without asking. The
+  thread's reply gives the whole text under a line reading `Project
+  instructions:`; the coordinator compares it with the Project's
+  instructions, replaces them when they differ and says so in one line,
+  and gives it to the owner to paste only when it cannot edit them. The
+  instructions themselves carry that clause.
+- MrFieldTech, 2026-12-01: the instructions gain the standing read-only
+  thread, `[ACRONYM] Read Only Inquiries`, which never creates a branch
+  or writes to the repository.
+- MrFieldTech, 2026-12-01: the session fills in the developer prefix the
+  current instructions name. The prefix stays in the instructions because
+  a Project thread's branch names the host, so the kit cannot learn it
+  any other way.
+
+**Done.** Release 2.9.0 has `.claude/afk/templates/project-instructions.txt`
+as the text, an install or update give it whole for the coordinator when
+it is new or changed, and the instructions carry the read-only thread and
+the coordinator's compare and replace clause.
+
 ### Make Updates Self Sufficient
 
 DROPPED | GRM / MRFIELDTECH | 261201 014444

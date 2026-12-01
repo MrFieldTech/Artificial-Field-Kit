@@ -681,6 +681,9 @@ run and its reply as they govern every session.
      session reference, and push protection refuses a push that holds a
      credential in a format GitHub knows.
 
+   In a thread of a Claude Code Project, give the Project instructions by
+   Project threads in `HOUSE.md`.
+
    Then ask, as numbered questions, about each rule in the repository's own
    files that contradicts `HOUSE.md`, such as a release process that pushes
    straight to the default branch. Leave the file as it is until the owner
