@@ -186,7 +186,9 @@ Title prefix from Session Settings in brackets, then a short name in Title
 Case, words separated by spaces, such as `[AFK] Move Project Rules Into
 Kit`. The name says what the session is working on: the task's title,
 shortened to about six words when it is longer, or for a temporary session
-what it was asked. With `Title prefix: none`, the brackets are left out.
+what it was asked. With `Title prefix: none`, or with no Title prefix key
+in Session Settings, as in a repository that has not added it since
+updating, the brackets are left out.
 
 `session-open` sets the title at its report, wherever the tool lets a
 session set its own title or its thread's, and sets it again whenever the
@@ -269,10 +271,11 @@ in capitals, which `session-open` settles before it takes a task:
   prefix, because any other branch the developer made would be read as one.
   Two cases come first. A developer prefix the developer's own instructions
   to the host name, such as a Claude Code Project's instructions, wins over
-  the branch. A prefix the host puts on every branch it assigns, such as
-  `claude/` on a Project thread's branch, names the host and not the
-  developer, so it is never taken: with no prefix in those instructions,
-  the name is the handle alone. A detached checkout, which
+  the branch. In a project thread, by Project threads above, the branch
+  the host assigns, such as `claude/project-thread-<id>`, names the host
+  and not the developer, so its prefix is never taken: with no prefix in
+  those instructions, the name is the handle alone. Outside a project
+  thread, the branch's prefix is taken as above, whatever it is. A detached checkout, which
   `git rev-parse --abbrev-ref HEAD` prints as `HEAD`, gives no prefix
   either.
 
