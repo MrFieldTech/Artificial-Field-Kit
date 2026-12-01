@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-01 | GRM / MRFIELDTECH | `queue-block-guard`, DONE, merged into `preview` and then `main` at MrFieldTech's request: queues `task-block-guard` from `close-state`'s retrospective | none, handoff only |
 | 2026-12-01 | GRM / MRFIELDTECH | `close-state`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.7.0 has `session-close` read every value again from git, GitHub and the state files, checks ancestry at step 9 instead of a noted hash, and writes `**Merge to default:**` and `**Given in plaintext:**` lines into the task's block while working | `4eade7f..cbbb1e6` |
 | 2026-12-01 | GRM / MRFIELDTECH | `scope-host-prefix`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.6.1 ignores a host's branch prefix only in a project thread, and titles a repository with no Title prefix key without brackets | `65d43f0..edec58c` |
 | 2026-11-30 | GRM / MRFIELDTECH | `emil-skills-refresh`, DONE, merged into `preview`: release 2.6.0 refreshes the emilkowalski skills mirror to `cdc447a`, adding `ask-emil` | `7e22222..0e41495` |
@@ -256,14 +257,6 @@ None.
   `CLAUDE.md` as a project rule.
 
 ## Open Questions
-
-- **Should `check.sh` fail when a task block disappears from
-  `TASKS.md`?** Raised by GRM / MRFIELDTECH, 2026-12-01, in `close-state`,
-  from its retrospective. A script rewriting one block cut from the first
-  `**Decisions left open.**` in the file instead of the one in its own
-  block and dropped three other tasks; the format check passed and the
-  loss was caught only by hand. A check that every slug on the default
-  branch's `TASKS.md` is still present would catch it. Open a task for it?
 
 - **Should the private repository the default import follows name its
   import procedure?** Raised by GRM / MRFIELDTECH, 2026-10-15, in
