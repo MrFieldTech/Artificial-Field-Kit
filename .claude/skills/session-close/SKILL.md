@@ -21,6 +21,29 @@ Every session works on task branches, `task/<task-slug>`. Close each task
 branch this session worked on, one at a time, by steps 1 to 8. Most sessions
 have one. Then do steps 9 to 11 once.
 
+**Read every value again, never from memory.** A close can run after the
+conversation was summarized, so it takes what it needs from git, GitHub and
+the state files, which a summary cannot lose:
+
+- **The tasks this session worked:** each task whose top holder line, on its
+  branch, is `HOLDING` for the developer running this session. When more
+  than one is, ask the owner which this session worked, because the same
+  developer may have another session open.
+- **The developer:** the one on the task's top `HOLDING` line.
+- **The commit range:** the commits on the task branch after the one that
+  added that `HOLDING` line, which
+  `git log --format=%h -S'<that line>' -- TASKS.md` names.
+- **The repository's visibility and each pull request's URL:** read from
+  GitHub when the step needs them.
+- **Whether the owner asked for the merge into the default branch:** the
+  task's `**Merge to default:**` line, when its time is later than that
+  `HOLDING` line.
+- **Each value given in plaintext:** its label on the task's
+  `**Given in plaintext:**` line.
+
+The last two are written down while working, by While working in
+`session-open`, because nothing else holds them.
+
 A temporary session, opened with `/session-open temp`, that opened no task
 has nothing to close. Say so and stop. If something worth keeping is still
 only in the conversation, offer to open a task for it first, as the temporary
@@ -72,8 +95,9 @@ access, such as `gh repo view --json visibility --jq .visibility`. Then:
 
 Every value this session produced, was given or changed is also copied into
 its companion in step 4, by `.claude/afk/references.md`, wherever the rules
-above commit it. Note each value the owner or anyone gave in plaintext in the
-conversation, for step 11.
+above commit it. Each value the owner or anyone gave in plaintext in the
+conversation has its label on the task's `**Given in plaintext:**` line. Add
+any label missing from it, and never the value.
 
 Never commit a value in plaintext. Never mask, truncate, or substitute a
 reference where a value is recorded, in the report or in a file. Encrypting a
@@ -93,7 +117,8 @@ session may be editing the rest.
 
 Directly under the task's heading, above its other holder lines, add one for
 this session, whatever the status below, with the UTC time now and the
-developer `session-open` named, by Developers in `.claude/afk/HOUSE.md`:
+developer on the task's top `HOLDING` line, by Developers in
+`.claude/afk/HOUSE.md`:
 
 ```
 DROPPED | <PREFIX> / <HANDLE> | <YYMMDD HHMMSS>
@@ -131,9 +156,10 @@ the named headings below, in this order, and add nothing else.
 - **Session Log.** Add one row for this task: the date, the developer as
   `<PREFIX> / <HANDLE>`, the task slug and where it ended, merged or parked,
   and the commit range of this session's work on its
-  branch. Never the handoff commit's own hash or the pull request number, which
+  branch, found as the top of this file says. Never the handoff commit's own hash or the pull request number, which
   do not exist when the row is written. When the owner asked in this session
-  for the merge into the default branch, the row says the task went there too,
+  for the merge into the default branch, by its `**Merge to default:**` line,
+  the row says the task went there too,
   and if step 9 cannot make that merge, its report says so. Add rows at the top
   and never remove one, because two closes that each only added a row merge
   cleanly, and one that also removed a row conflicts.
@@ -170,7 +196,8 @@ when step 2 committed any value, by `.claude/afk/references.md`. Read that
 file first. The reference is a new file: never edit one already committed.
 It is done when every heading of the template is there, each holding facts
 or `None.`, and every credential this session handled is under Credentials
-by its label.
+by its label, each label on the task's `**Given in plaintext:**` line marked
+there as given in plaintext. Then remove that line from the task's block.
 
 ## 5. Regenerate derived files
 
@@ -232,8 +259,7 @@ GitHub access instead, from the default branch, which publishes nothing new,
 such as `gh api repos/<owner>/<repository>/git/refs -f
 ref=refs/heads/<integration branch> -f sha=<the default branch's head>`.
 
-Then merge it into the task branch, and note the hash of `origin/<target>`
-that this brings in, because step 9 compares against it:
+Then merge it into the task branch:
 
 ```
 git fetch origin
@@ -354,7 +380,9 @@ Merging the integration branch into the default branch is a separate decision,
 and it is the owner's, not this skill's. With `Integration branch: none` there
 is nothing to do here.
 
-Do nothing here unless the owner asked for the merge in this session. A
+Do nothing here unless the owner asked for the merge in this session, which
+the `**Merge to default:**` line of a task this session closes shows, when
+its time is later than this session's `HOLDING` line on that task. A
 promotion with no task to close needs no close: the owner asks for it in a
 temporary session, which follows this step by the Temporary Session section
 of `session-open`. Do not
@@ -366,10 +394,12 @@ When they have asked, check all four before touching anything:
 1. Every check passed on the code the integration branch holds. With no
    checks to wait for, that is already true when all three of these hold:
    - The integration branch's head is the merge commit of a task pull request
-     this session merged in step 8, after all its checks passed.
-   - That commit's first parent is the hash step 8 noted, so nothing else
-     merged into the integration branch in between:
-     `git rev-parse origin/<integration branch>^1`
+     this session merged in step 8, after all its checks passed, as GitHub
+     shows on that pull request.
+   - The integration branch held nothing the task branch lacked when that
+     pull request merged, so the merge holds exactly the tree its checks ran
+     on:
+     `git merge-base --is-ancestor origin/<integration branch>^1 origin/<integration branch>^2`
    - The default branch holds nothing the integration branch lacks:
      `git merge-base --is-ancestor origin/<default branch> origin/<integration branch>`
 
@@ -447,7 +477,7 @@ Merged:  <integration branch into default branch pull request URL, or not reques
 A value that could not be committed, by step 2, follows these lines under its
 own heading, in a fenced code block of its own when it spans more than one
 line. Each value given in plaintext in the conversation follows them too, by
-its label, with the warning that the conversation still holds it and should
+its label as the session reference's Credentials marks it, with the warning that the conversation still holds it and should
 be erased once the value is placed. Both are the exceptions to "nothing
 else".
 
@@ -504,6 +534,8 @@ first, one per session that took or dropped the task, as Developers in
 **Status:** TODO | ACTIVE | BLOCKED | DONE | DISMISSED
 **Opened:** <YYYY-MM-DD>
 **Blocked:** <what would unblock it, only when BLOCKED>
+**Merge to default:** <asked by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>, only once the owner asks>
+**Given in plaintext:** <each label, comma separated, only until the close that lists them>
 **Closed:** <YYYY-MM-DD, only when DONE or DISMISSED>
 **Dismissed:** <why the work will not be done, only when DISMISSED>
 ```
