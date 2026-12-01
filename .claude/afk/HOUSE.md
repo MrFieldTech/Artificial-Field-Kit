@@ -257,7 +257,8 @@ so do these:
   own replies, so the owner may answer there or in the project's chat.
   It keeps one read-only thread per repository, `[<Title prefix>] Read
   Only Inquiries`, opened with `temp`, which never creates a branch or
-  writes to the repository and is never resolved. When a thread's reply
+  writes to the repository, is resolved when idle, and is reopened for
+  the next question. When a thread's reply
   gives a Project instructions block, it compares the block with the
   Project's instructions, and when they differ replaces them and tells
   the owner in one line, or, when it cannot edit them, gives the block to

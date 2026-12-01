@@ -9,6 +9,16 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.11.0
+
+The read-only inquiry thread of a Claude Code Project is resolved when
+idle and reopened for the next question, instead of never being resolved.
+
+- The Project instructions and the coordinator's part of Project threads
+  in the house rules say so.
+- The instructions changed, so an update gives them whole for the
+  coordinator to apply.
+
 ## 2.10.0
 
 The coordinator of a Claude Code Project sweeps its open threads, so the
