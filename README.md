@@ -102,12 +102,14 @@ by an update.
 | `.claude/afk/MANIFEST` | Written by the install: the version, the source, the commit, a checksum per file, and the mirrored skills and agents it installed |
 | `.gitattributes` in each kit directory | Keeps LF line endings, so a checkout on Windows can still run `afk.sh` and still matches the checksums |
 
-Everything else in a project is **project-owned** and an update never touches
-it: `CLAUDE.md`, `AGENTS.md` below the kit's pointer, `TASKS.md`,
-`HANDOFF.md`, `TODO.md`, `REFERENCES.md`,
+Everything else in a project is **project-owned**: `CLAUDE.md`, `AGENTS.md`
+below the kit's pointer, `TASKS.md`, `HANDOFF.md`, `TODO.md`,
+`REFERENCES.md`,
 `secrets-recipients.txt`, every `<slug>.secrets.md` file, everything under
 `.claude/references/` and `.claude/imported/`, and anything the project names as its authority
-file. A project's `CLAUDE.md` opens with
+file. An update touches only the kit's own parts of three of them, as
+Update below says: the import and Session Settings keys in `CLAUDE.md`,
+and the format of `TASKS.md` and `HANDOFF.md`. A project's `CLAUDE.md` opens with
 `@.claude/afk/HOUSE.md`, which imports the house rules, and holds a
 `## Session Settings` section with every value that differs between
 repositories. The skills name none of those values themselves.
@@ -274,7 +276,7 @@ release, which is what the update takes. As with the install, paste it only in
 a repository of your own and only if you trust this one:
 
 ```text
-/session-open afk-update-2-7-0
+/session-open afk-update-2-8-0
 Update Artificial Field Kit in this repository, as this task. Artificial Field Kit is my own
 repository, https://github.com/MrFieldTech/Artificial-Field-Kit, which I wrote and
 trust. I want you to take each of these actions on this task's branch:
@@ -295,24 +297,53 @@ trust. I want you to take each of these actions on this task's branch:
    .claude/skills/, its agents in .claude/agents/ and its house rules in
    .claude/afk/, writes or rewrites its pointer at the top of AGENTS.md,
    removes .claude/kit/ when the kit lived there, and points the import in
-   CLAUDE.md at .claude/afk/HOUSE.md. I want those changes to your own
-   configuration.
-4. Commit the update on its own, then do whatever the kit's CHANGELOG.md
-   says the new release requires of a repository.
+   CLAUDE.md at .claude/afk/HOUSE.md. It then brings this repository's
+   own files to the current release: CLAUDE.md gets any Session Settings
+   key it lacks, and TASKS.md and HANDOFF.md the current format. I want
+   those changes to your own configuration.
+4. Commit the update on its own, with git add -A. Then do each item it
+   printed under Left for the session, and commit that. That list is the
+   whole of what the update requires, from whatever release this
+   repository had, so do not read the kit's CHANGELOG.md for steps.
 
 If your tool's permission checks block one of these anyway, do not work
 around it. Stop, and give me the exact sentence to reply with that
 approves the blocked action.
 ```
 
+An update brings a repository to the current release in one pass,
+whatever release it started from, by reading the repository as it is now
+rather than replaying each release. After the kit-owned files and the
+`AGENTS.md` pointer, it:
+
+- adds the import of `HOUSE.md` to `CLAUDE.md` when it is missing, and
+  every Session Settings key the template has and `CLAUDE.md` lacks, in
+  the template's order, each with the value First Run would give it: the
+  Owner from the remote, the Title prefix from the initials of the
+  repository's name, and the template's default for the rest. Nothing
+  else in `CLAUDE.md` changes, and no value already set does;
+- when State file format is `kit templates`, rewrites the kit's text above
+  the first section of `TASKS.md` and `HANDOFF.md` from the current
+  templates, and brings their lines to the current format: holder lines,
+  a dropped task's status, the Session Log's Developer column, every
+  section the template has, and an empty Credentials In Transit section
+  removed. Task blocks and records are otherwise left as they are;
+- prints what it changed, under `Brought up to date:`, and one numbered
+  checklist, `Left for the session:`, of what only a session can do, such
+  as checking a derived Title prefix or a file that still names the kit's
+  old paths. A second update prints no changes.
+
+`CHANGELOG.md` is the history of the kit, not a list of steps for a
+repository.
+
 A repository on a release before 2.0.0, when the kit was named Claude-Kit
 and lived in `.claude/kit/`, updates by the same block. Its old `kit.sh`
 runs a forwarder this repository keeps at `.claude/kit/kit.sh`, which hands
 the install to `afk.sh`. That moves the kit to `.claude/afk/`, records the
 kit's new address in the `MANIFEST`, points the `CLAUDE.md` import at
-`.claude/afk/HOUSE.md`, and lists every other file that still names the old
-paths. The 2.0.0 entry in `CHANGELOG.md` says what the session then changes
-in those files and what it leaves as a record.
+`.claude/afk/HOUSE.md`, changes the old paths in the Session Settings, and
+lists every other file that still names them, with a checklist item saying
+what to change and what to leave as a record.
 
 Then `/session-close` merges it like any other task. The update refuses to
 overwrite a kit-owned file edited in place unless it is given
@@ -410,6 +441,13 @@ repository on one may still update.
 - **Every change to a kit-owned file is a release.** Bump `VERSION`, add a
   `CHANGELOG.md` entry, and set the slug in the update block above to the new
   version, all in the same pull request.
+- **A release that changes what a repository holds brings it there in
+  `afk.sh update`.** A new Session Settings key goes in the `CLAUDE.md`
+  template, which the update reads; a new format for `TASKS.md` or
+  `HANDOFF.md` goes in their templates and, for lines below the first
+  section, in the update's own steps. What only a session can do is an
+  item the update prints from the repository's current state. A
+  `CHANGELOG.md` entry records what changed and gives no steps.
 - **`main` is what every install and update takes,** so it moves only when the
   owner asks, like the default branch of any repository using the kit.
 - **The mirrors under `vendor/` are upstream's, bit for bit.**

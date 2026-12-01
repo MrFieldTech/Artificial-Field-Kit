@@ -47,6 +47,8 @@ Then:
 **Status:** TODO | ACTIVE | BLOCKED | DONE | DISMISSED
 **Opened:** <YYYY-MM-DD>
 **Blocked:** <what would unblock it, only when BLOCKED>
+**Merge to default:** <asked by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>, only once the owner asks>
+**Given in plaintext:** <each label, comma separated, only until the close that lists them>
 **Closed:** <YYYY-MM-DD, only when DONE or DISMISSED>
 **Dismissed:** <why the work will not be done, only when DISMISSED>
 ```

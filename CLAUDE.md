@@ -48,8 +48,16 @@ here, never in a kit-owned file.
 - **Every change to a kit-owned file is a release.** Bump `VERSION`, add a
   `CHANGELOG.md` entry, and keep `README.md` true, all in the same pull
   request. Keeping it true includes the slug in its update block, which names
-  the new version with hyphens, such as `afk-update-1-1-0`. A change that alters what a repository must do after updating
-  says so in its entry.
+  the new version with hyphens, such as `afk-update-1-1-0`.
+- **An update brings a repository to the current release in one pass.**
+  A change that alters what a repository must hold makes `afk.sh update`
+  bring it there: a new Session Settings key goes in
+  `.claude/afk/templates/CLAUDE.md`, a new format for `TASKS.md` or
+  `HANDOFF.md` in their templates and the update's steps, and what only a
+  session can do becomes an item on the checklist the update prints,
+  read from the repository's current state. `check.sh` tests it from a
+  repository several releases behind. A `CHANGELOG.md` entry records what
+  changed and never lists steps for a repository to follow.
 - **The kit-owned files are the source here.** There is no `MANIFEST` in this
   repository, and the rule that kit-owned files are never edited applies to
   the repositories that install them, not to this one.

@@ -4,6 +4,46 @@ Every change to a kit-owned file is a release, recorded here with the version
 `VERSION` carries. A project's `/session-open` reports when a newer release
 exists, and the project takes it by `afk.sh update` when its owner asks.
 
+This file is history. From 2.8.0, `afk.sh update` brings a repository to
+the current release in one pass from any earlier one, and prints the only
+steps left for a session, so the steps entries before 2.8.0 give are not
+followed one by one: the update covers them.
+
+## 2.8.0
+
+An update brings a repository to the current release in one pass,
+whatever release it had, and no longer leaves steps to be read out of
+this changelog.
+
+- `afk.sh update`, after the kit-owned files, brings the repository's own
+  files up to date. `CLAUDE.md` gains the import of `HOUSE.md` when it is
+  missing, and every Session Settings key the template has and it lacks,
+  in the template's order: the Owner from the remote, the Title prefix
+  from the initials of the repository's name, the template's default for
+  the rest. Values already set and the rest of the file stay as they
+  are; only the kit's old paths before 2.0.0 change in the settings.
+- With State file format `kit templates`, `TASKS.md` and `HANDOFF.md`
+  take the current template's text above their first section, and the
+  current format of their lines: holder lines before 1.10.0 renamed, a
+  dropped task marked `DISMISSED`, the Session Log's Developer column
+  and Open Questions heading from 1.6.0, any section the template has
+  that the file lacks, and an empty Credentials In Transit section
+  removed.
+- The update ends with what it changed, under `Brought up to date:`, and
+  one numbered checklist, `Left for the session:`, read from the
+  repository as it is now: a derived Title prefix to check, a task whose
+  slug is `temp`, `import` or `backfill`, values still under Credentials
+  In Transit, `kit standard` with no keys, files still naming the kit's
+  old paths, an `AGENTS.md` link or text that repeats `HOUSE.md`, and the
+  two GitHub settings to confirm. A second update changes nothing.
+- The README's update prompt does the checklist and nothing from this
+  file. `check.sh` tests an update from a repository several releases
+  behind, and that a second one changes nothing.
+
+Not carried into the update: 2.2.0's suggestion to look for en dashes in
+a repository's own files, because a record may hold them and the house
+rules already govern what a session writes.
+
 ## 2.7.0
 
 A close no longer depends on values kept only in the conversation, so a
