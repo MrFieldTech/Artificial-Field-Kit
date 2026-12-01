@@ -55,6 +55,45 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Make Updates Self Sufficient
+
+HOLDING | GRM / MRFIELDTECH | 261201 013710
+
+**Slug:** `self-sufficient-update`
+**Status:** ACTIVE
+**Opened:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-12-01, in a Claude Code Project thread: "I
+think the update script should properly add any missing data.
+Additionally, it seems weird that it would need to review every update,
+shouldn't all that information just be collapsed so it doesn't have to
+read through every iteration of the repo?"
+
+**Background.** At 2.7.0, `afk.sh update` replaces the kit-owned files
+and the `AGENTS.md` pointer and, for a 1.x repository, the `CLAUDE.md`
+import line, and nothing else. Step 4 of the README's update prompt has
+the session do whatever `CHANGELOG.md` says each release requires, so a
+repository several releases behind must read every entry since its own
+and apply each one's steps: Session Settings keys added by 1.5.0
+(Secrets checks), 2.3.0 (Security skills) and 2.5.0 (Title prefix),
+holder lines renamed by 1.10.0, a Developer column and a renamed Open
+Questions heading in `HANDOFF.md` by 1.6.0, Credentials In Transit
+removed by 1.7.0, and old paths changed by 2.0.0. The text above Open
+Tasks in this repository's own `TASKS.md` had already drifted from the
+template 2.7.0 changed.
+
+**What is asked.** `afk.sh update` brings a repository to the current
+release's state in one pass from any earlier release: it adds missing
+Session Settings keys with values derived as First Run derives them,
+without touching the rest of `CLAUDE.md`, and brings `TASKS.md` and
+`HANDOFF.md` to the current format. What only a session can do collapses
+into one checklist the update prints from the repository's current state.
+`CHANGELOG.md` stays as history, not migration steps. Release as the next
+version, keep `check.sh` passing, and merge `preview` into `main`
+afterwards (MrFieldTech, through the coordinator, 2026-12-01).
+
+**Stopping point.** Claimed. Next: write the migration in `afk.sh`.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
