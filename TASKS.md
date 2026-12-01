@@ -55,23 +55,6 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
-### Keep The Host Prefix Rule To Project Threads
-
-HOLDING | GRM / MRFIELDTECH | 261201 001031
-
-**Slug:** `scope-host-prefix`
-**Status:** ACTIVE
-**Opened:** 2026-12-01
-
-**Why.** MrFieldTech, 2026-12-01, after asking whether 2.5.0 conflicts with
-sessions outside a Claude Code Project: two edge cases reach past Project
-threads. The rule that a host's `claude/` prefix is never taken also
-caught a plain cloud session whose own Branch prefix is `claude`, and a
-repository without the new Title prefix key had no rule for its titles.
-MrFieldTech chose to fix both as 2.6.1 and promote `preview` to `main`.
-
-**Stopping point.** Claimed. First step: the two edits in `HOUSE.md`.
-
 ### Review The Mirrored Cybersecurity Skills
 
 **Slug:** `security-skill-review`
@@ -166,6 +149,26 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Keep The Host Prefix Rule To Project Threads
+
+DROPPED | GRM / MRFIELDTECH | 261201 001155
+HOLDING | GRM / MRFIELDTECH | 261201 001031
+
+**Slug:** `scope-host-prefix`
+**Status:** DONE
+**Opened:** 2026-12-01
+**Closed:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-12-01, after asking whether 2.5.0 conflicts with
+sessions outside a Claude Code Project: two edge cases reach past Project
+threads. The rule that a host's `claude/` prefix is never taken also
+caught a plain cloud session whose own Branch prefix is `claude`, and a
+repository without the new Title prefix key had no rule for its titles.
+MrFieldTech chose to fix both as 2.6.1 and promote `preview` to `main`.
+
+**Done.** Release 2.6.1 in `65d43f0..edec58c`, merged into `preview` and
+then `main` at MrFieldTech's request.
 
 ### Refresh The Mirrored Design Skills
 
