@@ -225,6 +225,15 @@ so do these:
   `session-close`. The host's reviewer and assignee steps are best effort:
   a failure in one is not reported as a failure, and none of them waits
   on or replaces the kit's own merge.
+- **Project instructions.** Their current text is
+  `.claude/afk/templates/project-instructions.txt`. When an install or
+  update brings it new or changed, by First Run in `session-open` or the
+  checklist the update prints, the thread's reply gives it under a line
+  reading `Project instructions:`, whole, in a fenced block of its own,
+  with the developer prefix the current instructions name in place of
+  `<PREFIX>`. When they name none, it leaves `<PREFIX>` and says so,
+  because the kit is public and holds no developer's prefix. The block is
+  for the coordinator, which cannot read the repository.
 - **Memory.** The host's project memory holds pointers only, such as which
   file in the repository holds a subject. Every fact goes in the
   repository, in a task's block, `HANDOFF.md` or a session reference,
@@ -246,6 +255,14 @@ so do these:
   question a thread raises in full, never shortened, with the owner's
   answers carried back to the thread. A thread asks its questions in its
   own replies, so the owner may answer there or in the project's chat.
+  It keeps one read-only thread per repository, `[<Title prefix>] Read
+  Only Inquiries`, opened with `temp`, which never creates a branch or
+  writes to the repository and is never resolved. When a thread's reply
+  gives a Project instructions block, it compares the block with the
+  Project's instructions, and when they differ replaces them and tells
+  the owner in one line, or, when it cannot edit them, gives the block to
+  the owner in full to paste. A block that still reads `<PREFIX>` waits
+  until the owner gives their developer prefix.
 
 ## Developers
 

@@ -47,6 +47,8 @@ Then:
 **Status:** TODO | ACTIVE | BLOCKED | DONE | DISMISSED
 **Opened:** <YYYY-MM-DD>
 **Blocked:** <what would unblock it, only when BLOCKED>
+**Merge to default:** <asked by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>, only once the owner asks>
+**Given in plaintext:** <each label, comma separated, only until the close that lists them>
 **Closed:** <YYYY-MM-DD, only when DONE or DISMISSED>
 **Dismissed:** <why the work will not be done, only when DISMISSED>
 ```
@@ -174,6 +176,118 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Flag Project Instructions Updates
+
+DROPPED | GRM / MRFIELDTECH | 261201 022204
+HOLDING | GRM / MRFIELDTECH | 261201 021600
+
+**Slug:** `project-instructions`
+**Status:** DONE
+**Opened:** 2026-12-01
+**Merge to default:** asked by GRM / MRFIELDTECH, 261201 023038
+**Closed:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-12-01: when installing or updating the kit, the
+session should tell the coordinator that a new set of Project instructions
+needs to be pasted into the project settings. The coordinator relays a
+thread's report and cannot read the repository, so the text has to appear
+in full in the thread's reply.
+
+**Background.** The Project instructions text lives only in `README.md`,
+under Claude Code Projects, which no repository installs. `afk.sh` has no
+way to tell whether it changed since the release a repository had.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-01: the text lives in a kit-owned file,
+  `.claude/afk/templates/project-instructions.txt`, which `README.md`
+  quotes and `check.sh` keeps equal, and an install or update raises it
+  only when it is new to the repository or changed.
+- MrFieldTech, 2026-12-01: the coordinator handles it without asking. The
+  thread's reply gives the whole text under a line reading `Project
+  instructions:`; the coordinator compares it with the Project's
+  instructions, replaces them when they differ and says so in one line,
+  and gives it to the owner to paste only when it cannot edit them. The
+  instructions themselves carry that clause.
+- MrFieldTech, 2026-12-01: the instructions gain the standing read-only
+  thread, `[ACRONYM] Read Only Inquiries`, which never creates a branch
+  or writes to the repository.
+- MrFieldTech, 2026-12-01: the session fills in the developer prefix the
+  current instructions name. The prefix stays in the instructions because
+  a Project thread's branch names the host, so the kit cannot learn it
+  any other way.
+
+**Done.** Release 2.9.0 has `.claude/afk/templates/project-instructions.txt`
+as the text, an install or update give it whole for the coordinator when
+it is new or changed, and the instructions carry the read-only thread and
+the coordinator's compare and replace clause.
+
+### Make Updates Self Sufficient
+
+DROPPED | GRM / MRFIELDTECH | 261201 014444
+HOLDING | GRM / MRFIELDTECH | 261201 013710
+
+**Slug:** `self-sufficient-update`
+**Status:** DONE
+**Opened:** 2026-12-01
+**Closed:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-12-01, in a Claude Code Project thread: "I
+think the update script should properly add any missing data.
+Additionally, it seems weird that it would need to review every update,
+shouldn't all that information just be collapsed so it doesn't have to
+read through every iteration of the repo?"
+
+**Background.** At 2.7.0, `afk.sh update` replaces the kit-owned files
+and the `AGENTS.md` pointer and, for a 1.x repository, the `CLAUDE.md`
+import line, and nothing else. Step 4 of the README's update prompt has
+the session do whatever `CHANGELOG.md` says each release requires, so a
+repository several releases behind must read every entry since its own
+and apply each one's steps: Session Settings keys added by 1.5.0
+(Secrets checks), 2.3.0 (Security skills) and 2.5.0 (Title prefix),
+holder lines renamed by 1.10.0, a Developer column and a renamed Open
+Questions heading in `HANDOFF.md` by 1.6.0, Credentials In Transit
+removed by 1.7.0, and old paths changed by 2.0.0. The text above Open
+Tasks in this repository's own `TASKS.md` had already drifted from the
+template 2.7.0 changed.
+
+**What is asked.** `afk.sh update` brings a repository to the current
+release's state in one pass from any earlier release: it adds missing
+Session Settings keys with values derived as First Run derives them,
+without touching the rest of `CLAUDE.md`, and brings `TASKS.md` and
+`HANDOFF.md` to the current format. What only a session can do collapses
+into one checklist the update prints from the repository's current state.
+`CHANGELOG.md` stays as history, not migration steps. Release as the next
+version and keep `check.sh` passing. MrFieldTech, 2026-12-01, through the
+coordinator: close into `preview` only, and merge `preview` into `main`
+only when asked.
+
+**Decisions.** GRM / MRFIELDTECH, 2026-12-01, taken by the session
+within the request, which settled the design, so no grilling round ran:
+
+- The update reads the repository as it is now and never replays a
+  release, so one pass works from any release.
+- With State file format `kit templates`, the text above the first
+  section of `TASKS.md` and `HANDOFF.md` is the kit's and is rewritten
+  from the template; task blocks and records are only reformatted line by
+  line. Another State file format leaves both files alone, with a
+  checklist item.
+- Title prefix is derived from the initials of the repository's name, as
+  First Run does, and always raised on the checklist to confirm, since the
+  update cannot see an acronym the developer's host instructions declare.
+- 2.2.0's suggestion to look for en dashes is not carried: records hold
+  them, and the house rules govern what sessions write.
+
+**Outcome.** Release 2.8.0. `afk.sh update` adds the `HOUSE.md` import
+and every missing Session Settings key, brings `TASKS.md` and
+`HANDOFF.md` to the current format, and prints `Brought up to date:` and
+one `Left for the session:` checklist. The README's update prompt does
+the checklist and reads no changelog steps; `CLAUDE.md` and the README
+make every future format change a step of the update. `check.sh` tests an
+update from a repository several releases behind, and that a second one
+changes nothing. This repository's own `TASKS.md` took the 2.7.0
+template text it had missed.
 
 ### Queue The Task Block Guard
 

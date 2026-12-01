@@ -8,8 +8,9 @@
 #   bash .claude/afk/afk.sh status
 #       Print the one line session-open reports as Kit:. Changes nothing.
 #   bash .claude/afk/afk.sh update
-#       Fetch the kit from the source MANIFEST records and install it over the
-#       copy here. Commits nothing.
+#       Fetch the kit from the source MANIFEST records, install it over the
+#       copy here, bring the repository's own files to the current release,
+#       and print what is left for the session. Commits nothing.
 #
 # Kit-owned files are everything under .claude/afk/ and the two skill
 # directories, and the outside skills and agents the kit mirrors under
@@ -19,12 +20,18 @@
 # .claude/agents/, and MANIFEST lists them under vendored. A mirrored skill
 # or agent whose place already holds one of the repository's own stops the
 # install, which changes nothing. An install replaces the kit-owned files
-# whole and touches nothing else but the kit's pointer block at the top of
-# AGENTS.md, which it writes, adds or rewrites,
-# except when it moves a repository from a release before 2.0.0, when the
-# kit was Claude-Kit and lived in .claude/kit/: then it also removes
-# .claude/kit/, points the CLAUDE.md import at .claude/afk/HOUSE.md, and
-# lists every other file that still names the old paths.
+# whole and writes, adds or rewrites the kit's pointer block at the top of
+# AGENTS.md. In a repository that already had the kit, any release, it
+# then brings the repository's own files to the current release: CLAUDE.md
+# gains its import and every Session Settings key it lacks, and TASKS.md
+# and HANDOFF.md take the current template's text above their first
+# section and the current format of their lines, with nothing else in them
+# touched. From a release before 2.0.0, when the kit was Claude-Kit and
+# lived in .claude/kit/, it also removes .claude/kit/, points the
+# CLAUDE.md import at .claude/afk/HOUSE.md, and lists every other file that
+# still names the old paths. Last it prints what it changed and one
+# checklist of what only a session can do, read from the repository as it
+# is now, so no release's steps are read from CHANGELOG.md.
 # An install or update refuses to overwrite a kit-owned file edited in place
 # unless given --discard-local-edits, because the edit may be the only copy
 # of a fix that belongs in the kit.
@@ -248,6 +255,7 @@ agents_pointer() {
   [ -f "$block" ] || return 0
   if [ -L "$agents" ]; then
     printf 'AGENTS.md is a link, so the kit wrote no pointer into it. Replace it with a file for tools other than Claude Code to find the kit\n'
+    left "Replace the AGENTS.md link with a file holding the repository's own text, if any, and run the update again, so tools other than Claude Code find the kit"
     return 0
   fi
   if [ ! -e "$agents" ]; then
@@ -261,6 +269,7 @@ agents_pointer() {
     { cat "$block"; printf '\n'; cat "$agents"; } > "$agents.afk"
     mv "$agents.afk" "$agents"
     printf 'Added the kit'"'"'s pointer to the top of AGENTS.md, above the text already there\n'
+    left "Remove any text below the kit's pointer in AGENTS.md that only repeats HOUSE.md"
   elif [ "$starts" = 1 ] && [ "$ends" = 1 ]; then
     awk -v block="$block" -v start="$POINTER_START" -v end="$POINTER_END" '
       index($0, start) == 1 { while ((getline line < block) > 0) print line; skip = 1; next }
@@ -275,6 +284,326 @@ agents_pointer() {
     fi
   else
     printf 'AGENTS.md has a broken kit pointer, %s start and %s end markers, so the kit left it as it is. Remove the block and run the update again\n' "$starts" "$ends"
+    left "Remove the broken kit pointer block from AGENTS.md and run the update again"
+  fi
+}
+
+# What an update brings up to date beyond the kit-owned files, and what it
+# leaves for the session. Each is one line, printed after the install. The
+# update reads the repository as it is now, so a repository several
+# releases behind reaches the current release in one pass, whatever it
+# started from, and no step is read from CHANGELOG.md.
+UPDATED=()
+LEFT=()
+updated() { UPDATED+=("$*"); }
+left() { LEFT+=("$*"); }
+
+# Replace a file with its rewrite when the two differ. Returns 1 when they
+# do not, so the caller reports only what changed.
+replace_if_changed() {
+  local file="$1"
+  if cmp -s "$file" "$file.afk"; then
+    rm -f "$file.afk"
+    return 1
+  fi
+  mv "$file.afk" "$file"
+}
+
+# The Session Settings section of a CLAUDE.md, from its heading to the next.
+settings_section() {
+  awk '/^## /{ on = ($0 ~ /^## Session Settings[[:space:]]*$/) } on' "$1"
+}
+
+# The value of a Session Settings key, its first line only.
+setting() {
+  settings_section "$1" | sed -n "s/^- \*\*$2:\*\* *//p" | head -n 1 | tr -d '`'
+}
+
+# The repository's owner and name, from its remote. The owner is the path
+# segment before the name, as First Run in session-open reads it.
+remote_part() {
+  local url
+  url="$(git -C "$1" remote get-url origin 2>/dev/null || true)"
+  url="${url%/}"
+  url="${url%.git}"
+  case "$2" in
+    name) [ -n "$url" ] && printf '%s\n' "${url##*[/:]}" || basename "$1" ;;
+    owner)
+      url="${url%[/:]*}"
+      [ -n "$url" ] && [ "${url##*[/:]}" != "$url" ] && printf '%s\n' "${url##*[/:]}" ;;
+  esac
+}
+
+# A value for a Session Settings key the repository lacks, derived as First
+# Run derives it, or the template's default. Prints "<value>\t<how>", with
+# how empty for a default, and nothing when the template's value is a
+# placeholder the update cannot fill.
+derive_setting() {
+  local target="$1" key="$2" default="$3" value
+  case "$key" in
+    Owner)
+      value="$(remote_part "$target" owner)"
+      printf '%s\t%s\n' "${value:-the owner}" "from the repository's remote"
+      ;;
+    "Default branch")
+      value="$(git -C "$target" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null || true)"
+      if [ -n "$value" ]; then
+        printf '`%s`\t%s\n' "${value#origin/}" "from the remote's default branch"
+      else
+        printf '%s\t\n' "$default"
+      fi
+      ;;
+    "Title prefix")
+      value="$(remote_part "$target" name | tr -cs 'A-Za-z0-9' ' ' \
+        | awk '{ for (i = 1; i <= NF; i++) printf "%s", toupper(substr($i, 1, 1)) }')"
+      printf '%s\t%s\n' "${value:-none}" "the first letter of each word of the repository's name"
+      ;;
+    *)
+      case "$default" in
+        *"<"*) ;;
+        *) printf '%s\t\n' "$default" ;;
+      esac
+      ;;
+  esac
+}
+
+# Add one line to the Session Settings section: after the whole bullet of
+# the key named, or before the first bullet when none is named.
+insert_setting() {
+  local claude="$1"
+  AFTER="$2" LINE="$3" awk '
+    BEGIN { after = ENVIRON["AFTER"]; line = ENVIRON["LINE"]; mark = "- **" after ":**" }
+    /^## / { on = ($0 ~ /^## Session Settings[[:space:]]*$/) }
+    pending && !/^[ \t]+[^ \t]/ { print line; pending = 0; done = 1 }
+    on && !done && after == "" && /^- \*\*/ { print line; done = 1 }
+    on && !done && after != "" && index($0, mark) == 1 { pending = 1 }
+    { print }
+    END { if (pending) print line }
+  ' "$claude" > "$claude.afk"
+  mv "$claude.afk" "$claude"
+}
+
+# CLAUDE.md: the import, every Session Settings key in the template, in
+# its order, and the kit's old paths in the settings' values. Nothing else
+# in the file is touched.
+bring_claude() {
+  local target="$1" claude="$1/CLAUDE.md" template="$1/.claude/afk/templates/CLAUDE.md"
+  if ! grep -qx '@\.claude/afk/HOUSE\.md' "$claude"; then
+    { printf '@.claude/afk/HOUSE.md\n\n'; cat "$claude"; } > "$claude.afk"
+    mv "$claude.afk" "$claude"
+    updated "CLAUDE.md: added the import of the house rules, @.claude/afk/HOUSE.md, as its first line"
+  fi
+
+  local present key default value how previous="" derived
+  present="$(settings_section "$claude" | sed -n 's/^- \*\*\([^*]*\):\*\*.*/\1/p')"
+  while IFS= read -r key; do
+    if grep -qxF "$key" <<< "$present"; then
+      previous="$key"
+      continue
+    fi
+    default="$(sed -n "s/^- \*\*$key:\*\* *//p" "$template" | head -n 1)"
+    derived="$(derive_setting "$target" "$key" "$default")"
+    if [ -z "$derived" ]; then
+      left "Add the Session Settings key $key to CLAUDE.md, as HOUSE.md defines it under Session Settings keys"
+      continue
+    fi
+    value="${derived%%$'\t'*}"
+    how="${derived#*$'\t'}"
+    insert_setting "$claude" "$previous" "- **$key:** $value"
+    previous="$key"
+    if [ -n "$how" ]; then
+      updated "CLAUDE.md: added the Session Settings key $key: $value, $how"
+    else
+      updated "CLAUDE.md: added the Session Settings key $key: $value, the default"
+    fi
+    if [ "$key" = "Title prefix" ]; then
+      left "Check Title prefix in CLAUDE.md, set to $value from the repository's name. When the repository's titles already use another acronym, or should have none, change it"
+    fi
+  done < <(sed -n 's/^- \*\*\([^*]*\):\*\*.*/\1/p' "$template")
+
+  # Before 2.0.0 the kit lived in .claude/kit/. A setting's value is a live
+  # instruction, so its old paths change; the rest of the file is listed
+  # by the move for the session to read.
+  awk '
+    /^## / { on = ($0 ~ /^## Session Settings[[:space:]]*$/) }
+    on { gsub(/\.claude\/kit\//, ".claude/afk/"); gsub(/kit\.sh/, "afk.sh"); gsub(/KIT_SOURCE/, "AFK_SOURCE") }
+    { print }
+  ' "$claude" > "$claude.afk"
+  replace_if_changed "$claude" \
+    && updated "CLAUDE.md: changed the kit's paths before 2.0.0, .claude/kit/ and kit.sh, to .claude/afk/ and afk.sh in the Session Settings" \
+    || true
+}
+
+# Replace the text above a heading with the template's text above it. That
+# text is the kit's description of the file, never the repository's record.
+refresh_top() {
+  local file="$1" template="$2" heading="$3" name
+  name="$(basename "$file")"
+  if ! grep -qxF "$heading" "$file"; then
+    left "$name has no $heading heading, so the update did not bring its format up to date. Rebuild it from .claude/afk/templates/$name, keeping every entry"
+    return 1
+  fi
+  { sed -n "/^$heading\$/q;p" "$template"; sed -n "/^$heading\$/,\$p" "$file"; } > "$file.afk"
+  replace_if_changed "$file" \
+    && updated "$name: rewrote the text above $heading from the current template" \
+    || true
+}
+
+# TASKS.md: the text above Open Tasks, holder lines before 1.10.0, which
+# read ACTIVE and INACTIVE, and a task dropped before 1.10.0, which is now
+# DISMISSED.
+bring_tasks() {
+  local target="$1" tasks="$1/TASKS.md" count
+  refresh_top "$tasks" "$target/.claude/afk/templates/TASKS.md" "## Open Tasks" || return 0
+  count="$(grep -cE '^(ACTIVE|INACTIVE) \| [^|]+ \| ' "$tasks" || true)"
+  if [ "$count" != 0 ]; then
+    sed -E 's/^ACTIVE (\| [^|]+ \| )/HOLDING \1/; s/^INACTIVE (\| [^|]+ \| )/DROPPED \1/' "$tasks" > "$tasks.afk"
+    mv "$tasks.afk" "$tasks"
+    updated "TASKS.md: renamed $count holder lines, ACTIVE to HOLDING and INACTIVE to DROPPED"
+  fi
+  awk '
+    function flush() {
+      if (n && dropped) { for (i = 1; i <= n; i++) {
+        if (block[i] ~ /^\*\*Status:\*\* DONE[[:space:]]*$/) block[i] = "**Status:** DISMISSED"
+        sub(/^\*\*Dropped:\*\*/, "**Dismissed:**", block[i]) } }
+      for (i = 1; i <= n; i++) print block[i]
+      n = 0; dropped = 0
+    }
+    /^##/ { flush() }
+    /^\*\*Dropped:\*\*/ { dropped = 1 }
+    { block[++n] = $0 }
+    END { flush() }
+  ' "$tasks" > "$tasks.afk"
+  replace_if_changed "$tasks" \
+    && updated "TASKS.md: marked each task with a Dropped: line DISMISSED, its line now Dismissed:" \
+    || true
+  if ! grep -qx '## Closed Tasks' "$tasks"; then
+    printf '\n## Closed Tasks\n' >> "$tasks"
+    updated "TASKS.md: added the Closed Tasks heading"
+  fi
+  local slug
+  for slug in temp import backfill; do
+    grep -qx "\*\*Slug:\*\* \`$slug\`" "$tasks" \
+      && left "Rename the task whose slug is $slug in TASKS.md, and its branch if it has one: /session-open $slug no longer resumes a task"
+  done
+  return 0
+}
+
+# HANDOFF.md: the text above the Session Log, the Open Questions heading
+# before 1.6.0, the Session Log's Developer column, every section the
+# template has, and Credentials In Transit, which references replaced.
+bring_handoff() {
+  local target="$1" handoff="$1/HANDOFF.md" template="$1/.claude/afk/templates/HANDOFF.md"
+  refresh_top "$handoff" "$template" "## Session Log" || return 0
+  if grep -q '^## Open Questions For ' "$handoff"; then
+    sed 's/^## Open Questions For .*/## Open Questions/' "$handoff" > "$handoff.afk"
+    mv "$handoff.afk" "$handoff"
+    updated "HANDOFF.md: renamed its Open Questions For heading to Open Questions"
+  fi
+  awk '
+    /^## / { on = ($0 == "## Session Log"); row = 0 }
+    on && /^\|/ {
+      row++
+      if (row == 1) add = ($0 !~ /\| *Developer *\|/)
+      if (add && match($0, /^\|[^|]*\|/)) {
+        cell = (row == 1) ? " Developer |" : (row == 2) ? "---|" : " not recorded |"
+        $0 = substr($0, 1, RLENGTH) cell substr($0, RLENGTH + 1)
+      }
+    }
+    { print }
+  ' "$handoff" > "$handoff.afk"
+  replace_if_changed "$handoff" \
+    && updated "HANDOFF.md: added the Session Log's Developer column, not recorded in each earlier row" \
+    || true
+
+  local heading next found body
+  while IFS= read -r heading; do
+    grep -qxF "$heading" "$handoff" && continue
+    # The template's section, placed before the next of its sections the
+    # file has, or at the end.
+    body="$(awk -v h="$heading" '/^## /{ on = ($0 == h) } on' "$template")"
+    found=""
+    while IFS= read -r next; do
+      if [ -n "$found" ] && grep -qxF "$next" "$handoff"; then
+        found="$next"
+        break
+      fi
+      [ "$next" = "$heading" ] && found=pending
+    done < <(grep '^## ' "$template")
+    if [ "$found" = pending ] || [ -z "$found" ]; then
+      { cat "$handoff"; printf '\n%s\n' "$body"; } > "$handoff.afk"
+    else
+      NEXT="$found" BODY="$body" awk '$0 == ENVIRON["NEXT"] && !done { print ENVIRON["BODY"]; print ""; done = 1 } { print }' \
+        "$handoff" > "$handoff.afk"
+    fi
+    mv "$handoff.afk" "$handoff"
+    updated "HANDOFF.md: added the ${heading#\#\# } section"
+  done < <(grep '^## ' "$template")
+
+  if grep -qx '## Credentials In Transit' "$handoff"; then
+    body="$(awk '/^## /{ on = ($0 == "## Credentials In Transit"); next } on && NF' "$handoff")"
+    if [ "$body" = "None." ]; then
+      awk '
+        /^## / { skip = ($0 == "## Credentials In Transit") }
+        skip { next }
+        { print }
+      ' "$handoff" > "$handoff.afk"
+      mv "$handoff.afk" "$handoff"
+      updated "HANDOFF.md: removed the empty Credentials In Transit section, which session references replaced"
+    else
+      left "HANDOFF.md holds values under Credentials In Transit. Move each into a session reference's companion with secrets.py place, or into its home, then remove the section, unless the authority file requires it"
+    fi
+  fi
+}
+
+# The state a repository holds that no file shows the update: what only a
+# session can check, from the repository as it is now.
+bring_rest() {
+  local target="$1" claude="$1/CLAUDE.md" credentials
+  credentials="$(setting "$claude" Credentials)"
+  if [ "$credentials" = "kit standard" ] && [ ! -f "$target/secrets-recipients.txt" ]; then
+    left "Credentials is kit standard and there is no secrets-recipients.txt: run Setting it up in .claude/afk/credentials.md, or set Credentials to none when the repository holds no credentials and will hold none"
+  fi
+  left "Through the session's GitHub access, confirm Automatically delete head branches is on, and, when the repository is public, secret scanning with push protection. Each one off is an Action needed: line in the reply"
+}
+
+# Bring a repository that already had the kit up to the current release,
+# then print what changed and what is left. A repository whose CLAUDE.md
+# has no Session Settings has not run First Run, which writes all of it.
+bring_up_to_date() {
+  local target="$1" format
+  if [ ! -f "$target/CLAUDE.md" ] || [ -z "$(settings_section "$target/CLAUDE.md")" ]; then
+    left "CLAUDE.md has no Session Settings section: run /session-open, whose First Run writes it with TASKS.md and HANDOFF.md"
+  else
+    bring_claude "$target"
+    format="$(setting "$target/CLAUDE.md" "State file format")"
+    if [ "$format" = "kit templates" ]; then
+      [ -f "$target/TASKS.md" ] && bring_tasks "$target"
+      [ -f "$target/HANDOFF.md" ] && bring_handoff "$target"
+    else
+      left "State file format is not kit templates, so the update left TASKS.md and HANDOFF.md as they are. Check them against the rule the authority file names"
+    fi
+    bring_rest "$target"
+  fi
+}
+
+# The Project instructions are new to the repository or changed in this
+# release. A Claude Code Project keeps them in its settings, which no file
+# reaches, and its coordinator cannot read the repository, so the session
+# gives them whole in its reply for the coordinator to compare and apply.
+project_instructions() {
+  left "When this session is a thread of a Claude Code Project: the Project instructions are new to this repository or changed in this release. In the session's own reply, under a line reading Project instructions:, give the text of .claude/afk/templates/project-instructions.txt whole, in a fenced block of its own, with the developer prefix the session took from the current instructions in place of <PREFIX>, or <PREFIX> left when they name none, with a line saying the instructions name no developer prefix. The coordinator compares it with the instructions and replaces them when they differ, or gives it to the owner to paste. Outside a Claude Code Project, skip this item"
+}
+
+print_report() {
+  local line n=0
+  if [ "${#UPDATED[@]}" -gt 0 ]; then
+    printf 'Brought up to date:\n'
+    for line in "${UPDATED[@]}"; do printf '  %s\n' "$line"; done
+  fi
+  if [ "${#LEFT[@]}" -gt 0 ]; then
+    printf 'Left for the session, the whole of what this update requires:\n'
+    for line in "${LEFT[@]}"; do n=$((n + 1)); printf '  %s. %s\n' "$n" "$line"; done
   fi
 }
 
@@ -302,6 +631,12 @@ cmd_install() {
   local old=""
   if [ ! -f "$target/$MANIFEST" ] && [ -f "$target/$OLD_MANIFEST" ]; then
     old=old
+  fi
+
+  # A repository that had the kit is brought up to date after the install.
+  local had=""
+  if [ -f "$target/$MANIFEST" ] || [ -n "$old" ]; then
+    had=yes
   fi
 
   if { [ -f "$target/$MANIFEST" ] || [ -n "$old" ]; } && [ "$discard" -eq 0 ]; then
@@ -343,6 +678,11 @@ cmd_install() {
     done
   fi
 
+  # The Project instructions the repository had, to tell after the install
+  # whether this release changed them.
+  local instructions="templates/project-instructions.txt" before=""
+  [ -f "$target/.claude/afk/$instructions" ] && before="$(cat "$target/.claude/afk/$instructions")"
+
   local dir
   for dir in "${AFK_DIRS[@]}"; do
     rm -rf "${target:?}/$dir"
@@ -383,13 +723,18 @@ cmd_install() {
   printf 'Installed Artificial Field Kit %s, commit %s, into %s\n' "$version" "${commit:0:7}" "$target"
   agents_pointer "$target" "$target/.claude/afk/templates/AGENTS.md"
   [ -z "$old" ] || move_old "$target"
+  [ -z "$had" ] || bring_up_to_date "$target"
+  if [ "$(cat "$target/.claude/afk/$instructions")" != "$before" ]; then
+    project_instructions
+  fi
+  print_report
 }
 
 # The rest of the move from a release before 2.0.0. The import in CLAUDE.md
 # is rewritten here, because without it the house rules stop loading. Every
-# other mention of the old paths is listed for the session to change, by the
-# 2.0.0 entry in the kit's CHANGELOG.md, because only it can tell a live
-# instruction from a record of what happened.
+# other mention of the old paths is listed for the session to change, by
+# the checklist item below, because only it can tell a live instruction
+# from a record of what happened.
 move_old() {
   local target="$1" files
   printf 'Moved the kit from .claude/kit/ to .claude/afk/\n'
@@ -405,6 +750,7 @@ move_old() {
   if [ -n "$files" ]; then
     printf 'These files still name the kit as it was before 2.0.0:\n'
     printf '%s\n' "$files" | sed 's/^/  /'
+    left "In each file listed above as naming the kit before 2.0.0, change every live instruction: .claude/kit/ to .claude/afk/, kit.sh to afk.sh, KIT_SOURCE to AFK_SOURCE, KIT_PRIVATE_TERMS to AFK_PRIVATE_TERMS and Claude-Kit to Artificial Field Kit, including a build or CI step that runs secrets.py or secrets-decrypt.mjs. Leave records as they are: closed task blocks, the session log, decisions, .claude/references/, .claude/imported/ and earlier task names"
   fi
 }
 

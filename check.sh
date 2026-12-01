@@ -16,7 +16,8 @@
 #    README's update block names it.
 # 6. An install into a scratch repository works end to end: the manifest,
 #    the status line, the guard against overwriting local edits, the
-#    pointer in AGENTS.md, the mirrored skills and agents, and the TODO
+#    pointer in AGENTS.md, an update bringing a repository's own files to
+#    the current release, the mirrored skills and agents, and the TODO
 #    sweep.
 # 7. The secrets tool stores, places, locks, checks, shows, rekeys and
 #    decrypts values with age, and prints the steps for keys. Skipped when
@@ -230,6 +231,13 @@ grep -qx "/session-open afk-update-${version//./-}" README.md \
   || fail "README.md's update block does not open with /session-open afk-update-${version//./-}"
 echo "check: version $version is recorded"
 
+# The Project instructions README.md gives are the ones an install or update
+# asks a Claude Code Project to paste.
+readme_instructions="$(awk '/^## Claude Code Projects$/{f=1} f&&/^```text$/{g=1;next} g&&/^```$/{exit} g' README.md)"
+[ "$readme_instructions" = "$(cat .claude/afk/templates/project-instructions.txt)" ] \
+  || fail "README.md's Project instructions differ from .claude/afk/templates/project-instructions.txt"
+echo "check: README.md quotes the Project instructions the kit installs"
+
 # 6. End to end, in a scratch repository with nothing of its own.
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
@@ -295,6 +303,129 @@ ln -s CLAUDE.md "$linked/AGENTS.md"
 AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$linked" >/dev/null
 [ "$(cat "$linked/CLAUDE.md")" = "the settings" ] || fail "install wrote the pointer through an AGENTS.md link"
 echo "check: AGENTS.md takes the kit's pointer and keeps the repository's own text"
+
+# An update brings a repository's own files to the current release in one
+# pass, whatever release it had: CLAUDE.md gains every Session Settings key
+# it lacks and keeps the rest, TASKS.md and HANDOFF.md take the current
+# format, a second update changes nothing, and what only a session can do
+# is printed as one checklist.
+behind="$scratch/behind"
+git init --quiet "$behind"
+git -C "$behind" remote add origin https://example.invalid/someone/Field-Notes_app.git
+AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$behind" >/dev/null
+cat > "$behind/CLAUDE.md" <<'BEHIND'
+@.claude/afk/HOUSE.md
+
+# Project
+
+## Session Settings
+
+- **Owner:** someone
+- **Default branch:** `main`
+- **Regenerate:** `python3 .claude/kit/todo_sweep.py
+  --exclude x`
+- **Credentials:** none
+- **State file format:** kit templates
+
+## Project rules
+
+- the repository's own rule
+BEHIND
+cat > "$behind/TASKS.md" <<'BEHIND'
+# Tasks
+
+an old description
+
+## Open Tasks
+
+### One
+
+INACTIVE | GRM / X | 261001 000000
+ACTIVE | GRM / X | 261001 000000
+
+**Slug:** `one`
+**Status:** ACTIVE
+
+### Two
+
+**Slug:** `temp`
+**Status:** DONE
+**Dropped:** not wanted
+BEHIND
+cat > "$behind/HANDOFF.md" <<'BEHIND'
+# Session Handoff
+
+an old description
+
+## Session Log
+
+| Date | Tasks touched | Work commits |
+|---|---|---|
+| 2026-01-01 | `one` | `abc1234` |
+
+## Decisions Made
+
+- a decision
+
+## Open Questions For someone
+
+- a question?
+
+## Credentials In Transit
+
+None.
+
+## Flagged As Unverified
+
+- a flag
+BEHIND
+brought="$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$behind")"
+template_keys="$(sed -n 's/^- \*\*\([^*]*\):\*\*.*/\1/p' "$scratch/kit/.claude/afk/templates/CLAUDE.md")"
+behind_keys="$(sed -n '/^## Session Settings$/,/^## Project rules$/ s/^- \*\*\([^*]*\):\*\*.*/\1/p' "$behind/CLAUDE.md")"
+[ "$behind_keys" = "$template_keys" ] \
+  || fail "the update did not give CLAUDE.md every Session Settings key in the template's order: $(paste -sd , <<< "$behind_keys")"
+grep -qx -- '- \*\*Owner:\*\* someone' "$behind/CLAUDE.md" || fail "the update changed a Session Settings value it should keep"
+grep -qx -- '- \*\*Title prefix:\*\* FNA' "$behind/CLAUDE.md" || fail "the update did not derive Title prefix from the repository's name"
+grep -qx '  --exclude x`' "$behind/CLAUDE.md" || fail "the update broke a setting that runs over two lines"
+grep -qF 'python3 .claude/afk/todo_sweep.py' "$behind/CLAUDE.md" || fail "the update left a setting naming .claude/kit/"
+grep -qx -- "- the repository's own rule" "$behind/CLAUDE.md" || fail "the update lost CLAUDE.md's own text"
+[ "$(sed -n '/^## Open Tasks$/q;p' "$behind/TASKS.md")" = "$(sed -n '/^## Open Tasks$/q;p' "$scratch/kit/.claude/afk/templates/TASKS.md")" ] \
+  || fail "the update did not take the template's text above Open Tasks"
+grep -qx 'HOLDING | GRM / X | 261001 000000' "$behind/TASKS.md" || fail "the update did not rename an ACTIVE holder line"
+grep -qx 'DROPPED | GRM / X | 261001 000000' "$behind/TASKS.md" || fail "the update did not rename an INACTIVE holder line"
+grep -qx '\*\*Dismissed:\*\* not wanted' "$behind/TASKS.md" || fail "the update did not turn a Dropped: line into Dismissed:"
+[ "$(grep -c '^\*\*Status:\*\* DISMISSED$' "$behind/TASKS.md")" = 1 ] || fail "the update did not mark the dropped task, and only it, DISMISSED"
+grep -qx '## Closed Tasks' "$behind/TASKS.md" || fail "the update did not add the Closed Tasks heading"
+grep -qx '| 2026-01-01 | not recorded | `one` | `abc1234` |' "$behind/HANDOFF.md" || fail "the update did not add the Session Log's Developer column"
+grep -qx '## Open Questions' "$behind/HANDOFF.md" || fail "the update did not rename Open Questions For"
+grep -q 'Credentials In Transit' "$behind/HANDOFF.md" && fail "the update kept an empty Credentials In Transit section"
+[ "$(grep '^## ' "$behind/HANDOFF.md")" = "$(grep '^## ' "$scratch/kit/.claude/afk/templates/HANDOFF.md")" ] \
+  || fail "HANDOFF.md's sections after the update are not the template's, in its order"
+grep -qx -- '- a flag' "$behind/HANDOFF.md" || fail "the update lost HANDOFF.md's own text"
+grep -q '^Left for the session' <<< "$brought" || fail "the update printed no checklist"
+grep -qE '^  [0-9]+\. Rename the task whose slug is temp' <<< "$brought" || fail "the checklist did not name a task whose slug is temp"
+grep -qE '^  [0-9]+\. Check Title prefix' <<< "$brought" || fail "the checklist did not ask to check a derived Title prefix"
+for file in CLAUDE.md TASKS.md HANDOFF.md; do cp "$behind/$file" "$scratch/$file.once"; done
+again="$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$behind")"
+for file in CLAUDE.md TASKS.md HANDOFF.md; do
+  cmp -s "$behind/$file" "$scratch/$file.once" || fail "a second update changed $file"
+done
+grep -q '^Brought up to date' <<< "$again" && fail "a second update reported changes"
+echo "check: an update brings a repository's own files to the current release in one pass"
+
+# An install asks a Claude Code Project to paste its instructions when they
+# are new to the repository or changed, and not otherwise.
+asks='When this session is a thread of a Claude Code Project: the Project instructions'
+fresh="$scratch/fresh"
+git init --quiet "$fresh"
+grep -qF "$asks" <<< "$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$fresh")" \
+  || fail "a first install did not ask for the Project instructions"
+grep -qF "$asks" <<< "$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$fresh")" \
+  && fail "an install that kept the Project instructions asked for them"
+printf 'older instructions\n' > "$fresh/.claude/afk/templates/project-instructions.txt"
+grep -qF "$asks" <<< "$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$fresh" --discard-local-edits)" \
+  || fail "an install that changed the Project instructions did not ask for them"
+echo "check: an install asks for the Project instructions only when they are new or changed"
 
 # The mirrors: every skill and agent vendor/SOURCES installs everywhere is
 # installed and listed, a by-name skill only when Security skills names it,
@@ -453,7 +584,7 @@ grep -qx 'source: https://github.com/MrFieldTech/Artificial-Field-Kit' "$old/.cl
 grep -qF 'python3 .claude/kit/todo_sweep.py' "$old/CLAUDE.md" || fail "the move changed CLAUDE.md beyond its import"
 [ "$(cat "$old/TASKS.md")" = "$(printf '# Tasks\n\nthe project queue')" ] || fail "the move changed TASKS.md"
 grep -qx '  CLAUDE.md' <<< "$moved" || fail "the move did not list CLAUDE.md as still naming .claude/kit/"
-grep -q 'references' <<< "$moved" && fail "the move listed a session reference, which is a record and stays"
+grep -q '^  \.claude/references' <<< "$moved" && fail "the move listed a session reference, which is a record and stays"
 printf '# TODO\n\nGenerated by `.claude/kit/todo_sweep.py` from every `TODO:` in the repository.\n' > "$old/TODO.md"
 (cd "$old" && python3 .claude/afk/todo_sweep.py >/dev/null 2>&1) \
   || fail "the sweep refused a TODO.md written by its release before 2.0.0"
