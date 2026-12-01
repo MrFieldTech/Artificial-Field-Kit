@@ -67,47 +67,29 @@ before mirroring; each is read when a repository first names it under
 Security skills, and all of them are to be reviewed eventually. Some hold
 offensive security procedures.
 
-**Open questions, round 1.** Asked by GRM / MRFIELDTECH, 2026-12-01.
-Reading `session-close` found these values kept only in the conversation:
-the developer (steps 3, 4), the task branches worked (steps 1 to 8), the
-commit range for the Session Log row (step 4), the repository's
-visibility (step 2), the hash step 8 notes for step 9, the pull request
-URL (step 11), whether the owner asked for the merge into the default
-branch (steps 4, 9), and each value given in plaintext (step 11).
+**Decisions.**
 
-1. Which values are written down and which are recomputed?
-   a. (recommended) Recompute all but two. Developer: the task's top
-      `HOLDING` line. Branches worked: every task whose top holder line is
-      `HOLDING` for this developer, asking the owner when there is more
-      than one, since the same developer may have another session open.
-      Commit range: the commits after the one that added this session's
-      `HOLDING` line. Visibility and pull request URL: from GitHub again.
-      The step 8 hash: dropped, with step 9 checking
-      `git merge-base --is-ancestor origin/<integration>^1
-      origin/<integration>^2` instead, which proves from git alone that
-      the integration branch held nothing the task branch lacked. Written
-      down: the owner's request to merge into the default branch, and the
-      plaintext labels of question 3.
-   b. Write every value down, recomputing none.
-   c. Recompute only; write nothing, and lose the merge request and the
-      plaintext labels on a summary.
-2. Where does a written value go?
-   a. (recommended) The task's block in `TASKS.md`, committed and pushed
-      the moment the value is known, such as a `**Merge to default:**`
-      line when the owner asks, so a re-read on any tool finds it.
-   b. A trailer in the handoff commit's message, which exists only from
-      step 6 on.
-   c. A scratch file under `.claude/`, committed with the handoff.
-3. Can a plaintext value given in the conversation be recorded?
-   a. (recommended) Its label only, never the value: a
-      `**Given in plaintext:**` line in the task's block, written when the
-      value is given, and removed at close once the session reference
-      lists the label under Credentials.
-   b. Its label only, written at close step 2 rather than when given.
-   c. Not at all, as now.
+- MrFieldTech, 2026-12-01: a close recomputes every value it can from
+  git, GitHub or the state files, and writes down only what nothing else
+  holds. The developer comes from the task's top `HOLDING` line; the
+  branches worked are the tasks whose top holder line is `HOLDING` for this
+  developer, asking the owner when there is more than one; the commit
+  range is the commits after the one that added this session's `HOLDING`
+  line; visibility and the pull request URL are read from GitHub again.
+  The hash step 8 noted is dropped: step 9 checks instead that
+  `origin/<integration>^1` is an ancestor of `origin/<integration>^2`,
+  which proves the same thing from git alone. Written down: the owner's
+  request to merge into the default branch, and plaintext labels.
+- MrFieldTech, 2026-12-01: a written value goes in the task's block in
+  `TASKS.md`, committed and pushed the moment it is known, as a
+  `**Merge to default:**` line, so a re-read in any tool finds it.
+- MrFieldTech, 2026-12-01: a value given in plaintext is recorded by its
+  label only, never the value, on a `**Given in plaintext:**` line in the
+  task's block written when it is given, and removed at close once the
+  session reference lists the label under Credentials.
 
-**Stopping point.** Grilling round 1 asked, waiting on answers. Then
-edit `session-close` by the answers, and release.
+**Stopping point.** Grilling done. Next: edit `session-close`, `session-open`
+and `HOUSE.md` by the decisions, then release 2.7.0.
 
 ## Closed Tasks
 
