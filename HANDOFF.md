@@ -13,7 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
-| 2026-12-01 | GRM / MRFIELDTECH | `project-instructions`, DONE, merged into `preview`: release 2.9.0 makes the Project instructions a kit-owned file, has an install or update give them whole for the coordinator when they are new or changed, and adds the read-only thread and the coordinator's compare and replace clause to them | `064b291..6cbf3fb` |
+| 2026-12-01 | GRM / MRFIELDTECH | `project-instructions`, DONE, merged into `preview` and then `main` at MrFieldTech's request, with 2.8.0: release 2.9.0 makes the Project instructions a kit-owned file, has an install or update give them whole for the coordinator when they are new or changed, and adds the read-only thread and the coordinator's compare and replace clause to them | `064b291..6cbf3fb` |
 | 2026-12-01 | GRM / MRFIELDTECH | `self-sufficient-update`, DONE, merged into `preview`: release 2.8.0 has `afk.sh update` add missing Session Settings keys, bring `TASKS.md` and `HANDOFF.md` to the current format, and print one checklist of what is left, so no changelog steps are read | `4ca1154..28f6007` |
 | 2026-12-01 | GRM / MRFIELDTECH | `queue-block-guard`, DONE, merged into `preview` and then `main` at MrFieldTech's request: queues `task-block-guard` from `close-state`'s retrospective | none, handoff only |
 | 2026-12-01 | GRM / MRFIELDTECH | `close-state`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.7.0 has `session-close` read every value again from git, GitHub and the state files, checks ancestry at step 9 instead of a noted hash, and writes `**Merge to default:**` and `**Given in plaintext:**` lines into the task's block while working | `4eade7f..cbbb1e6` |

@@ -185,6 +185,7 @@ HOLDING | GRM / MRFIELDTECH | 261201 021600
 **Slug:** `project-instructions`
 **Status:** DONE
 **Opened:** 2026-12-01
+**Merge to default:** asked by GRM / MRFIELDTECH, 261201 023038
 **Closed:** 2026-12-01
 
 **Why.** MrFieldTech, 2026-12-01: when installing or updating the kit, the
