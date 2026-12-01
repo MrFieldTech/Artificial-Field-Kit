@@ -4,6 +4,20 @@ Every change to a kit-owned file is a release, recorded here with the version
 `VERSION` carries. A project's `/session-open` reports when a newer release
 exists, and the project takes it by `afk.sh update` when its owner asks.
 
+## 2.6.1
+
+Two rules from 2.5.0 kept to where they belong, so sessions outside a
+Claude Code Project behave as before.
+
+- Developers: the host's own branch prefix is ignored only in a project
+  thread. A plain cloud session, or any other tool, takes its branch's
+  prefix whatever it is, `claude` included.
+- Titles: a repository with no Title prefix key yet titles its sessions
+  without brackets, as with `none`.
+
+A repository that updates needs nothing more. Adding the Title prefix key,
+by 2.5.0, is still how its titles take a prefix.
+
 ## 2.6.0
 
 The mirror of emilkowalski/skills is refreshed from upstream, `f7ce8c0` to
