@@ -231,8 +231,9 @@ so do these:
   checklist the update prints, the thread's reply gives it under a line
   reading `Project instructions:`, whole, in a fenced block of its own,
   with the developer prefix the current instructions name in place of
-  `<PREFIX>`, left as `<PREFIX>` when they name none. The block is for
-  the coordinator, which cannot read the repository.
+  `<PREFIX>`. When they name none, it leaves `<PREFIX>` and says so,
+  because the kit is public and holds no developer's prefix. The block is
+  for the coordinator, which cannot read the repository.
 - **Memory.** The host's project memory holds pointers only, such as which
   file in the repository holds a subject. Every fact goes in the
   repository, in a task's block, `HANDOFF.md` or a session reference,
@@ -260,7 +261,8 @@ so do these:
   gives a Project instructions block, it compares the block with the
   Project's instructions, and when they differ replaces them and tells
   the owner in one line, or, when it cannot edit them, gives the block to
-  the owner in full to paste.
+  the owner in full to paste. A block that still reads `<PREFIX>` waits
+  until the owner gives their developer prefix.
 
 ## Developers
 

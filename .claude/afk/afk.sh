@@ -592,7 +592,7 @@ bring_up_to_date() {
 # reaches, and its coordinator cannot read the repository, so the session
 # gives them whole in its reply for the coordinator to compare and apply.
 project_instructions() {
-  left "When this session is a thread of a Claude Code Project: the Project instructions are new to this repository or changed in this release. In the session's own reply, under a line reading Project instructions:, give the text of .claude/afk/templates/project-instructions.txt whole, in a fenced block of its own, with the developer prefix the session took from the current instructions in place of <PREFIX>, or <PREFIX> left when they name none. The coordinator compares it with the instructions and replaces them when they differ, or gives it to the owner to paste. Outside a Claude Code Project, skip this item"
+  left "When this session is a thread of a Claude Code Project: the Project instructions are new to this repository or changed in this release. In the session's own reply, under a line reading Project instructions:, give the text of .claude/afk/templates/project-instructions.txt whole, in a fenced block of its own, with the developer prefix the session took from the current instructions in place of <PREFIX>, or <PREFIX> left when they name none, with a line saying the instructions name no developer prefix. The coordinator compares it with the instructions and replaces them when they differ, or gives it to the owner to paste. Outside a Claude Code Project, skip this item"
 }
 
 print_report() {
