@@ -2,7 +2,9 @@
 
 These rules apply in every repository that uses Artificial Field Kit, AFK
 for short, called the kit below. The kit installs this file, and the first
-line of the repository's `CLAUDE.md` imports it. Never edit it inside a
+line of the repository's `CLAUDE.md` imports it. `CLAUDE.md` is named for
+Claude Code and serves every AI coding tool: a tool that does not load it on
+its own reaches it from the kit's pointer at the top of `AGENTS.md`. Never edit it inside a
 project: a change goes to the kit and reaches the project by an update. The kit's own repository is the one place it is edited.
 
 Every value that differs between repositories is in the `## Session Settings`
@@ -10,7 +12,7 @@ section of `CLAUDE.md`. The keys are defined at the end of this file.
 
 Where these rules say "the owner", they mean the developer running the
 session. Every developer is an owner: anyone who works the repository with
-Claude Code and this kit, with push access to it. Any of them may answer any
+an AI coding tool and this kit, with push access to it. Any of them may answer any
 question, promote the integration branch, take a kit update, and answer for a
 stray. Developers below says how a session knows which one it is.
 
@@ -19,7 +21,8 @@ stray. Developers below says how a session knows which one it is.
 When two sources disagree, the first of these wins:
 
 1. The authority file, when Session Settings names one.
-2. The rest of `CLAUDE.md`.
+2. The rest of `CLAUDE.md`, then the repository's own text in `AGENTS.md`,
+   below the kit's pointer.
 3. This file.
 4. The `session-open` and `session-close` skills.
 5. The standards in `.claude/afk/standards/`.
@@ -95,6 +98,26 @@ give a **failure report** instead of a workaround that only looks right:
 Every session starts with `/session-open` and ends with `/session-close`. If a
 session begins without `/session-open`, ask the owner to run it before doing
 any work. If context is running low and `/session-close` has not run, say so.
+After the context is summarized or cut short, read this file again in full,
+and the skill being followed, from the step it was on.
+
+Both are skills, `.claude/skills/<name>/SKILL.md`, and both run only when the
+owner asks for them, never on the session's own initiative. Claude Code lists
+them as slash commands. In any other tool, `/session-open <words>` in the
+owner's message means: read `.claude/skills/session-open/SKILL.md` and follow
+it, with `<words>` as what follows the command, and the same for
+`/session-close`. A tool that keeps `/` for its own commands takes the
+command without it, as `session-open <words>`, meaning the same.
+
+**A skill that cannot be invoked.** The two skills are marked
+`disable-model-invocation`, and some hosts, such as a Claude Code Project
+thread, then offer no way to run them as commands. Where a skill cannot run
+as a command, the owner's words stand for it, as in any other tool: read its
+`SKILL.md` and follow it. A thread's opening request counts as
+`/session-open`: with the slug it names, as `temp` when it only asks a
+question and changes nothing, and otherwise with the request as the work
+to find or open a task for. Asking the owner to run `/session-open` first
+does not apply there, because the opening request already is one.
 
 `/session-open temp` opens a temporary session instead, for questions about
 the repository. It reads the state and answers, and it writes, commits and
@@ -121,8 +144,9 @@ There are three kinds of branch, and no others.
 
 Branches the Other branches setting names are left alone. Anything else is a
 stray: a branch by any other name, or a `task/` branch whose slug is not a
-task in `TASKS.md`. A branch the cloud harness assigns before any skill runs
-is never pushed. The session works on its task branch instead.
+task in `TASKS.md`. The branch the session's tool checked out before any
+skill ran, such as the branch a Claude Code cloud session is assigned, is
+never pushed. The session works on its task branch instead.
 
 - **One branch per task, not per session.** A task that takes three sessions
   is still one branch. A task branch on the remote means the task is taken, so
@@ -155,22 +179,105 @@ whole, as its own side wrote it, one after the other, and check each against
 the Format in `session-close`. Anything else stops the merge for the owner. Both sides are committed work, and picking one
 loses the other.
 
+## Titles
+
+Every session and thread is titled `[<Title prefix>] <Short Title>`: the
+Title prefix from Session Settings in brackets, then a short name in Title
+Case, words separated by spaces, such as `[AFK] Move Project Rules Into
+Kit`. The name says what the session is working on: the task's title,
+shortened to about six words when it is longer, or for a temporary session
+what it was asked. With `Title prefix: none`, or with no Title prefix key
+in Session Settings, as in a repository that has not added it since
+updating, the brackets are left out.
+
+`session-open` sets the title at its report, wherever the tool lets a
+session set its own title or its thread's, and sets it again whenever the
+session takes another task or the task's goal changes. Where the tool lets
+a session set no title, it gives none and the report says nothing of it.
+
+## Project threads
+
+Some hosts run sessions as threads of a project. A coordinator, itself a
+session, talks with the owner in the project's chat and starts a thread for
+each piece of work, and the host gives every thread the owner's Project
+instructions and rules of its own for replying. A Claude Code Project works
+this way. The rest of this file applies in a thread as in any session, and
+so do these:
+
+- **Opening.** The thread's opening request is `/session-open`, by A skill
+  that cannot be invoked above.
+- **Branches.** Push `task/` branches, and the integration branch only as
+  `session-close` recreates it. Never push the branch the host assigned,
+  such as `claude/project-thread-<id>`. Take the developer prefix by
+  Developers below, which never reads one from that branch.
+- **Merging.** A close merges its own pull request into the integration
+  branch, and merges into the default branch only when the owner asks in
+  that thread. The host's permission checks may refuse a push or a merge
+  that a repository file allows, because only the owner can grant them: the
+  Project instructions carry that grant, and the kit's `README.md` gives
+  the sentence.
+- **Replies.** Every reply reaches the owner through the host's own way of
+  posting, but where the host's rules for a reply's shape conflict with
+  Response format below, Response format wins. The fenced report blocks of
+  both skills are posted unchanged.
+- **Pull requests.** The lines the host requires at the top of a pull
+  request body go first, then Summary, Evidence and Merge danger by
+  `session-close`. The host's reviewer and assignee steps are best effort:
+  a failure in one is not reported as a failure, and none of them waits
+  on or replaces the kit's own merge.
+- **Memory.** The host's project memory holds pointers only, such as which
+  file in the repository holds a subject. Every fact goes in the
+  repository, in a task's block, `HANDOFF.md` or a session reference,
+  because the host's memory is not versioned and a session in another tool
+  or project never sees it.
+- **Uploads.** A file the owner uploads to the host's shared folder is an
+  upload, copied under `.claude/imported/` or given a placeholder by Copies
+  in `.claude/afk/references.md`.
+- **Resolving.** A thread is resolved only after its close is pushed and
+  its report posted. A temporary session that opened no task is resolved
+  once its answer is given.
+- **The coordinator.** May have no copy of the repository, so its rules
+  travel in the Project instructions, by the kit's `README.md`, and are
+  repeated here so a thread knows what to expect. It starts each repository
+  thread with a task slug, or `temp` for a question, at the top of its
+  opening request, and titles it by Titles above, which the thread corrects
+  from its Title prefix. It relays a close by quoting the report's
+  `Task:`, `Branch:` and `Parked:` lines as they are, and every open
+  question a thread raises in full, never shortened, with the owner's
+  answers carried back to the thread. A thread asks its questions in its
+  own replies, so the owner may answer there or in the project's chat.
+
 ## Developers
 
 Several developers can work one repository at once, each in their own
 sessions. A session names the developer running it as `<PREFIX> / <HANDLE>`,
 in capitals, which `session-open` settles before it takes a task:
 
-- **Handle.** The account behind the session's GitHub access. Developers who
-  share one account are that account. When the access names no account, the
+- **Handle.** The account behind the session's GitHub access: the login
+  `gh api user --jq .login` prints, or the one a GitHub connector's tool for
+  the signed-in user names. Developers who share one account are that
+  account. When the access names no account, the
   session asks the developer for their GitHub handle, the one thing about
   them it asks, and with no answer the handle is `UNKNOWN`.
-- **Prefix.** The Branch prefix from the developer's Claude Code settings, as
-  it shows in the branch the harness checked out before the session began:
+- **Prefix.** The prefix the developer's tool puts on the branch it checks
+  out before the session begins, such as the Branch prefix in Claude Code's
+  settings, as it shows in that branch, which `git rev-parse --abbrev-ref
+  HEAD` prints before anything checks out another:
   the part before its first `/`, when that branch is not the default branch,
   the integration branch, an Other branch or a task branch. With none, the
   name is the handle alone and `/` is left out. The prefix is never added to
-  a branch name.
+  a branch name. A session in a tool that runs in the developer's own
+  working copy starts on the default branch or a task branch, which give no
+  prefix, because any other branch the developer made would be read as one.
+  Two cases come first. A developer prefix the developer's own instructions
+  to the host name, such as a Claude Code Project's instructions, wins over
+  the branch. In a project thread, by Project threads above, the branch
+  the host assigns, such as `claude/project-thread-<id>`, names the host
+  and not the developer, so its prefix is never taken: with no prefix in
+  those instructions, the name is the handle alone. Outside a project
+  thread, the branch's prefix is taken as above, whatever it is. A detached checkout, which
+  `git rev-parse --abbrev-ref HEAD` prints as `HEAD`, gives no prefix
+  either.
 
 **Holder lines.** Directly under each task's heading, newest first, a log of
 who held the task:
@@ -266,7 +373,10 @@ agent in `.claude/agents/`, every one listed under `vendored` in
 are kit-owned. A fix to one goes upstream, and reaches the kit when it
 refreshes its mirror.
 
-- Use them as the work calls for, as any skill or agent.
+- Use them as the work calls for, as any skill or agent. In a tool that does
+  not list skills, read a skill's `SKILL.md` when its `description` fits the
+  work, and follow it. The agents are in Claude Code's format and run only
+  there.
 - **Security skills** come from a large cybersecurity collection, some of
   them offensive procedures, and install only by name. Before a name is
   added to the Security skills setting, read that skill in the kit's
@@ -430,3 +540,5 @@ never in a kit-owned file.
 - **Security skills.** The skills from the mirrored cybersecurity
   collection this repository installs, each name in backticks, or `none`,
   the default. Mirrored skills says how one is added.
+- **Title prefix.** The repository's acronym, in capitals, that opens every
+  session's and thread's title by Titles, such as `AFK`, or `none`.

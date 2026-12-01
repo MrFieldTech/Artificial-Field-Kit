@@ -13,6 +13,10 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-01 | GRM / MRFIELDTECH | `scope-host-prefix`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.6.1 ignores a host's branch prefix only in a project thread, and titles a repository with no Title prefix key without brackets | `65d43f0..edec58c` |
+| 2026-11-30 | GRM / MRFIELDTECH | `emil-skills-refresh`, DONE, merged into `preview`: release 2.6.0 refreshes the emilkowalski skills mirror to `cdc447a`, adding `ask-emil` | `7e22222..0e41495` |
+| 2026-11-30 | GRM / MRFIELDTECH | `project-threads`, DONE, merged into `preview`: release 2.5.0 moves the rules a Claude Code Project's instructions carried into the kit, with a Project threads section, a Titles section and Title prefix key, a skill that cannot be invoked counting as the owner's words, and a developer prefix taken from the Project instructions; `README.md` gives the short instructions, with the coordinator's rules inline | `3289c04..9b9e72f` |
+| 2026-11-13 | GRM / MRFIELDTECH | `vendor-neutral-update`, DONE, merged into `preview`: opened from a temporary session; release 2.4.0 lets any AI coding tool run the kit through a pointer block `afk.sh` keeps at the top of `AGENTS.md`, rewords `HOUSE.md`, both skills and `README.md` without assuming Claude Code, and fixes what a Claude cold read from `AGENTS.md` found; `neutral-layout` opened for later | `2f2138c..240754d` |
 | 2026-11-13 | GRM / MRFIELDTECH | `vendored-skills`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.3.0 mirrors four outside sources under `vendor/` and installs their skills and agent as kit-owned files, the cybersecurity skills only by the new Security skills key, fetched by a blobless sparse clone; `refresh.sh --check` offers each upstream update; `security-skill-review` opened for later | `d5dbf75..904db23` |
 | 2026-11-11 | GRM / MRFIELDTECH | `house-instructions`, DONE, merged into `preview`: release 2.2.0 merges the owner's general instructions into `HOUSE.md`, adds a Permission to fail section with its failure report, and bans the en dash, which `check.sh` now enforces | `2768c9d..ac6d2e7` |
 | 2026-11-11 | GRM / MRFIELDTECH | `skill-incorporation`, DONE, merged into `preview`: release 2.1.0 adds `.claude/afk/standards/` with the site standard (static and full featured parts, the hosting line), a content policy template and twenty design rules, named in `HOUSE.md`; `house-instructions` and `vendored-skills` opened for later | `4995d34..003517b` |
@@ -46,6 +50,18 @@ None.
 
 ## Decisions Made
 
+- **A Project's instructions shrink to a pointer, a developer prefix, a
+  permission grant and the coordinator's rules.** MrFieldTech, 2026-11-30,
+  in `project-threads`. Thread rules live in `HOUSE.md`; the grant stays
+  with the owner because a host takes permission only from them, and the
+  coordinator's rules stay inline because it may not read the repository.
+- **Other AI coding tools reach the kit through `AGENTS.md`, and the kit
+  stays in `.claude/`.** MrFieldTech, 2026-11-13, in
+  `vendor-neutral-update`. `AGENTS.md` holds a pointer to `CLAUDE.md` and
+  `HOUSE.md` and no rules, so nothing is kept twice and Claude Code loads
+  as before. Moving the settings into `AGENTS.md` or the kit into a
+  neutral folder would break every install for a gain no tool here can
+  test; `neutral-layout` holds that rebuild for later.
 - **The kit is vendored, not a plugin and not account-level skills.** MrFieldTech,
   2026-09-24. Each repository holds a pinned copy, so it resumes from
   committed files alone, a kit change reaches it as a reviewable diff, and the
@@ -239,6 +255,14 @@ None.
 
 ## Open Questions
 
+- **Should a close write what it notes for a later step into the task's
+  block?** Raised by GRM / MRFIELDTECH, 2026-11-13, in
+  `vendor-neutral-update`, from its retrospective. A cold read found that
+  `session-close` keeps the hash step 8 notes for step 9, and which task
+  branches the session worked, only in the conversation, so a context
+  summarized midway through a close loses them in any tool. Open a task
+  to record them where a re-read finds them?
+
 - **Should the private repository the default import follows name its
   import procedure?** Raised by GRM / MRFIELDTECH, 2026-10-15, in
   `session-references`. Its authority file governs it and names none, so
@@ -292,6 +316,28 @@ None.
   file. Open a task for it?
 
 ## Flagged As Unverified
+
+**2.5.0's Project threads rules in a live thread.** No thread has opened
+on 2.5.0. Verified by: the first Project thread after the instructions are
+shortened, which should take `GRM` as its prefix, set a `[<Title prefix>]`
+title and post the report block unchanged.
+
+**Whether a thread can set its own title.** A Claude Code Project thread
+has a tool for it, but no other host was checked. Verified by: a session in
+another host following Titles.
+
+**No AI coding tool but Claude Code has run the kit.** 2.4.0's pointer in
+`AGENTS.md` was walked only by a Claude session told to use nothing else.
+The checklist in `vendor-neutral-update`'s block, run once in another
+vendor's tool, verifies it.
+
+**Which tools read `AGENTS.md` and `.agents/skills/`.** Taken on
+2026-11-13 from secondary sources, not each vendor's own documentation:
+Codex, Cursor and GitHub Copilot read `AGENTS.md`; Gemini CLI reads
+`GEMINI.md` unless set otherwise; sources disagree on whether Claude Code
+reads `AGENTS.md`. Each vendor's documentation verifies it. If Claude Code
+does read it, it loads the pointer as well, which only repeats what it
+has.
 
 **No repository has taken 2.3.0 from GitHub.** A scratch repository took
 it from a local clone, and one fetch from the task branch on GitHub with

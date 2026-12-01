@@ -4,6 +4,127 @@ Every change to a kit-owned file is a release, recorded here with the version
 `VERSION` carries. A project's `/session-open` reports when a newer release
 exists, and the project takes it by `afk.sh update` when its owner asks.
 
+## 2.6.1
+
+Two rules from 2.5.0 kept to where they belong, so sessions outside a
+Claude Code Project behave as before.
+
+- Developers: the host's own branch prefix is ignored only in a project
+  thread. A plain cloud session, or any other tool, takes its branch's
+  prefix whatever it is, `claude` included.
+- Titles: a repository with no Title prefix key yet titles its sessions
+  without brackets, as with `none`.
+
+A repository that updates needs nothing more. Adding the Title prefix key,
+by 2.5.0, is still how its titles take a prefix.
+
+## 2.6.0
+
+The mirror of emilkowalski/skills is refreshed from upstream, `f7ce8c0` to
+`cdc447a`.
+
+- A new skill, `ask-emil`, finds the right one of the other skills for a
+  situation, and installs in every repository with them.
+- Fixes to wrong APIs and to contradictions between the skills, across
+  nearly every skill, and a recommendation of Base UI's Drawer for drawers
+  and bottom sheets.
+- Upstream now packages the skills as a Claude Code plugin. The mirror
+  carries its `.claude-plugin/` folder, which no install copies.
+
+A repository that updates takes the new and changed skills with the
+update and does nothing more, unless it has a skill of its own named
+`ask-emil`, which stops the update as a clash, by Mirrored skills in
+`HOUSE.md`.
+
+## 2.5.0
+
+The rules a Claude Code Project's instructions carried for its threads are
+in the kit, so the instructions shrink to a few lines.
+
+- `HOUSE.md`, under Sessions and branches: where a skill cannot run as a
+  command, as in a Project thread, the owner's words stand for it, and a
+  thread's opening request counts as `/session-open`, with the slug it
+  names, as `temp` for a question that changes nothing, or otherwise as
+  new work.
+- A new Project threads section: push only `task/` branches and never the
+  branch the host assigned; merge into the integration branch and into the
+  default branch only when asked; the house format wins over the host's
+  reply rules, and the report blocks are posted unchanged; the host's
+  required pull request lines go first, then Summary, Evidence and Merge
+  danger, and its reviewer and assignee steps are best effort; host memory
+  holds pointers only; uploads are copied by Copies; a thread is resolved
+  only after its close is pushed and reported; and what the coordinator
+  does when it starts a thread and relays a close and its questions.
+- Developers: a prefix the developer's instructions to the host name wins
+  over the branch, and a host's own prefix, such as `claude/`, or a
+  detached checkout gives none.
+- A new Titles section and a Session Settings key, Title prefix: every
+  session and thread is titled `[<Title prefix>] <Short Title>`, in Title
+  Case with spaces. `session-open` sets it at its report and again when
+  the task changes, and First Run settles the key from the repository's
+  name.
+- `session-close` puts the host's required lines first in a pull request
+  body and resolves a thread only after its report.
+- `README.md` gives the short Project instructions to paste. They carry
+  the coordinator's rules inline, because the coordinator may not read the
+  repository, and the permission to push and merge, which only the owner
+  can grant.
+
+A repository that updates adds `- **Title prefix:** <ACRONYM>` as the last
+line of its Session Settings: the acronym it already uses for titles, or
+the first letter of each word of its name, in capitals. Its Claude Code
+Projects can then replace their instructions with the lines in the kit's
+`README.md`, keeping their own developer prefix.
+
+## 2.4.0
+
+Any AI coding tool can run the kit, not only Claude Code, through an
+`AGENTS.md` pointer. Claude Code loads the kit as before.
+
+- `.claude/afk/templates/AGENTS.md` is the kit's pointer: it tells any
+  tool to read `CLAUDE.md` and `HOUSE.md` first and again after its
+  context is summarized, that `/session-open <words>` and `/session-close`
+  mean reading and following the skill files, that both run only when the
+  owner asks, and what the few Claude Code terms in the kit mean.
+- `afk.sh install` and `update` write `AGENTS.md` from it when the
+  repository has none, add it above the text of one that has no pointer,
+  and rewrite only the block between its markers after that. `AGENTS.md`
+  stays project-owned. One that is a link, often to `CLAUDE.md`, is left
+  alone and reported.
+- `HOUSE.md` ranks a repository's own text in `AGENTS.md`, below the
+  pointer, with `CLAUDE.md` in Which file wins, `CLAUDE.md` first. It says
+  how a tool without slash commands runs the two skills, gives the
+  commands that find the developer's handle and prefix, and words the
+  branch the session started on, the owner and the mirrored agents
+  without assuming Claude Code.
+- Both skills' descriptions, `session-open`'s import step,
+  `session-close`'s note on unpushed work, `references.md` and the site
+  standard no longer assume Claude Code. First run reads an existing
+  `AGENTS.md` and treats its own text as it treats `CLAUDE.md`.
+- `README.md`'s install, update and backfill prompts work in any tool, and
+  the notes on Claude Code's auto mode have a section of their own.
+- A cold read of the protocol from `AGENTS.md`, by a fresh session told to
+  use nothing else, found steps that leaned on what a session already
+  knew. `session-open` now stops on uncommitted changes before it checks
+  out anything, skips First Run and the stray stop for `temp` where they
+  come up rather than only at step 4, has First Run read `HOUSE.md`
+  first, since `CLAUDE.md` does not import it yet, and points a new task's
+  block at Format. `session-close` gives a `gh` command for the
+  repository's visibility, for recreating the integration branch and for
+  waiting on checks. `HOUSE.md` and the pointer say to read the rules and
+  the skill being followed again after the context is summarized, and
+  `references.md` defines an upload.
+- `HOUSE.md` says a session in a local tool starts on the default branch
+  or a task branch, because a branch of the developer's own, such as
+  `feature/x`, would otherwise be read as a prefix.
+
+A repository that updates commits the `AGENTS.md` the update writes or
+changes. A session that opens on a working copy with uncommitted
+changes now stops until they are committed, stashed or discarded. When the update reports `AGENTS.md` is a link, replace the link
+with a file holding the repository's own text, if any, and run the update
+again. When an `AGENTS.md` it topped with the pointer holds text that only
+repeats `HOUSE.md`, remove that text.
+
 ## 2.3.0
 
 The kit installs skills and agents written outside it, mirrored in its own
