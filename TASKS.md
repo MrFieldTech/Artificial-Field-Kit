@@ -67,6 +67,114 @@ before mirroring; each is read when a repository first names it under
 Security skills, and all of them are to be reviewed eventually. Some hold
 offensive security procedures.
 
+**Decisions left open.**
+
+1. What a review checks for, and what it does with a skill that fails:
+   leave it out of the mirror, mark it, or warn a repository that names it.
+2. Where the results are recorded, so a later refresh knows which skills
+   changed since their review.
+
+**Stopping point.** Not started. Waits on `vendored-skills` merging. First
+step: grill the open decisions.
+
+### Build The Private Terms List
+
+**Slug:** `private-terms`
+**Status:** TODO
+**Opened:** 2026-11-11
+
+**Why.** MrFieldTech, 2026-11-11, at the close of `unique-name`: the
+`AFK_PRIVATE_TERMS` repository secret should be built out. Not urgent.
+
+**Background.** `check.sh` section 1 reads the secret in CI, or an
+untracked `.private-terms` file locally, as one extended regular
+expression matched case-sensitively by `grep -E`, and fails when it
+matches anything in the kit-owned files, `.claude/references/` or
+`.claude/imported/`. Without it the names part is skipped with a line in
+the log. MrFieldTech found on 2026-11-11 that the secret, then named
+`KIT_PRIVATE_TERMS`, never existed, so CI has never checked names. A
+session reads the same list from its environment to redact a reference at
+close, which needs it set as an environment variable as well, where it is
+stored in plain text.
+
+**Decisions left open.**
+
+1. Which terms go in: the names of MrFieldTech's other projects and
+   repositories, their domains and hosts, the names of clients and other
+   people. Not `MrFieldTech`, which this repository's references name as
+   the developer.
+2. Whether the list is also set in the cloud environment, so closes here
+   can redact.
+3. Whether CI should fail, rather than skip, when the secret is empty, so
+   a missing list is never silent again.
+
+The first CI run with the list may fail on a name already in the
+repository; fixing that is part of the task.
+
+**Stopping point.** Not started. First step: MrFieldTech writes the list;
+the session tests it against `bash check.sh` before it is saved.
+
+### Rebuild The Kit Around A Vendor-Neutral Layout
+
+**Slug:** `neutral-layout`
+**Status:** TODO
+**Opened:** 2026-11-13
+
+**Why.** MrFieldTech, 2026-11-13, in `vendor-neutral-update`: the kit is
+used only in Claude Code today, but MrFieldTech may move to another
+vendor's tool, and the repository is public. `vendor-neutral-update` made
+the `.claude/` layout reachable from any tool through an `AGENTS.md`
+pointer; this task would move the kit itself out of `.claude/`.
+
+**Background.** The trade-off, as given to MrFieldTech on 2026-11-13. For:
+no vendor's name in any path, a later move to another tool costs little,
+and tools that read `.agents/skills/` would list the skills as commands.
+Against: a breaking release and a migration for every installed
+repository, like 2.0.0's; Claude Code finds skills only in
+`.claude/skills/` as far as was checked, so each skill needs a copy there
+that can drift or a link that breaks on Windows and in the `MANIFEST`
+checksums; the shared conventions were still moving, with sources
+disagreeing on paths; and no other vendor's tool could be tested from a
+Claude Code session.
+
+**Decisions left open.**
+
+1. Whether to do it at all, decided when MrFieldTech picks another tool or
+   another user asks, and tested in that tool.
+2. The layout: which folder holds the kit and the skills, and how Claude
+   Code still finds them.
+3. How installed repositories migrate.
+
+**Stopping point.** Not started. First step: check each target tool's own
+documentation for where it reads instruction files and skills.
+
+### Keep What A Close Notes Where A Re-Read Finds It
+
+HOLDING | GRM / MRFIELDTECH | 261201 001712
+DROPPED | GRM / MRFIELDTECH | 261114 001102
+HOLDING | GRM / MRFIELDTECH | 261114 000917
+
+**Slug:** `close-state`
+**Status:** ACTIVE
+**Opened:** 2026-11-14
+**Merge to default:** asked by GRM / MRFIELDTECH, 261201 001635
+
+**Why.** MrFieldTech, 2026-11-14, answering the retrospective of
+`vendor-neutral-update`: open a task for later. A cold read of the
+protocol found that `session-close` keeps some values only in the
+conversation, so a context summarized midway through a close loses them,
+in any tool. From 2.4.0, `HOUSE.md` and the `AGENTS.md` pointer say to
+re-read the rules and the skill after a summary, but a re-read cannot
+bring back a value that was never written down.
+
+**Background.** Values found so far that live only in the conversation:
+the hash of `origin/<target>` that step 8 notes and step 9 compares
+against; which task branches the session worked, which steps 1 to 8 loop
+over; the developer `session-open` named, which step 3's `DROPPED` line
+and the Session Log need; and each value given in plaintext, which step 11
+reports. Some can be recomputed from git, such as the developer from the
+task's top `HOLDING` line.
+
 **Decisions.**
 
 - MrFieldTech, 2026-12-01: a close recomputes every value it can from
