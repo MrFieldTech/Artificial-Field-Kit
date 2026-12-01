@@ -21,7 +21,9 @@ need replacing, and gives the text to paste.
   had. When it is new or changed, the checklist `Left for the session:`
   gains an item: in a Project thread, give the text whole in the reply,
   under a line reading `Project instructions:`, with the developer prefix
-  filled in. `session-open`'s First Run does the same.
+  the current instructions name filled in, or `<PREFIX>` left and a line
+  saying they name none, so the coordinator asks the owner for it. The
+  kit itself holds no developer's prefix. `session-open`'s First Run does the same.
 - The instructions tell the coordinator to compare that block with the
   Project's instructions, replace them when they differ and say so in
   one line, or give the block to the owner when it cannot edit them; and
