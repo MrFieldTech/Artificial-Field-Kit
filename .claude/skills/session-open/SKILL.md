@@ -328,6 +328,19 @@ also rebuilds the task's own.
 Never commit to the default branch or the integration branch, never create a
 branch other than a task's, and never force push.
 
+**Write down what only the conversation holds.** `session-close` reads every
+other value it needs again from git, GitHub and the state files, so a
+summarized conversation loses nothing else. Two things it cannot read go in
+the current task's block, where Format in `session-close` places them,
+committed and pushed the moment they happen:
+
+- When the owner asks for the merge into the default branch, a
+  `**Merge to default:** asked by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>` line,
+  in UTC, replacing any earlier one.
+- When anyone gives a credential's value in plaintext, its label on a
+  `**Given in plaintext:**` line, labels comma separated. The label only,
+  never the value.
+
 A session can work more than one task, one at a time. Before switching, write
 the current task's stopping point into its block, commit, and push its branch,
 then take the next task by steps 4 and 5, and set the title again for it. `session-close` closes every task

@@ -150,6 +150,63 @@ documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
 
+### Keep What A Close Notes Where A Re-Read Finds It
+
+DROPPED | GRM / MRFIELDTECH | 261201 004824
+HOLDING | GRM / MRFIELDTECH | 261201 001712
+DROPPED | GRM / MRFIELDTECH | 261114 001102
+HOLDING | GRM / MRFIELDTECH | 261114 000917
+
+**Slug:** `close-state`
+**Status:** DONE
+**Opened:** 2026-11-14
+**Merge to default:** asked by GRM / MRFIELDTECH, 261201 001635
+**Closed:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-11-14, answering the retrospective of
+`vendor-neutral-update`: open a task for later. A cold read of the
+protocol found that `session-close` keeps some values only in the
+conversation, so a context summarized midway through a close loses them,
+in any tool. From 2.4.0, `HOUSE.md` and the `AGENTS.md` pointer say to
+re-read the rules and the skill after a summary, but a re-read cannot
+bring back a value that was never written down.
+
+**Background.** Values found so far that live only in the conversation:
+the hash of `origin/<target>` that step 8 notes and step 9 compares
+against; which task branches the session worked, which steps 1 to 8 loop
+over; the developer `session-open` named, which step 3's `DROPPED` line
+and the Session Log need; and each value given in plaintext, which step 11
+reports. Some can be recomputed from git, such as the developer from the
+task's top `HOLDING` line.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-01: a close recomputes every value it can from
+  git, GitHub or the state files, and writes down only what nothing else
+  holds. The developer comes from the task's top `HOLDING` line; the
+  branches worked are the tasks whose top holder line is `HOLDING` for this
+  developer, asking the owner when there is more than one; the commit
+  range is the commits after the one that added this session's `HOLDING`
+  line; visibility and the pull request URL are read from GitHub again.
+  The hash step 8 noted is dropped: step 9 checks instead that
+  `origin/<integration>^1` is an ancestor of `origin/<integration>^2`,
+  which proves the same thing from git alone. Written down: the owner's
+  request to merge into the default branch, and plaintext labels.
+- MrFieldTech, 2026-12-01: a written value goes in the task's block in
+  `TASKS.md`, committed and pushed the moment it is known, as a
+  `**Merge to default:**` line, so a re-read in any tool finds it.
+- MrFieldTech, 2026-12-01: a value given in plaintext is recorded by its
+  label only, never the value, on a `**Given in plaintext:**` line in the
+  task's block written when it is given, and removed at close once the
+  session reference lists the label under Credentials.
+
+**Outcome.** Release 2.7.0 built by the decisions above, `bash check.sh`
+passing: `session-close` reads every value again from git, GitHub and the
+state files, step 9 checks ancestry instead of a noted hash, and
+`session-open` While working writes the `**Merge to default:**` and
+`**Given in plaintext:**` lines. Merged into `preview`, then `main` at
+MrFieldTech's request, 2026-12-01.
+
 ### Keep The Host Prefix Rule To Project Threads
 
 DROPPED | GRM / MRFIELDTECH | 261201 001155
