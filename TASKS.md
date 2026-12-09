@@ -57,6 +57,28 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Give The Coordinator Its Own Session Close
+
+HOLDING | GRM / MRFIELDTECH | 261209 222322
+
+**Slug:** `coordinator-session-close`
+**Status:** ACTIVE
+**Opened:** 2026-12-09
+
+**Why.** MrFieldTech, 2026-12-09, through the coordinator of a Claude Code
+Project: a coordinator that answers questions, troubleshoots, brainstorms,
+makes artifacts and decides about scheduled tasks, without any thread
+touching a repository, loses all of it, because nothing reaches the
+repository. It happened in another of the owner's projects. The owner wants
+the coordinator to keep its own handoff, a Markdown file that a repository
+can import, so no decision or information is lost, ideally written before
+its context is compacted or the session restarts.
+
+**Stopping point.** Claimed. Next: design the ledger and its import, then
+write it into the kit as release 2.13.0, on top of `status-check-in`'s
+2.12.0, which is merged into this branch because its pull request into
+`preview` is still open.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
