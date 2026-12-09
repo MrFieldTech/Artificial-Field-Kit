@@ -273,7 +273,8 @@ so do these:
   what is running, what finished, and either "nothing is waiting on you"
   or exactly what is. It skips a check-in when the owner wrote in the last
   minute, and stops when no thread is open, so the owner sees that nothing
-  has stalled without asking.
+  has stalled without asking. The check-in is the coordinator's alone: a
+  thread posts none, and replies only by its own rules.
 
 ## Developers
 

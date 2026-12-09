@@ -20,8 +20,8 @@ stalled or is waiting on them without asking.
   nothing needs the owner, one or two lines saying what is running, what
   finished, and either "nothing is waiting on you" or exactly what is. It
   skips one when the owner wrote in the last minute, and stops when no
-  thread is open. The house rules repeat it under Project threads, for
-  the coordinator.
+  thread is open. It is the coordinator's alone, and threads post none.
+  The house rules repeat it under Project threads, for the coordinator.
 - The instructions changed, so an update gives them whole for the
   coordinator to apply.
 
