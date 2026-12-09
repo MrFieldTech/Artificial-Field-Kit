@@ -132,7 +132,9 @@ that opened no task needs no close.
 `/session-open backfill` writes the session reference the session it runs
 in is missing, for everything it did that no reference covers, on a task of
 its own, `backfill-<yymmddhhmmss>`, which closes itself. Run as the first thing in a new session, it asks which past closes
-with no reference to write instead.
+with no reference to write instead. `/session-open coord` brings a
+project coordinator's ledger into the repository, by Project threads
+below, on a task of its own, `coord-<yymmddhhmmss>`, which closes itself.
 
 There are three kinds of branch, and no others.
 
@@ -238,7 +240,8 @@ so do these:
   file in the repository holds a subject. Every fact goes in the
   repository, in a task's block, `HANDOFF.md` or a session reference,
   because the host's memory is not versioned and a session in another tool
-  or project never sees it.
+  or project never sees it. The one exception is the coordinator's ledger,
+  below, which waits there only until a `coord` thread brings it in.
 - **Uploads.** A file the owner uploads to the host's shared folder is an
   upload, copied under `.claude/imported/` or given a placeholder by Copies
   in `.claude/afk/references.md`.
@@ -248,7 +251,8 @@ so do these:
 - **The coordinator.** May have no copy of the repository, so its rules
   travel in the Project instructions, by the kit's `README.md`, and are
   repeated here so a thread knows what to expect. It starts each repository
-  thread with a task slug, or `temp` for a question, at the top of its
+  thread with a task slug, `temp` for a question or `coord` for its
+  ledger, at the top of its
   opening request, and titles it by Titles above, which the thread corrects
   from its Title prefix. It relays a close by quoting the report's
   `Task:`, `Branch:` and `Parked:` lines as they are, and every open
@@ -275,6 +279,31 @@ so do these:
   minute, and stops when no thread is open, so the owner sees that nothing
   has stalled without asking. The check-in is the coordinator's alone: a
   thread posts none, and replies only by its own rules.
+- **The coordinator's ledger.** Work the coordinator does itself, such as
+  answering, troubleshooting, brainstorming, making an artifact or a
+  document, or setting up a scheduled task, touches no repository, so
+  without a record of its own it is lost when the coordinator's context
+  is summarized or the coordinator is replaced. No session gets notice
+  before either happens, so nothing waits for that moment. Instead the
+  coordinator keeps a ledger for each repository, a document in the
+  host's project memory named `afk-ledger-<repository>.md`, with a line in
+  the memory's index pointing to it, so a replacement coordinator finds
+  it. It writes an entry the turn something happens, for what no thread
+  is carrying into the repository: numbered, never renumbered, each one
+  line as `<n>. <YYYY-MM-DD> <kind>: <what>. Source: <where it came
+  from>.`, the kind one of `decision`, naming who made it, `fact`,
+  `value`, `made`, for something made outside the repository with its
+  link, schedule or place, `gotcha`, `question`, `unverified` and
+  `credential`, which names a credential by its label and where its
+  value went, never the value. Work that concerns no one repository goes
+  in the ledger of the repository the owner names. The coordinator opens
+  a thread with `coord`, by `/session-open coord` in `session-open`,
+  naming the ledger and its last entry, when the owner closes out or asks
+  for it, when no repository thread is open and a ledger holds entries,
+  and when a ledger nears the size the host's memory keeps a document to.
+  When that thread's reply says which entries it imported, the
+  coordinator deletes those from the ledger and keeps any written since.
+  The thread is resolved once its report is posted.
 
 ## Developers
 
@@ -539,10 +568,11 @@ never in a kit-owned file.
   needs otherwise: Cloudflare Pages cuts a branch's preview address at 28
   characters, and `task-` takes five, so 23 keeps every address whole.
 - **Reserved slugs.** Names a task slug may not take, or `none`. `temp`,
-  `import` and `backfill` are never task slugs, whatever this setting says,
-  because they open a temporary session, an import and a backfill, and
-  only those take slugs of the form `import-<yymmddhhmmss>` and
-  `backfill-<yymmddhhmmss>`.
+  `import`, `backfill` and `coord` are never task slugs, whatever this
+  setting says, because they open a temporary session, an import, a
+  backfill and a coordinator's ledger, and only those take slugs of the
+  form `import-<yymmddhhmmss>`, `backfill-<yymmddhhmmss>` and
+  `coord-<yymmddhhmmss>`.
 - **Regenerate.** Commands that rewrite the generated files, run in the order
   given, or `none`.
 - **Generated files.** The paths those commands write, or `none`.
