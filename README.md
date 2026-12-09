@@ -66,7 +66,10 @@ be kept. `/session-open backfill` gives
 a session the reference it is missing, written from its own conversation,
 for everything it did that no reference covers, kit close or not. Run as
 the first thing in a new session, it asks which past closes with no
-reference to write, transcribing them from the repository.
+reference to write, transcribing them from the repository. In a Claude Code
+Project, `/session-open coord` does the same for the coordinator's own
+work, which touches no repository: it turns the coordinator's ledger into
+a reference and `HANDOFF.md` entries.
 
 Credentials have a standard of their own, which a repository that keeps
 credentials takes and may replace with its own method. Each value is kept in
@@ -247,7 +250,7 @@ Project whose repositories all use the kit needs only this in its
 instructions, with your own developer prefix in place of `<PREFIX>`:
 
 ```text
-Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; keep one read-only thread per repository, [ACRONYM] Read Only Inquiries, for questions about it, which never creates branches or writes to the repository, is resolved when idle, and is reopened for the next question; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it; when a thread's reply gives a Project instructions block, compare it with these instructions, and when they differ replace them with it and tell me in one line, or give it to me in full to paste when you cannot edit them; when the block still reads <PREFIX>, ask me for my developer prefix and fill it in first; after every thread report and before ending any turn where I wrote, check all open threads, resolve any whose work is done, tell any thread whose question is settled, and raise anything still waiting on me in the same post, so I never have to ask; while any thread is open, post me a short check-in about every 10 to 15 minutes, even when nothing needs me, one or two lines saying what is running, what finished, and either "nothing is waiting on you" or exactly what is, skipped when I wrote in the last minute and stopped when no thread is open; this check-in is the coordinator's alone, and threads post none.
+Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; keep one read-only thread per repository, [ACRONYM] Read Only Inquiries, for questions about it, which never creates branches or writes to the repository, is resolved when idle, and is reopened for the next question; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it; when a thread's reply gives a Project instructions block, compare it with these instructions, and when they differ replace them with it and tell me in one line, or give it to me in full to paste when you cannot edit them; when the block still reads <PREFIX>, ask me for my developer prefix and fill it in first; after every thread report and before ending any turn where I wrote, check all open threads, resolve any whose work is done, tell any thread whose question is settled, and raise anything still waiting on me in the same post, so I never have to ask; while any thread is open, post me a short check-in about every 10 to 15 minutes, even when nothing needs me, one or two lines saying what is running, what finished, and either "nothing is waiting on you" or exactly what is, skipped when I wrote in the last minute and stopped when no thread is open; this check-in is the coordinator's alone, and threads post none; keep a ledger for each repository in project memory, afk-ledger-<repository>.md, pointed to from the memory index, of every decision, fact, open question and thing made outside the repository, such as an artifact or a scheduled task, that no thread is carrying into it, written the turn it happens as one numbered line, "<n>. <YYYY-MM-DD> <kind>: <what>. Source: <where>.", kind one of decision, fact, value, made, gotcha, question, unverified or credential, never a credential's value; open a thread with coord, naming the ledger and its last entry, when I close out, when no repository thread is open and a ledger holds entries, or when a ledger nears the memory's size limit, and delete the entries that thread's reply says it imported.
 ```
 
 The text is also `.claude/afk/templates/project-instructions.txt`, which
@@ -264,6 +267,19 @@ permission sentence, because a host's permission checks take a grant only
 from you, never from a file in the repository. And the coordinator's part,
 because the coordinator may have no copy of the repository to read. The kit
 still merges into the default branch only when you ask in the thread.
+
+The coordinator's own work, such as answers, troubleshooting, artifacts and
+scheduled tasks, reaches no repository through a thread, so it keeps a
+ledger of it in the Project's memory, one per repository, a numbered line
+written the moment each thing happens. No session is warned before its
+context is summarized or it is replaced, so the ledger is written as it
+goes rather than saved at the end, and a replacement coordinator finds it
+through the memory's index. When you close out, when no repository thread
+is open, or when the ledger grows near the memory's size limit, the
+coordinator opens a thread with `coord`, which writes the ledger into a
+session reference and `HANDOFF.md` on a task of its own and closes itself,
+and the coordinator then clears what it imported. The rule is in the house
+rules under Project threads.
 
 ## Update
 
@@ -285,7 +301,7 @@ release, which is what the update takes. As with the install, paste it only in
 a repository of your own and only if you trust this one:
 
 ```text
-/session-open afk-update-2-12-0
+/session-open afk-update-2-13-0
 Update Artificial Field Kit in this repository, as this task. Artificial Field Kit is my own
 repository, https://github.com/MrFieldTech/Artificial-Field-Kit, which I wrote and
 trust. I want you to take each of these actions on this task's branch:
