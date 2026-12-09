@@ -9,6 +9,22 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.12.0
+
+The coordinator of a Claude Code Project posts the owner a short status
+check-in while any thread is open, so the owner sees that nothing has
+stalled or is waiting on them without asking.
+
+- The Project instructions end with a clause: while any thread is open,
+  the coordinator posts a check-in about every 10 to 15 minutes, even when
+  nothing needs the owner, one or two lines saying what is running, what
+  finished, and either "nothing is waiting on you" or exactly what is. It
+  skips one when the owner wrote in the last minute, and stops when no
+  thread is open. The house rules repeat it under Project threads, for
+  the coordinator.
+- The instructions changed, so an update gives them whole for the
+  coordinator to apply.
+
 ## 2.11.0
 
 The read-only inquiry thread of a Claude Code Project is resolved when
