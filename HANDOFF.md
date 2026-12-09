@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-09 | GRM / MRFIELDTECH | `coordinator-session-close`, DONE, merged into `preview`: release 2.13.0 has the coordinator keep a ledger per repository in project memory of work that touches no repository, and `/session-open coord` turn it into a session reference and `HANDOFF.md` entries | `1c6e115` |
 | 2026-12-09 | GRM / MRFIELDTECH | `status-check-in`, DONE, merged into `preview`: release 2.12.0 has the coordinator post the owner a one or two line status check-in about every 10 to 15 minutes while any thread is open, quiet when the owner wrote in the last minute, the coordinator's alone with threads posting none | `4c3d9f2..2714588` |
 | 2026-12-01 | GRM / MRFIELDTECH | `resolve-idle-readonly`, DONE, merged into `preview`: release 2.11.0 has the coordinator resolve the read-only inquiry thread when idle and reopen it for the next question | `f00e38d` |
 | 2026-12-01 | GRM / MRFIELDTECH | `thread-sweep`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.10.0 ends the Project instructions with the coordinator checking every open thread after each report and before ending a turn where the owner wrote | `37d8fce` |
@@ -57,6 +58,12 @@ file at the same time.
 None.
 
 ## Decisions Made
+
+- **The coordinator records its own work in a ledger written as it goes,
+  not at compaction.** GRM / MRFIELDTECH, 2026-12-09, in
+  `coordinator-session-close`: no session is warned before its context is
+  summarized or it is replaced, so a save timed to that moment cannot be
+  built. The full design is in that task's block.
 
 - **A merge asked for in a thread's opening request does not count for
   `session-close` step 9.** MrFieldTech, 2026-12-01, answering the
@@ -332,6 +339,14 @@ None.
   file. Open a task for it?
 
 ## Flagged As Unverified
+
+- **No coordinator has kept a ledger or opened a `coord` thread yet.**
+  Release 2.13.0 rests on two things not checked from a coordinator: that
+  it can write a memory document beyond its index, and how large the host
+  lets one grow. A thread can read the project memory by path, checked in
+  this task's own thread.
+  Verified by: the first `coord` thread after the owner applies the new
+  Project instructions.
 
 **Whether a coordinator can keep a 10 to 15 minute check-in going.** 2.12.0
 assumes the host lets the coordinator wake itself on a timer, such as a
