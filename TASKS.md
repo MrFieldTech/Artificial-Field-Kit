@@ -57,6 +57,38 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Have The Coordinator Post Status Check-Ins
+
+HOLDING | GRM / MRFIELDTECH | 261209 190738
+
+**Slug:** `status-check-in`
+**Status:** ACTIVE
+**Opened:** 2026-12-09
+
+**Why.** MrFieldTech, 2026-12-09, through the coordinator of a Claude Code
+Project: the owner does not yet trust the coordinator to keep every
+thread on track, and wants regular confirmation that nothing is stalled or
+waiting on them, even when nothing needs them.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-09: the coordinator's part of
+  `.claude/afk/templates/project-instructions.txt`, the `README.md` quote
+  and the coordinator item under Project threads in `HOUSE.md` gain a
+  standing rule: while any thread is open, the coordinator posts a short
+  check-in roughly every 10 to 15 minutes, one or two lines saying what is
+  running, what finished, and either "nothing is waiting on you" or
+  exactly what is; it stays quiet when the owner wrote in the last minute,
+  and stops when no thread is open. Kept generic.
+- MrFieldTech, 2026-12-09: the rule reaches existing projects through the
+  Project instructions block a thread gives back, so it is released as the
+  next minor version, 2.12.0, with a changelog entry, and closed into
+  `preview` only.
+
+**Stopping point.** Claimed. The request settles every decision, so
+grilling takes no round. Next: write the rule into the three places,
+release 2.12.0, run `bash check.sh`.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
