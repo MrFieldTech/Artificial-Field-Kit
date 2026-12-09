@@ -4,7 +4,7 @@
 **Repository:** MrFieldTech/Artificial-Field-Kit
 **Developer:** GRM / MRFIELDTECH
 **Written:** 2026-12-09 19:09:35 UTC
-**Commits:** `4c3d9f2` on `task/status-check-in`
+**Commits:** `4c3d9f2..2714588` on `task/status-check-in`
 **Companion:** none
 
 ## Current State
@@ -17,7 +17,8 @@ Release 2.12.0 is merged into `preview`. Not promoted into `main`.
   check-in about every 10 to 15 minutes, even when nothing needs them: one
   or two lines on what is running, what finished, and either "nothing is
   waiting on you" or exactly what is; skipped when the owner wrote in the
-  last minute, stopped when no thread is open. MrFieldTech, 2026-12-09.
+  last minute, stopped when no thread is open. It is the coordinator's
+  alone, and threads post none. MrFieldTech, 2026-12-09.
 
 ## Verified Facts
 
@@ -28,7 +29,7 @@ Release 2.12.0 is merged into `preview`. Not promoted into `main`.
 
 ## Exact Values
 
-- The new clause: `while any thread is open, post me a short check-in about every 10 to 15 minutes, even when nothing needs me, one or two lines saying what is running, what finished, and either "nothing is waiting on you" or exactly what is, skipped when I wrote in the last minute and stopped when no thread is open.`
+- The new clause: `while any thread is open, post me a short check-in about every 10 to 15 minutes, even when nothing needs me, one or two lines saying what is running, what finished, and either "nothing is waiting on you" or exactly what is, skipped when I wrote in the last minute and stopped when no thread is open; this check-in is the coordinator's alone, and threads post none.`
 
 ## Artifacts
 

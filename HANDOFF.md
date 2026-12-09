@@ -13,7 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
-| 2026-12-09 | GRM / MRFIELDTECH | `status-check-in`, DONE, merged into `preview`: release 2.12.0 has the coordinator post the owner a one or two line status check-in about every 10 to 15 minutes while any thread is open, quiet when the owner wrote in the last minute | `4c3d9f2` |
+| 2026-12-09 | GRM / MRFIELDTECH | `status-check-in`, DONE, merged into `preview`: release 2.12.0 has the coordinator post the owner a one or two line status check-in about every 10 to 15 minutes while any thread is open, quiet when the owner wrote in the last minute, the coordinator's alone with threads posting none | `4c3d9f2..2714588` |
 | 2026-12-01 | GRM / MRFIELDTECH | `resolve-idle-readonly`, DONE, merged into `preview`: release 2.11.0 has the coordinator resolve the read-only inquiry thread when idle and reopen it for the next question | `f00e38d` |
 | 2026-12-01 | GRM / MRFIELDTECH | `thread-sweep`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.10.0 ends the Project instructions with the coordinator checking every open thread after each report and before ending a turn where the owner wrote | `37d8fce` |
 | 2026-12-01 | GRM / MRFIELDTECH | `project-instructions`, DONE, merged into `preview` and then `main` at MrFieldTech's request, with 2.8.0: release 2.9.0 makes the Project instructions a kit-owned file, has an install or update give them whole for the coordinator when they are new or changed, and adds the read-only thread and the coordinator's compare and replace clause to them | `064b291..6cbf3fb` |

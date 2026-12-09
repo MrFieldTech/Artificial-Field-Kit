@@ -202,6 +202,10 @@ waiting on them, even when nothing needs them.
   running, what finished, and either "nothing is waiting on you" or
   exactly what is; it stays quiet when the owner wrote in the last minute,
   and stops when no thread is open. Kept generic.
+- MrFieldTech, 2026-12-09, after the first draft: the check-in is the
+  coordinator's alone, and the rule says plainly that threads post none,
+  because a thread posting a status line every 10 to 15 minutes is not
+  wanted.
 - MrFieldTech, 2026-12-09: the rule reaches existing projects through the
   Project instructions block a thread gives back, so it is released as the
   next minor version, 2.12.0, with a changelog entry, and closed into
