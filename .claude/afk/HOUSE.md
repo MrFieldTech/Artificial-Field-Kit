@@ -267,7 +267,14 @@ so do these:
   report, and before it ends any turn in which the owner wrote, it checks
   every open thread: it resolves each whose work is done, tells each
   thread whose question is settled, and raises everything still waiting
-  on the owner in that same post, so the owner never has to ask.
+  on the owner in that same post, so the owner never has to ask. While
+  any thread is open, it posts the owner a short check-in about every 10
+  to 15 minutes, even when nothing needs them: one or two lines saying
+  what is running, what finished, and either "nothing is waiting on you"
+  or exactly what is. It skips a check-in when the owner wrote in the last
+  minute, and stops when no thread is open, so the owner sees that nothing
+  has stalled without asking. The check-in is the coordinator's alone: a
+  thread posts none, and replies only by its own rules.
 
 ## Developers
 

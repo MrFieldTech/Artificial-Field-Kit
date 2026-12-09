@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-09 | GRM / MRFIELDTECH | `status-check-in`, DONE, merged into `preview`: release 2.12.0 has the coordinator post the owner a one or two line status check-in about every 10 to 15 minutes while any thread is open, quiet when the owner wrote in the last minute, the coordinator's alone with threads posting none | `4c3d9f2..2714588` |
 | 2026-12-01 | GRM / MRFIELDTECH | `resolve-idle-readonly`, DONE, merged into `preview`: release 2.11.0 has the coordinator resolve the read-only inquiry thread when idle and reopen it for the next question | `f00e38d` |
 | 2026-12-01 | GRM / MRFIELDTECH | `thread-sweep`, DONE, merged into `preview` and then `main` at MrFieldTech's request: release 2.10.0 ends the Project instructions with the coordinator checking every open thread after each report and before ending a turn where the owner wrote | `37d8fce` |
 | 2026-12-01 | GRM / MRFIELDTECH | `project-instructions`, DONE, merged into `preview` and then `main` at MrFieldTech's request, with 2.8.0: release 2.9.0 makes the Project instructions a kit-owned file, has an install or update give them whole for the coordinator when they are new or changed, and adds the read-only thread and the coordinator's compare and replace clause to them | `064b291..6cbf3fb` |
@@ -331,6 +332,12 @@ None.
   file. Open a task for it?
 
 ## Flagged As Unverified
+
+**Whether a coordinator can keep a 10 to 15 minute check-in going.** 2.12.0
+assumes the host lets the coordinator wake itself on a timer, such as a
+message scheduled back to itself, while no one writes. Verified by: a
+Project coordinator on 2.12.0's instructions posting check-ins while a
+long thread runs.
 
 **No repository has taken 2.8.0's update.** `check.sh` ran it on a
 scratch repository built to look several releases behind. Verified by:

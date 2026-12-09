@@ -177,6 +177,45 @@ documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
 
+### Have The Coordinator Post Status Check-Ins
+
+DROPPED | GRM / MRFIELDTECH | 261209 190935
+HOLDING | GRM / MRFIELDTECH | 261209 190738
+
+**Slug:** `status-check-in`
+**Status:** DONE
+**Opened:** 2026-12-09
+**Closed:** 2026-12-09
+
+**Why.** MrFieldTech, 2026-12-09, through the coordinator of a Claude Code
+Project: the owner does not yet trust the coordinator to keep every
+thread on track, and wants regular confirmation that nothing is stalled or
+waiting on them, even when nothing needs them.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-09: the coordinator's part of
+  `.claude/afk/templates/project-instructions.txt`, the `README.md` quote
+  and the coordinator item under Project threads in `HOUSE.md` gain a
+  standing rule: while any thread is open, the coordinator posts a short
+  check-in roughly every 10 to 15 minutes, one or two lines saying what is
+  running, what finished, and either "nothing is waiting on you" or
+  exactly what is; it stays quiet when the owner wrote in the last minute,
+  and stops when no thread is open. Kept generic.
+- MrFieldTech, 2026-12-09, after the first draft: the check-in is the
+  coordinator's alone, and the rule says plainly that threads post none,
+  because a thread posting a status line every 10 to 15 minutes is not
+  wanted.
+- MrFieldTech, 2026-12-09: the rule reaches existing projects through the
+  Project instructions block a thread gives back, so it is released as the
+  next minor version, 2.12.0, with a changelog entry, and closed into
+  `preview` only.
+
+**Done.** Release 2.12.0 ends the Project instructions with the
+coordinator's status check-in while any thread is open, and the
+coordinator item under Project threads in `HOUSE.md` and the `README.md`
+quote match.
+
 ### Resolve The Idle Read Only Thread
 
 DROPPED | GRM / MRFIELDTECH | 261201 060707
