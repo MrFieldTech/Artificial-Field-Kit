@@ -177,6 +177,96 @@ documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
 
+### Give The Coordinator Its Own Session Close
+
+DROPPED | GRM / MRFIELDTECH | 261209 222614
+HOLDING | GRM / MRFIELDTECH | 261209 222322
+
+**Slug:** `coordinator-session-close`
+**Status:** DONE
+**Opened:** 2026-12-09
+**Closed:** 2026-12-09
+
+**Why.** MrFieldTech, 2026-12-09, through the coordinator of a Claude Code
+Project: a coordinator that answers questions, troubleshoots, brainstorms,
+makes artifacts and decides about scheduled tasks, without any thread
+touching a repository, loses all of it, because nothing reaches the
+repository. It happened in another of the owner's projects. The owner wants
+the coordinator to keep its own handoff, a Markdown file that a repository
+can import, so no decision or information is lost, ideally written before
+its context is compacted or the session restarts.
+
+**Decisions.** Taken by GRM / MRFIELDTECH's session, 2026-12-09, as design
+the owner left to it; none changes the owner's goal.
+
+- Nothing is timed to compaction or a restart, because no session is
+  warned before either. The coordinator writes a ledger entry the turn
+  something happens, so whatever is lost from context is already written.
+- The ledger lives in the host's project memory, one document per
+  repository, `afk-ledger-<repository>.md`, with a pointer in the memory's
+  index. The coordinator is known to write that memory and a thread to
+  read it, and a replacement coordinator starts with it, where the shared
+  files folder is not known to be open to the coordinator. It is the one
+  exception to the rule that the host's memory holds pointers only.
+- Entries are numbered lines of eight kinds that map one to one onto the
+  session reference template's headings, so the import transcribes rather
+  than infers. No credential value is ever written there.
+- The import is `/session-open coord`, a fourth reserved keyword beside
+  `temp`, `import` and `backfill`, on its own task `coord-<yymmddhhmmss>`,
+  which writes a session reference and `HANDOFF.md` entries and closes
+  itself, as a backfill does. Its reply names the entries imported, and
+  the coordinator deletes only those.
+- Triggers: the owner closing out or asking, no repository thread open
+  while a ledger holds entries, and a ledger nearing the memory's size
+  limit.
+- Released as 2.13.0 on top of `status-check-in`'s 2.12.0, closed into
+  `preview` only.
+
+**Done.** Release 2.13.0 adds The coordinator's ledger under Project
+threads in `HOUSE.md`, Coordinator Ledger in `session-open`, the ledger
+clause at the end of the Project instructions and the `README.md` quote,
+`coord` as a reserved word in `HOUSE.md`, `session-open` and `afk.sh`'s
+update checklist, and a `README.md` paragraph.
+
+### Have The Coordinator Post Status Check-Ins
+
+DROPPED | GRM / MRFIELDTECH | 261209 190935
+HOLDING | GRM / MRFIELDTECH | 261209 190738
+
+**Slug:** `status-check-in`
+**Status:** DONE
+**Opened:** 2026-12-09
+**Closed:** 2026-12-09
+
+**Why.** MrFieldTech, 2026-12-09, through the coordinator of a Claude Code
+Project: the owner does not yet trust the coordinator to keep every
+thread on track, and wants regular confirmation that nothing is stalled or
+waiting on them, even when nothing needs them.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-09: the coordinator's part of
+  `.claude/afk/templates/project-instructions.txt`, the `README.md` quote
+  and the coordinator item under Project threads in `HOUSE.md` gain a
+  standing rule: while any thread is open, the coordinator posts a short
+  check-in roughly every 10 to 15 minutes, one or two lines saying what is
+  running, what finished, and either "nothing is waiting on you" or
+  exactly what is; it stays quiet when the owner wrote in the last minute,
+  and stops when no thread is open. Kept generic.
+- MrFieldTech, 2026-12-09, after the first draft: the check-in is the
+  coordinator's alone, and the rule says plainly that threads post none,
+  because a thread posting a status line every 10 to 15 minutes is not
+  wanted.
+- MrFieldTech, 2026-12-09: the rule reaches existing projects through the
+  Project instructions block a thread gives back, so it is released as the
+  next minor version, 2.12.0, with a changelog entry, and closed into
+  `preview` only.
+
+**Done.** Release 2.12.0 ends the Project instructions with the
+coordinator's status check-in while any thread is open, and the
+coordinator item under Project threads in `HOUSE.md` and the `README.md`
+quote match.
+
 ### Resolve The Idle Read Only Thread
 
 DROPPED | GRM / MRFIELDTECH | 261201 060707

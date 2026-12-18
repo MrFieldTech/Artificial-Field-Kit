@@ -482,7 +482,7 @@ bring_tasks() {
     updated "TASKS.md: added the Closed Tasks heading"
   fi
   local slug
-  for slug in temp import backfill; do
+  for slug in temp import backfill coord; do
     grep -qx "\*\*Slug:\*\* \`$slug\`" "$tasks" \
       && left "Rename the task whose slug is $slug in TASKS.md, and its branch if it has one: /session-open $slug no longer resumes a task"
   done

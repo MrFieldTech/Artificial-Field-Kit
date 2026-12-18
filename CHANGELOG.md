@@ -9,6 +9,48 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.13.0
+
+The coordinator of a Claude Code Project keeps its own record, so work that
+never touches a repository, such as answers, troubleshooting,
+brainstorming, artifacts and scheduled tasks, is not lost when its context
+is summarized or it is replaced.
+
+- The coordinator keeps a ledger for each repository in the Project's
+  memory, `afk-ledger-<repository>.md`, pointed to from the memory's
+  index: one numbered line per decision, fact, value, thing made outside
+  the repository, gotcha, open question, unverified belief or credential
+  label, written the turn it happens. No session is warned before
+  compaction or replacement, so nothing waits for that moment.
+- `/session-open coord`, opened by the coordinator when the owner closes
+  out, when no repository thread is open and a ledger holds entries, or
+  when a ledger nears the memory's size limit, transcribes the ledger into
+  a session reference and `HANDOFF.md` on a task of its own,
+  `coord-<yymmddhhmmss>`, closes itself, and says which entries it
+  imported for the coordinator to clear.
+- `coord` joins `temp`, `import` and `backfill` as a word no task slug
+  takes, and an update names a task already using it.
+- The memory rule under Project threads allows the ledger as its one
+  exception, until a `coord` thread brings it in.
+- The Project instructions gain the ledger clause, so an update gives them
+  whole for the coordinator to apply.
+
+## 2.12.0
+
+The coordinator of a Claude Code Project posts the owner a short status
+check-in while any thread is open, so the owner sees that nothing has
+stalled or is waiting on them without asking.
+
+- The Project instructions end with a clause: while any thread is open,
+  the coordinator posts a check-in about every 10 to 15 minutes, even when
+  nothing needs the owner, one or two lines saying what is running, what
+  finished, and either "nothing is waiting on you" or exactly what is. It
+  skips one when the owner wrote in the last minute, and stops when no
+  thread is open. It is the coordinator's alone, and threads post none.
+  The house rules repeat it under Project threads, for the coordinator.
+- The instructions changed, so an update gives them whole for the
+  coordinator to apply.
+
 ## 2.11.0
 
 The read-only inquiry thread of a Claude Code Project is resolved when
