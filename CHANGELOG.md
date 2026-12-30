@@ -9,6 +9,16 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.14.1
+
+The mirror of mukul975/Anthropic-Cybersecurity-Skills is refreshed from
+upstream, `54a7988` to `80a9124`.
+
+- Only upstream's `README.md` changed: a promotional section and its badge
+  are gone, and a contributor is listed in a new place. None of the 818
+  skills changed, so a repository that names some under Security skills
+  gets the same skills as before.
+
 ## 2.14.0
 
 The mirror of emilkowalski/skills is refreshed from upstream, `cdc447a` to
