@@ -65,30 +65,83 @@ HOLDING | GRM / MRFIELDTECH | 261230 175716
 **Status:** ACTIVE
 **Opened:** 2026-12-30
 
-**Why.** MrFieldTech, 2026-12-30, opened this task by its slug alone, with
-no description. The title is the session's reading of the slug, an
-assumption until question 1 is answered.
+**Why.** MrFieldTech, 2026-12-30, after using a Claude Code Project's
+coordinator for a while: it acts too loosely against the rules the kit
+sets. It mixes answer options into a paragraph, gives steps with no
+structure, does not say when it starts a task or branch, and talks about
+several threads at once without saying which. Threads build new ideas with
+no grilling and close themselves. The read-only thread is underused. The
+owner asks whether coordinator and independent sessions need separate
+approaches, and whether the kit's tracking can work with a coordinator.
 
-**Background.** The coordinator's rules are one paragraph in
-`.claude/afk/templates/project-instructions.txt`, repeated under Project
-threads in `HOUSE.md`. They say what the coordinator does, and hold few
-limits on what it may do. In this project's chat on 2026-12-01 the
-coordinator told a thread to merge into `main` when the owner had not
-asked, and twice left the owner to find an open thread on their own.
+**Background.** Checked by the session, 2026-12-30:
 
-**Decisions left open.**
+- The instructions in the owner's other Project are 2.11.0's text word for
+  word. The current text, 2.13.0's, adds the check-in and the ledger.
+- `grilling.md`, Done, lets a session take no round when it judges that the
+  request settles every branch. `self-sufficient-update` and
+  `project-threads` skipped grilling by it, and `coordinator-session-close`
+  asked nothing although the owner said it needed more thought.
+- Only the opening of a skill says it runs at the owner's word. Nothing
+  under Project threads in `HOUSE.md` says a thread waits to be told to
+  close, and `coordinator-session-close` opened, released, merged and
+  resolved itself in one turn.
+- The Project instructions never say a thread needs the owner's request,
+  and they tell the coordinator to open `coord` threads on its own.
+- The coordinator cannot read the repository, so only the Project
+  instructions reach it, and nothing in a repository can enforce them.
 
-1. What should this task change about the coordinator?
-   a. Limits: a short list of what it never does without the owner asking,
-      such as promoting to the default branch or adding work to a request
+**Decisions.** MrFieldTech, 2026-12-30:
+
+- Both limits and reliability are in scope: this is the answer to round 1.
+- The coordinator asks questions as one numbered list, each with lettered
+  options and one marked recommended, never as a paragraph.
+- Instructions for the owner are numbered steps, each clear. A command to
+  paste is given whole in its own block. A script to create or replace
+  comes with the command that creates the file, or empties it, or backs it
+  up when that is needed, then a link to the script on GitHub to copy.
+- The read-only thread is used more, and stays read-only.
+- A new thread or branch starts only when the owner asks for one, always
+  opens with `/session-open`, and is announced by its slug.
+- Every coordinator message is in sections, each headed by a task's slug
+  in bold, holding nothing about any other task.
+- Threads grill by `session-open`, and do not close on their own.
+
+**Decisions left open.** Round 2, asked 2026-12-30:
+
+1. Where do the coordinator's rules live?
+   a. This kit, in a file of their own, installed only when a new Session
+      Settings key says a coordinator is used, which install and update ask
       (recommended).
-   b. Reliability: make it follow the rules it already has, such as
-      check-ins, thread sweeps and the ledger, more dependably.
-   c. Both.
-   d. Something else, in the owner's words.
+   b. This kit, always installed, read only in a Project thread.
+   c. A separate repository and install.
+2. When may a thread close and merge its task?
+   a. Only after the owner says to close it, in the thread or in a message
+      the coordinator passes on. It otherwise reports ready to close and
+      waits (recommended).
+   b. The same, but a task that changes only records may close itself.
+   c. On its own when the work is done, as now.
+3. Must every new task ask the owner something before building?
+   a. Yes, at least one round, which may be only its understanding and its
+      design choices to confirm, unless the owner says to skip it
+      (recommended).
+   b. Yes, with no way to skip.
+   c. Only when the session finds an open decision, as now.
+4. Which threads may the coordinator start without being asked?
+   a. Only the read-only thread. It asks before a `coord` thread
+      (recommended).
+   b. The read-only thread and `coord` threads.
+   c. None.
+5. Where does a script written for the owner live, so it can be linked?
+   a. Committed on the task's branch and linked there; a read-only thread
+      pastes it whole in its reply instead (recommended).
+   b. Always pasted whole in the reply, never linked.
 
-**Stopping point.** Round 1 of grilling is asked and unanswered. First
-step: the owner's answer to question 1.
+Later, once 2 is settled: whether the Project instructions keep the standing
+permission to merge into the integration branch.
+
+**Stopping point.** Round 2 of grilling is asked and unanswered. First
+step: the owner's answers to questions 1 to 5.
 
 ### Fail The Check When A Task Block Disappears
 
