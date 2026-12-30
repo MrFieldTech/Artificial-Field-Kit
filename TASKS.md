@@ -201,10 +201,12 @@ task.
   to other sessions. This task changes neither mirror.
 - MrFieldTech, 2026-12-30: update now, in this task. The request settles
   the rest, so no grilling round ran.
-- This task takes release 2.15.0. `cyber-update-v80a9124` holds 2.13.1 and
-  `kowalski-update-v2` holds 2.14.0, and whichever closes later merges the
-  integration branch first and keeps every `CHANGELOG.md` entry, newest
-  version on top.
+- This task takes release 2.15.0, above `kowalski-update-v2`'s 2.14.0 and
+  `cyber-update-v80a9124`'s 2.14.1, which merged first.
+- MrFieldTech, 2026-12-30: combine the three releases' records, keeping
+  every `CHANGELOG.md` entry, newest on top, and the version 2.15.0.
+- MrFieldTech, 2026-12-30, in `github-inquiry`: merge into `preview` on
+  `check.sh` passing in the session, because GitHub started no check.
 
 **What was checked.** The mirror's git tree is identical to upstream's at
 `ff8913c`. Read in full: `safe-git.cjs`, `run-agents.cjs`,
@@ -223,6 +225,73 @@ list whole first. `check.sh` section 6 caught it.
 
 **Done.** Release 2.15.0 mirrors upstream at `ff8913c` and reads a long
 `MANIFEST` whole in `afk.sh`, in `344d4fa..917d13b`.
+
+### Update The Mirrored Cybersecurity Skills
+
+DROPPED | GRM / MRFIELDTECH | 261230 180946
+HOLDING | GRM / MRFIELDTECH | 261230 180544
+
+**Slug:** `cyber-update-v80a9124`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30: `bash refresh.sh --check` reported
+`mukul975-cybersecurity-skills 54a7988..80a9124 available`, and
+MrFieldTech chose to update now, knowing that only upstream's `README.md`
+changed.
+
+**Decisions made.**
+
+- MrFieldTech, 2026-12-30: the slug names the version updated to. Upstream's
+  latest release tag, v1.3.0, is older than the copy already mirrored, so
+  the session used the commit, `80a9124`.
+- MrFieldTech, 2026-12-30: the Emil Kowalski update belongs to another
+  session and is not touched here.
+- The request settles every branch of the design, so no grilling round
+  was asked.
+
+**Done.** Release 2.14.1 in `7da82a9..2435162`: the mirror at `80a9124`,
+with no skill changed.
+
+The release was first written as 2.13.1 and renumbered, because 2.14.0
+reached `preview` first. GitHub's own check never started, so MrFieldTech
+approved merging into `preview` on the session's passing `check.sh`,
+2026-12-30, in the `github-inquiry` thread, for this task and the two
+other mirror updates.
+
+### Refresh The Emil Kowalski Skills To 2.0.0
+
+DROPPED | GRM / MRFIELDTECH | 261230 181709
+HOLDING | GRM / MRFIELDTECH | 261230 180905
+
+**Slug:** `kowalski-update-v2`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, asked for the update `refresh.sh --check`
+reports for `emilkowalski-skills`, `cdc447a..3ee2f06`, which upstream labels
+2.0.0.
+
+**What it brings.** Upstream merged `animate` into `emil-design-eng`, and
+`review-animations`, `find-animation-opportunities`, `remove-animations` and
+`animation-performance` into `improve-animations`. It adds
+`fix-layout-shift` and `ui-research`, and fixes the Expo press recipe and
+the swipe handling in the recipes.
+
+**Decisions Made.**
+
+- **The slug is `kowalski-update-v2`,** after upstream's 2.0.0 label.
+  MrFieldTech, 2026-12-30.
+- **The Cloudflare and cybersecurity updates are not part of this task.**
+  MrFieldTech, 2026-12-30: other sessions carry them, on
+  `cloud-update-vff8913c` and `cyber-update-v80a9124`.
+
+**Outcome.** Release 2.14.0: the mirror is at `3ee2f06`, the skills table
+in `.claude/afk/standards/design.md` names the skills as they are now, and
+`bash check.sh` passed. A scratch repository updated from 2.13.0 lost the
+five merged skills and gained the two new ones.
 
 ### Give The Coordinator Its Own Session Close
 

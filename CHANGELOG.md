@@ -36,6 +36,34 @@ The mirror of cloudflare/security-audit-skill is refreshed from upstream,
   file, no longer report untouched files as added by hand once `MANIFEST`
   is long, as this release makes it.
 
+## 2.14.1
+
+The mirror of mukul975/Anthropic-Cybersecurity-Skills is refreshed from
+upstream, `54a7988` to `80a9124`.
+
+- Only upstream's `README.md` changed: a promotional section and its badge
+  are gone, and a contributor is listed in a new place. None of the 818
+  skills changed, so a repository that names some under Security skills
+  gets the same skills as before.
+
+## 2.14.0
+
+The mirror of emilkowalski/skills is refreshed from upstream, `cdc447a` to
+`3ee2f06`, which upstream labels 2.0.0.
+
+- Five skills are gone as skills of their own, and an update removes them:
+  `animate` is now part of `emil-design-eng`, and `review-animations`,
+  `find-animation-opportunities`, `remove-animations` and
+  `animation-performance` are now part of `improve-animations`.
+- Two skills are new. `fix-layout-shift` finds and fixes content that moves
+  when the visitor did not move it, and `ui-research` studies how good
+  products solve a design question before anything is built.
+- `improve-animations` also checks motion that is interrupted halfway.
+- `animate-expo`'s press recipe no longer crashes on Reanimated 4, and the
+  drag and swipe recipes judge a flick by its last movement.
+- The design standard's table of skills that help names the skills as they
+  are now.
+
 ## 2.13.0
 
 The coordinator of a Claude Code Project keeps its own record, so work that
