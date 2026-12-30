@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-30 | GRM / MRFIELDTECH | `github-inquiry`, DONE, merged into `preview`: GitHub stopped starting this repository's checks, so its workflow is removed and a merge rests on the session's own passing `check.sh`, which now fails without `age` | `fcd45d9..fb4a92d` |
 | 2026-12-30 | GRM / MRFIELDTECH | `cyber-update-v80a9124`, DONE, merged into `preview`: release 2.14.1 refreshes the mukul975 cybersecurity skills mirror to `80a9124`, where only upstream's `README.md` changed | `7da82a9..2435162` |
 | 2026-12-30 | GRM / MRFIELDTECH | `kowalski-update-v2`, DONE, merged into `preview`: release 2.14.0 refreshes the emilkowalski skills mirror to `3ee2f06`, upstream's 2.0.0, which merges five skills into two others and adds `fix-layout-shift` and `ui-research` | `3c754e5..95bad59` |
 | 2026-12-09 | GRM / MRFIELDTECH | `coordinator-session-close`, DONE, merged into `preview`: release 2.13.0 has the coordinator keep a ledger per repository in project memory of work that touches no repository, and `/session-open coord` turn it into a session reference and `HANDOFF.md` entries | `1c6e115` |
@@ -60,6 +61,11 @@ file at the same time.
 None.
 
 ## Decisions Made
+
+- **No GitHub workflow checks this repository.** GRM / MRFIELDTECH,
+  2026-12-30, in `github-inquiry`: GitHub stopped starting its checks and
+  every close waited on them, while each session already runs `check.sh`
+  itself. Moved to `CLAUDE.md` as a project rule.
 
 - **The coordinator records its own work in a ledger written as it goes,
   not at compaction.** GRM / MRFIELDTECH, 2026-12-09, in
@@ -288,6 +294,12 @@ None.
 
 ## Open Questions
 
+- **Should `session-close` stop waiting for a check GitHub never starts?**
+  Raised by GRM / MRFIELDTECH, 2026-12-30, in `github-inquiry`. Step 8
+  waits for every check with no limit, so three closes here sat for over an
+  hour on runs that never got a machine. This repository no longer has a
+  GitHub check, but any other repository with one still waits the same way.
+  This is a change to a kit-owned file. Open a task for it?
 - **Should the private repository the default import follows name its
   import procedure?** Raised by GRM / MRFIELDTECH, 2026-10-15, in
   `session-references`. Its authority file governs it and names none, so
@@ -302,11 +314,12 @@ None.
   own pull requests, and a repository whose branch protection requires an
   approval would park every task at close. Not wanted now; open a task when
   it is?
-- **Should CI fail when `AFK_PRIVATE_TERMS` is empty?** Raised by GRM /
+- **Should `check.sh` fail when `AFK_PRIVATE_TERMS` is empty?** Raised by GRM /
   MRFIELDTECH, 2026-11-11, in `unique-name`, for `private-terms`. The
   secret never existed and CI skipped the names check with only a log
   line, so no session noticed, and this one told MrFieldTech to copy a
-  secret that was not there. Settle it in `private-terms`?
+  secret that was not there. `github-inquiry` has since removed CI, so only
+  a session's own run can check names. Settle it in `private-terms`?
 
 - **Should the kit make every remote branch tracked from the start?** A
   session working from a single-branch clone pushed its task branch, but git
@@ -341,6 +354,12 @@ None.
   file. Open a task for it?
 
 ## Flagged As Unverified
+
+- **Why GitHub stopped starting checks on 2026-12-30 is not known.** A run
+  in another of the owner's repositories queued too, so it looks account
+  wide, and cost is only judged unlikely.
+  Verified by: MrFieldTech looking at the queue again in a few days, or an
+  answer from GitHub Support.
 
 - **No coordinator has kept a ledger or opened a `coord` thread yet.**
   Release 2.13.0 rests on two things not checked from a coordinator: that
@@ -483,7 +502,7 @@ patterns, which could catch project names, were not checked.
 **No reference or kit-owned file here has been checked against private
 terms.** The `KIT_PRIVATE_TERMS` secret never existed, found 2026-11-11, so
 CI skipped the check on every run. Verified by: `private-terms` setting
-`AFK_PRIVATE_TERMS` and a CI run passing with it.
+`AFK_PRIVATE_TERMS` and a run of `check.sh` passing with it.
 
 **No session has run 1.6.0's open or close from start to finish.** This
 session opened under 1.5.0 and wrote its own holder lines by hand. The next
@@ -498,8 +517,8 @@ not been tried; without one its holder line carries the handle alone.
 
 **The Node decrypter has been checked against one version of
 `age-encryption`.** Locally, `check.sh` matched its output to `secrets.py
-decrypt` with the package at 0.3.1, given by `CHECK_NODE_MODULES`. CI has no
-package, so it tests only the check build and the refusals. A repository
+decrypt` with the package at 0.3.1, given by `CHECK_NODE_MODULES`. Without the
+package it tests only the check build and the refusals. A repository
 that pins another version and decrypts with it verifies that version.
 
 **No repository has run the 1.5.0 setup or `secrets.py keys`.** The keys

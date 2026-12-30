@@ -112,10 +112,12 @@ step: grill the open decisions.
 
 **Why.** MrFieldTech, 2026-11-11, at the close of `unique-name`: the
 `AFK_PRIVATE_TERMS` repository secret should be built out. Not urgent.
+Since `github-inquiry` removed CI, a repository secret has no reader, so the
+list has to reach sessions another way.
 
-**Background.** `check.sh` section 1 reads the secret in CI, or an
-untracked `.private-terms` file locally, as one extended regular
-expression matched case-sensitively by `grep -E`, and fails when it
+**Background.** `check.sh` section 1 reads the `AFK_PRIVATE_TERMS`
+environment variable, or an untracked `.private-terms` file, as one extended
+regular expression matched case-sensitively by `grep -E`, and fails when it
 matches anything in the kit-owned files, `.claude/references/` or
 `.claude/imported/`. Without it the names part is skipped with a line in
 the log. MrFieldTech found on 2026-11-11 that the secret, then named
@@ -130,12 +132,12 @@ stored in plain text.
    repositories, their domains and hosts, the names of clients and other
    people. Not `MrFieldTech`, which this repository's references name as
    the developer.
-2. Whether the list is also set in the cloud environment, so closes here
-   can redact.
-3. Whether CI should fail, rather than skip, when the secret is empty, so
+2. Whether the list is set in the cloud environment, which is now the only
+   way a cloud session can check names or redact.
+3. Whether `check.sh` should fail, rather than skip, when the secret is empty, so
    a missing list is never silent again.
 
-The first CI run with the list may fail on a name already in the
+The first run of `check.sh` with the list may fail on a name already in the
 repository; fixing that is part of the task.
 
 **Stopping point.** Not started. First step: MrFieldTech writes the list;
@@ -176,6 +178,67 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Stop Depending On GitHub To Run The Checks
+
+DROPPED | GRM / MRFIELDTECH | 261230 194750
+HOLDING | GRM / MRFIELDTECH | 261230 190118
+
+**Slug:** `github-inquiry`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, opened this task by its slug alone and
+gave no request with it. What it is for was settled by the first round.
+
+**Background.** Checked by the session, 2026-12-30 at 19:01 UTC: every
+GitHub Actions run created since 18:10 UTC is still `queued` with no runner
+assigned, namely the push to `preview` and pull requests 80, 81 and 82. The
+workflow asks for `ubuntu-latest`, the repository is public, and the last
+run to finish passed on 2026-12-18. Those three pull requests are the closes
+of the mirror updates, which wait on their checks.
+
+**Decisions.** MrFieldTech, 2026-12-30: this task looks into why GitHub is
+not starting the checks, and into what the checks are for, what they cost,
+whether they are needed and whether Claude can run them instead.
+
+**Checked by the session, 2026-12-30 at 19:10 UTC.**
+
+- Five runs are queued and none has started. The cause is not known. GitHub
+  reports every system operational, after an Actions incident marked
+  resolved at 16:21 UTC.
+- Cost is not the likely cause. GitHub's billing page says standard runners
+  are free in public repositories, and GitHub Free includes $12 of compute a
+  month for private ones. The owner reports usage
+  inside that allowance. Without a payment method GitHub blocks usage past it
+  rather than charging for it.
+- Whether the account's Actions budget setting affects a public repository's
+  queue is unverified.
+- The kit installs no workflow. `.github/workflows/check.yml` is this
+  repository's own. The kit's part is `session-close` step 8, which waits
+  for every check GitHub reports, with no limit.
+- Neither `main` nor `preview` is protected, so GitHub does not require the
+  check. All 193 finished runs passed.
+- `check.sh` passes on this branch in 72 seconds in the session's container.
+
+MrFieldTech, 2026-12-30, round 2 of grilling:
+
+- GitHub's check is removed from this repository, and a session's own
+  passing run of `check.sh` is what a merge rests on.
+- The three waiting mirror updates, pull requests 80, 81 and 82, may merge
+  into `preview` once `check.sh` passes in their own threads.
+
+MrFieldTech ran a workflow by hand in another repository the same day, and it
+stayed queued for 7 minutes too, so the whole account appears affected. They
+will look again in a few days, may contact GitHub Support, and will probably
+stop using GitHub Actions.
+
+**What was done.** `.github/workflows/check.yml` is removed. `check.sh` now
+fails when `age` is missing, because no other run would test the secrets
+tool. `CLAUDE.md`, `README.md`, `HANDOFF.md` and `private-terms` say what
+replaced CI. No kit-owned file changed, so this is not a release. The
+workflow stays on `main` until `preview` is next promoted.
 
 ### Update The Mirrored Cybersecurity Skills
 
