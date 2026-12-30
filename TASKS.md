@@ -57,51 +57,6 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
-### Update The Cloudflare Security Audit Skill
-
-HOLDING | GRM / MRFIELDTECH | 261230 180756
-
-**Slug:** `cloud-update-vff8913c`
-**Status:** ACTIVE
-**Opened:** 2026-12-30
-
-**Why.** MrFieldTech, 2026-12-30, after `bash refresh.sh --check`
-reported `cloudflare-security-audit-skill c1c8a8c..ff8913c available`:
-update the mirror of the Cloudflare security audit skill now, in this
-task.
-
-**Decisions.**
-
-- MrFieldTech, 2026-12-30: the slug names Cloudflare's version. Upstream
-  has no tag, release or version field, so it is the commit, `ff8913c`,
-  as `cyber-update-v80a9124` does for its source.
-- MrFieldTech, 2026-12-30: the emilkowalski and mukul975 updates are left
-  to other sessions. This task changes neither mirror.
-- MrFieldTech, 2026-12-30: update now, in this task. The request settles
-  the rest, so no grilling round ran.
-- This task takes release 2.15.0. `cyber-update-v80a9124` holds 2.13.1 and
-  `kowalski-update-v2` holds 2.14.0, and whichever closes later merges the
-  integration branch first and keeps every `CHANGELOG.md` entry, newest
-  version on top.
-
-**What was checked.** The mirror's git tree is identical to upstream's at
-`ff8913c`. Read in full: `safe-git.cjs`, `run-agents.cjs`,
-`omp-source.py` and the `containers/` scripts, with the network, unpacking
-and approval parts of `scan-deps.cjs`. The other scripts were searched for
-network calls, programs run, file writes and hidden code, not read line by
-line; none of them reaches the network. Upstream's own tests pass. Four
-failed at first, only because this container wraps `git` and `tar` with
-its own guards, and passed with the plain programs.
-
-**A kit bug found on the way.** The larger skill made the `MANIFEST` long
-enough that `local_edits` in `afk.sh` piped it to `grep -q`, which stopped
-at its match and broke the pipe, so `afk.sh status` listed untouched files
-as `(added)` and an install would have refused to run. It now reads the
-list whole first. `check.sh` section 6 caught it.
-
-**Stopping point.** Release 2.15.0 is written and the mirror refreshed.
-Next step: the owner's `/session-close`.
-
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
@@ -221,6 +176,53 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Update The Cloudflare Security Audit Skill
+
+DROPPED | GRM / MRFIELDTECH | 261230 183354
+HOLDING | GRM / MRFIELDTECH | 261230 180756
+
+**Slug:** `cloud-update-vff8913c`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, after `bash refresh.sh --check`
+reported `cloudflare-security-audit-skill c1c8a8c..ff8913c available`:
+update the mirror of the Cloudflare security audit skill now, in this
+task.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-30: the slug names Cloudflare's version. Upstream
+  has no tag, release or version field, so it is the commit, `ff8913c`,
+  as `cyber-update-v80a9124` does for its source.
+- MrFieldTech, 2026-12-30: the emilkowalski and mukul975 updates are left
+  to other sessions. This task changes neither mirror.
+- MrFieldTech, 2026-12-30: update now, in this task. The request settles
+  the rest, so no grilling round ran.
+- This task takes release 2.15.0. `cyber-update-v80a9124` holds 2.13.1 and
+  `kowalski-update-v2` holds 2.14.0, and whichever closes later merges the
+  integration branch first and keeps every `CHANGELOG.md` entry, newest
+  version on top.
+
+**What was checked.** The mirror's git tree is identical to upstream's at
+`ff8913c`. Read in full: `safe-git.cjs`, `run-agents.cjs`,
+`omp-source.py` and the `containers/` scripts, with the network, unpacking
+and approval parts of `scan-deps.cjs`. The other scripts were searched for
+network calls, programs run, file writes and hidden code, not read line by
+line; none of them reaches the network. Upstream's own tests pass. Four
+failed at first, only because this container wraps `git` and `tar` with
+its own guards, and passed with the plain programs.
+
+**A kit bug found on the way.** The larger skill made the `MANIFEST` long
+enough that `local_edits` in `afk.sh` piped it to `grep -q`, which stopped
+at its match and broke the pipe, so `afk.sh status` listed untouched files
+as `(added)` and an install would have refused to run. It now reads the
+list whole first. `check.sh` section 6 caught it.
+
+**Done.** Release 2.15.0 mirrors upstream at `ff8913c` and reads a long
+`MANIFEST` whole in `afk.sh`, in `344d4fa..917d13b`.
 
 ### Give The Coordinator Its Own Session Close
 

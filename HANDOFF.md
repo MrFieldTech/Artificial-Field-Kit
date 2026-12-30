@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-30 | GRM / MRFIELDTECH | `cloud-update-vff8913c`, DONE, merged into `preview`: release 2.15.0 refreshes the Cloudflare security audit skill to `ff8913c`, rebuilt upstream around a scripted unit review, and stops `afk.sh status` listing untouched files as added when `MANIFEST` is long | `344d4fa..917d13b` |
 | 2026-12-09 | GRM / MRFIELDTECH | `coordinator-session-close`, DONE, merged into `preview`: release 2.13.0 has the coordinator keep a ledger per repository in project memory of work that touches no repository, and `/session-open coord` turn it into a session reference and `HANDOFF.md` entries | `1c6e115` |
 | 2026-12-09 | GRM / MRFIELDTECH | `status-check-in`, DONE, merged into `preview`: release 2.12.0 has the coordinator post the owner a one or two line status check-in about every 10 to 15 minutes while any thread is open, quiet when the owner wrote in the last minute, the coordinator's alone with threads posting none | `4c3d9f2..2714588` |
 | 2026-12-01 | GRM / MRFIELDTECH | `resolve-idle-readonly`, DONE, merged into `preview`: release 2.11.0 has the coordinator resolve the read-only inquiry thread when idle and reopen it for the next question | `f00e38d` |
@@ -338,7 +339,25 @@ None.
   a round and a rewrite of the decisions. This is a change to a kit-owned
   file. Open a task for it?
 
+- **Should `check.sh` fail on a pipe into `grep -q` in a kit-owned
+  script?** Raised by GRM / MRFIELDTECH, 2026-12-30, in
+  `cloud-update-vff8913c`. Under `pipefail` such a pipe reads as no match
+  once its input is long, which made `afk.sh status` report every untouched
+  file as edited. The bug sat unseen until `MANIFEST` grew; a search for the
+  pattern would have caught it when written. Open a task for it?
+- **Should `HOUSE.md`'s conflict rule cover two releases in flight?** Raised
+  by GRM / MRFIELDTECH, 2026-12-30, in `cloud-update-vff8913c`. Three
+  sessions wrote releases at once, and each pair conflicts in `VERSION`,
+  `CHANGELOG.md` and `README.md`'s update block, where the rule stops for
+  the owner. The rule could say: keep every changelog entry, newest on top,
+  and take the higher version. Open a task for it?
+
 ## Flagged As Unverified
+
+**No session has used the security audit skill at `ff8913c`.** Upstream's
+own tests passed here, and the scripts that run programs, reach the network
+or set sandbox limits were read; the rest were searched, not read line by
+line. Verified by: the first review or audit run with it.
 
 - **No coordinator has kept a ledger or opened a `coord` thread yet.**
   Release 2.13.0 rests on two things not checked from a coordinator: that
