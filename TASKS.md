@@ -57,6 +57,36 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Refresh The Emil Kowalski Skills To 2.0.0
+
+HOLDING | GRM / MRFIELDTECH | 261230 180905
+
+**Slug:** `kowalski-update-v2`
+**Status:** ACTIVE
+**Opened:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, asked for the update `refresh.sh --check`
+reports for `emilkowalski-skills`, `cdc447a..3ee2f06`, which upstream labels
+2.0.0.
+
+**What it brings.** Upstream merged `animate` into `emil-design-eng`, and
+`review-animations`, `find-animation-opportunities`, `remove-animations` and
+`animation-performance` into `improve-animations`. It adds
+`fix-layout-shift` and `ui-research`, and fixes the Expo press recipe and
+the swipe handling in the recipes.
+
+**Decisions Made.**
+
+- **The slug is `kowalski-update-v2`,** after upstream's 2.0.0 label.
+  MrFieldTech, 2026-12-30.
+- **The Cloudflare and cybersecurity updates are not part of this task.**
+  MrFieldTech, 2026-12-30: other sessions carry them, on
+  `cloud-update-vff8913c` and `cyber-update-v80a9124`.
+
+**Stopping point.** Claimed. Next: `bash refresh.sh emilkowalski-skills`,
+the skills table in `.claude/afk/standards/design.md`, which names the five
+removed skills, then the release files and `bash check.sh`.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
