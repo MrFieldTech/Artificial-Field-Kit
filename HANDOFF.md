@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-30 | GRM / MRFIELDTECH | `github-inquiry`, DONE, merged into `preview`: GitHub stopped starting this repository's checks, so its workflow is removed and a merge rests on the session's own passing `check.sh`, which now fails without `age` | `fcd45d9..fb4a92d` |
 | 2026-12-09 | GRM / MRFIELDTECH | `coordinator-session-close`, DONE, merged into `preview`: release 2.13.0 has the coordinator keep a ledger per repository in project memory of work that touches no repository, and `/session-open coord` turn it into a session reference and `HANDOFF.md` entries | `1c6e115` |
 | 2026-12-09 | GRM / MRFIELDTECH | `status-check-in`, DONE, merged into `preview`: release 2.12.0 has the coordinator post the owner a one or two line status check-in about every 10 to 15 minutes while any thread is open, quiet when the owner wrote in the last minute, the coordinator's alone with threads posting none | `4c3d9f2..2714588` |
 | 2026-12-01 | GRM / MRFIELDTECH | `resolve-idle-readonly`, DONE, merged into `preview`: release 2.11.0 has the coordinator resolve the read-only inquiry thread when idle and reopen it for the next question | `f00e38d` |
@@ -291,6 +292,12 @@ None.
 
 ## Open Questions
 
+- **Should `session-close` stop waiting for a check GitHub never starts?**
+  Raised by GRM / MRFIELDTECH, 2026-12-30, in `github-inquiry`. Step 8
+  waits for every check with no limit, so three closes here sat for over an
+  hour on runs that never got a machine. This repository no longer has a
+  GitHub check, but any other repository with one still waits the same way.
+  This is a change to a kit-owned file. Open a task for it?
 - **Should the private repository the default import follows name its
   import procedure?** Raised by GRM / MRFIELDTECH, 2026-10-15, in
   `session-references`. Its authority file governs it and names none, so
@@ -345,6 +352,12 @@ None.
   file. Open a task for it?
 
 ## Flagged As Unverified
+
+- **Why GitHub stopped starting checks on 2026-12-30 is not known.** A run
+  in another of the owner's repositories queued too, so it looks account
+  wide, and cost is only judged unlikely.
+  Verified by: MrFieldTech looking at the queue again in a few days, or an
+  answer from GitHub Support.
 
 - **No coordinator has kept a ledger or opened a `coord` thread yet.**
   Release 2.13.0 rests on two things not checked from a coordinator: that

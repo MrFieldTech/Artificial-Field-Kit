@@ -57,68 +57,6 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
-### Stop Depending On GitHub To Run The Checks
-
-HOLDING | GRM / MRFIELDTECH | 261230 190118
-
-**Slug:** `github-inquiry`
-**Status:** ACTIVE
-**Opened:** 2026-12-30
-
-**Why.** MrFieldTech, 2026-12-30, opened this task by its slug alone and
-gave no request with it. What it is for is the first question below.
-
-**Background.** Checked by the session, 2026-12-30 at 19:01 UTC: every
-GitHub Actions run created since 18:10 UTC is still `queued` with no runner
-assigned, namely the push to `preview` and pull requests 80, 81 and 82. The
-workflow asks for `ubuntu-latest`, the repository is public, and the last
-run to finish passed on 2026-12-18. Those three pull requests are the closes
-of the mirror updates, which wait on their checks.
-
-**Decisions.** MrFieldTech, 2026-12-30: this task looks into why GitHub is
-not starting the checks, and into what the checks are for, what they cost,
-whether they are needed and whether Claude can run them instead.
-
-**Checked by the session, 2026-12-30 at 19:10 UTC.**
-
-- Five runs are queued and none has started. The cause is not known. GitHub
-  reports every system operational, after an Actions incident marked
-  resolved at 16:21 UTC.
-- Cost is not the likely cause. GitHub's billing page says standard runners
-  are free in public repositories, and GitHub Free includes $12 of compute a
-  month for private ones. The owner's December usage is $3.29, all
-  discounted, with no payment ever made. Without a payment method GitHub
-  blocks usage past the allowance rather than charging for it.
-- The owner's budgets page shows Actions at $0.00 of $0.00, `Usage blocked`,
-  as it does for products with no usage. Whether that affects a public
-  repository's queue is unverified.
-- The kit installs no workflow. `.github/workflows/check.yml` is this
-  repository's own. The kit's part is `session-close` step 8, which waits
-  for every check GitHub reports, with no limit.
-- Neither `main` nor `preview` is protected, so GitHub does not require the
-  check. All 193 finished runs passed.
-- `check.sh` passes on this branch in 72 seconds in the session's container.
-
-MrFieldTech, 2026-12-30, round 2 of grilling:
-
-- GitHub's check is removed from this repository, and a session's own
-  passing run of `check.sh` is what a merge rests on.
-- The three waiting mirror updates, pull requests 80, 81 and 82, may merge
-  into `preview` once `check.sh` passes in their own threads.
-
-MrFieldTech ran a workflow by hand in another repository the same day, and it
-stayed queued for 7 minutes too, so the whole account appears affected. They
-will look again in a few days, may contact GitHub Support, and will probably
-stop using GitHub Actions.
-
-**What was done.** `.github/workflows/check.yml` is removed. `check.sh` now
-fails when `age` is missing, because no other run would test the secrets
-tool. `CLAUDE.md`, `README.md`, `HANDOFF.md` and `private-terms` say what
-replaced CI. No kit-owned file changed, so this is not a release. The
-workflow stays on `main` until `preview` is next promoted.
-
-**Stopping point.** Built and checked. Next: MrFieldTech's request to close.
-
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
@@ -240,6 +178,68 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Stop Depending On GitHub To Run The Checks
+
+DROPPED | GRM / MRFIELDTECH | 261230 194750
+HOLDING | GRM / MRFIELDTECH | 261230 190118
+
+**Slug:** `github-inquiry`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, opened this task by its slug alone and
+gave no request with it. What it is for was settled by the first round.
+
+**Background.** Checked by the session, 2026-12-30 at 19:01 UTC: every
+GitHub Actions run created since 18:10 UTC is still `queued` with no runner
+assigned, namely the push to `preview` and pull requests 80, 81 and 82. The
+workflow asks for `ubuntu-latest`, the repository is public, and the last
+run to finish passed on 2026-12-18. Those three pull requests are the closes
+of the mirror updates, which wait on their checks.
+
+**Decisions.** MrFieldTech, 2026-12-30: this task looks into why GitHub is
+not starting the checks, and into what the checks are for, what they cost,
+whether they are needed and whether Claude can run them instead.
+
+**Checked by the session, 2026-12-30 at 19:10 UTC.**
+
+- Five runs are queued and none has started. The cause is not known. GitHub
+  reports every system operational, after an Actions incident marked
+  resolved at 16:21 UTC.
+- Cost is not the likely cause. GitHub's billing page says standard runners
+  are free in public repositories, and GitHub Free includes $12 of compute a
+  month for private ones. The owner's December usage is $3.29, all
+  discounted, with no payment ever made. Without a payment method GitHub
+  blocks usage past the allowance rather than charging for it.
+- The owner's budgets page shows Actions at $0.00 of $0.00, `Usage blocked`,
+  as it does for products with no usage. Whether that affects a public
+  repository's queue is unverified.
+- The kit installs no workflow. `.github/workflows/check.yml` is this
+  repository's own. The kit's part is `session-close` step 8, which waits
+  for every check GitHub reports, with no limit.
+- Neither `main` nor `preview` is protected, so GitHub does not require the
+  check. All 193 finished runs passed.
+- `check.sh` passes on this branch in 72 seconds in the session's container.
+
+MrFieldTech, 2026-12-30, round 2 of grilling:
+
+- GitHub's check is removed from this repository, and a session's own
+  passing run of `check.sh` is what a merge rests on.
+- The three waiting mirror updates, pull requests 80, 81 and 82, may merge
+  into `preview` once `check.sh` passes in their own threads.
+
+MrFieldTech ran a workflow by hand in another repository the same day, and it
+stayed queued for 7 minutes too, so the whole account appears affected. They
+will look again in a few days, may contact GitHub Support, and will probably
+stop using GitHub Actions.
+
+**What was done.** `.github/workflows/check.yml` is removed. `check.sh` now
+fails when `age` is missing, because no other run would test the secrets
+tool. `CLAUDE.md`, `README.md`, `HANDOFF.md` and `private-terms` say what
+replaced CI. No kit-owned file changed, so this is not a release. The
+workflow stays on `main` until `preview` is next promoted.
 
 ### Give The Coordinator Its Own Session Close
 
