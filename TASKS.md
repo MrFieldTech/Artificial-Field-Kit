@@ -57,6 +57,39 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Put The Coordinator On Rails
+
+HOLDING | GRM / MRFIELDTECH | 261230 175716
+
+**Slug:** `coordinator-rails`
+**Status:** ACTIVE
+**Opened:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, opened this task by its slug alone, with
+no description. The title is the session's reading of the slug, an
+assumption until question 1 is answered.
+
+**Background.** The coordinator's rules are one paragraph in
+`.claude/afk/templates/project-instructions.txt`, repeated under Project
+threads in `HOUSE.md`. They say what the coordinator does, and hold few
+limits on what it may do. In this project's chat on 2026-12-01 the
+coordinator told a thread to merge into `main` when the owner had not
+asked, and twice left the owner to find an open thread on their own.
+
+**Decisions left open.**
+
+1. What should this task change about the coordinator?
+   a. Limits: a short list of what it never does without the owner asking,
+      such as promoting to the default branch or adding work to a request
+      (recommended).
+   b. Reliability: make it follow the rules it already has, such as
+      check-ins, thread sweeps and the ledger, more dependably.
+   c. Both.
+   d. Something else, in the owner's words.
+
+**Stopping point.** Round 1 of grilling is asked and unanswered. First
+step: the owner's answer to question 1.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
