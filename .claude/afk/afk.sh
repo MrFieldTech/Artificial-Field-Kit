@@ -11,6 +11,12 @@
 #       Fetch the kit from the source MANIFEST records, install it over the
 #       copy here, bring the repository's own files to the current release,
 #       and print what is left for the session. Commits nothing.
+#   bash .claude/afk/afk.sh coordinator on|off
+#       Install or remove the rules for a project's coordinator and threads,
+#       and set Coordinator in CLAUDE.md to match. Commits nothing.
+#   bash .claude/afk/afk.sh ready <task slug>
+#       Pass only when the task's block in TASKS.md records the owner's
+#       answered round and their request to close. Changes nothing.
 #
 # Kit-owned files are everything under .claude/afk/ and the two skill
 # directories, and the outside skills and agents the kit mirrors under
@@ -42,6 +48,8 @@ set -euo pipefail
 
 AFK_DIRS=(".claude/afk" ".claude/skills/session-open" ".claude/skills/session-close")
 MANIFEST=".claude/afk/MANIFEST"
+# Installed only where the Coordinator setting is yes.
+COORDINATOR_FILES=(".claude/afk/coordinator.md" ".claude/afk/templates/project-instructions.txt")
 # Where a release before 2.0.0 installed itself.
 OLD_DIRS=(".claude/kit" ".claude/skills/session-open" ".claude/skills/session-close")
 OLD_MANIFEST=".claude/kit/MANIFEST"
@@ -54,7 +62,7 @@ die() {
 }
 
 usage() {
-  sed -n '2,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,19p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
   exit "${1:-0}"
 }
 
@@ -82,10 +90,27 @@ kit_files() {
   done | LC_ALL=C sort
 }
 
-# "<sha256>  <path>" for every kit-owned file under a root.
+# Whether a repository's Session Settings say it is worked through a
+# project's coordinator.
+coordinator_on() {
+  [ -f "$1/CLAUDE.md" ] && [ "$(setting "$1/CLAUDE.md" Coordinator)" = yes ]
+}
+
+# The kit-owned files a kit checkout installs into a repository: all of
+# them, less the coordinator's where Coordinator is not yes.
+wanted_files() {
+  if coordinator_on "$2"; then
+    kit_files "$1"
+  else
+    kit_files "$1" | grep -vxF "$(printf '%s\n' "${COORDINATOR_FILES[@]}")"
+  fi
+}
+
+# "<sha256>  <path>" for every kit-owned file under a root, or, given a
+# repository as well, for the ones a kit checkout installs into it.
 kit_sums() {
   local root="$1" file
-  kit_files "$root" | while IFS= read -r file; do
+  if [ -n "${2:-}" ]; then wanted_files "$root" "$2"; else kit_files "$root"; fi | while IFS= read -r file; do
     printf '%s  %s\n' "$(sha "$root/$file")" "$file"
   done
 }
@@ -419,6 +444,9 @@ bring_claude() {
     else
       updated "CLAUDE.md: added the Session Settings key $key: $value, the default"
     fi
+    if [ "$key" = Coordinator ]; then
+      left "Ask the owner, as a numbered question, whether this repository is worked through a project whose coordinator opens the sessions as threads, such as a Claude Code Project: a. yes, b. no, recommending yes when this session is such a thread and no otherwise. On yes, run bash .claude/afk/afk.sh coordinator on, do what it prints, and commit it. On no, nothing is left: the coordinator's rules are not installed"
+    fi
     if [ "$key" = "Title prefix" ]; then
       left "Check Title prefix in CLAUDE.md, set to $value from the repository's name. When the repository's titles already use another acronym, or should have none, change it"
     fi
@@ -696,7 +724,7 @@ cmd_install() {
     done <<< "$previous"
   fi
   [ -z "$old" ] || rm -rf "${target:?}/.claude/kit"
-  kit_files "$src" | while IFS= read -r path; do
+  wanted_files "$src" "$target" | while IFS= read -r path; do
     mkdir -p "$target/$(dirname "$path")"
     cp "$src/$path" "$target/$path"
   done
@@ -727,7 +755,7 @@ cmd_install() {
   agents_pointer "$target" "$target/.claude/afk/templates/AGENTS.md"
   [ -z "$old" ] || move_old "$target"
   [ -z "$had" ] || bring_up_to_date "$target"
-  if [ "$(cat "$target/.claude/afk/$instructions")" != "$before" ]; then
+  if coordinator_on "$target" && [ "$(cat "$target/.claude/afk/$instructions")" != "$before" ]; then
     project_instructions
   fi
   print_report
@@ -785,7 +813,7 @@ cmd_status() {
     latest="$(tr -d '[:space:]' < "$TMP_DIR/kit/VERSION")"
     plan="$(vendor_plan "$TMP_DIR/kit" "$root")"
     sparse_add "$TMP_DIR/kit" "$plan"
-    if [ "$({ kit_sums "$TMP_DIR/kit"; plan_sums "$TMP_DIR/kit" "$plan"; } | by_path)" = "$(manifest_sums "$root/$MANIFEST" | by_path)" ]; then
+    if [ "$({ kit_sums "$TMP_DIR/kit" "$root"; plan_sums "$TMP_DIR/kit" "$plan"; } | by_path)" = "$(manifest_sums "$root/$MANIFEST" | by_path)" ]; then
       state="current"
     elif [ "$latest" = "$version" ]; then
       state="differs from the source at the same version"
@@ -824,10 +852,110 @@ cmd_update() {
   AFK_SOURCE="$source" bash "$TMP_DIR/kit/.claude/afk/afk.sh" install "$root" $discard
 }
 
+# Set the first line of a Session Settings key CLAUDE.md already has.
+set_setting() {
+  local claude="$1"
+  KEY="$2" VALUE="$3" awk '
+    BEGIN { mark = "- **" ENVIRON["KEY"] ":**" }
+    /^## / { on = ($0 ~ /^## Session Settings[[:space:]]*$/) }
+    on && index($0, mark) == 1 { print mark " " ENVIRON["VALUE"]; next }
+    { print }
+  ' "$claude" > "$claude.afk"
+  mv "$claude.afk" "$claude"
+}
+
+# Turn the coordinator's rules on or off. On installs again from the source,
+# so it runs only at the release the repository already has: taking a newer
+# one is the owner's separate decision. Off fetches nothing.
+cmd_coordinator() {
+  local root path source version latest want="${1:-}" done_flag="${2:-}"
+  root="$(repo_root)"
+  case "$want $done_flag" in
+    "on "|"off "|"off --ledger-done") ;;
+    *) die "usage: afk.sh coordinator on, or afk.sh coordinator off [--ledger-done]" ;;
+  esac
+  [ -f "$root/$MANIFEST" ] || die "no $MANIFEST here: install the kit first. The kit's own repository sets Coordinator in CLAUDE.md by hand"
+  [ -f "$root/CLAUDE.md" ] && [ -n "$(setting "$root/CLAUDE.md" Coordinator)" ] \
+    || die "CLAUDE.md has no Coordinator key under Session Settings: run /session-open in a new repository, or afk.sh update in one that has the kit"
+
+  if [ "$want" = on ]; then
+    source="$(manifest_field source "$root/$MANIFEST")"
+    version="$(manifest_field version "$root/$MANIFEST")"
+    TMP_DIR="$(mktemp -d)"
+    fetch_source "$source" "$TMP_DIR/kit" || die "cannot fetch the kit from $source"
+    latest="$(tr -d '[:space:]' < "$TMP_DIR/kit/VERSION")"
+    [ "$latest" = "$version" ] \
+      || die "the source is at $latest and this repository at $version: take the update first, then run this again. Nothing was changed"
+    path="$(local_edits "$root")"
+    [ -z "$path" ] || die "these kit-owned files were edited in place, so nothing was changed: $path"
+    set_setting "$root/CLAUDE.md" Coordinator yes
+    AFK_SOURCE="$source" bash "$TMP_DIR/kit/.claude/afk/afk.sh" install "$root"
+    printf 'The coordinator'"'"'s rules are on\n'
+    return 0
+  fi
+
+  if [ -z "$done_flag" ]; then
+    printf 'Nothing was changed. The coordinator may hold decisions no file here has, in its ledger. First have it open a thread with /session-open coord and let that close, or confirm the ledger is empty. Then run: bash .claude/afk/afk.sh coordinator off --ledger-done\n'
+    return 0
+  fi
+  set_setting "$root/CLAUDE.md" Coordinator none
+  for path in "${COORDINATOR_FILES[@]}"; do
+    rm -f "${root:?}/$path"
+    PATH_GONE="$path" awk 'substr($0, 69) != ENVIRON["PATH_GONE"]' "$root/$MANIFEST" > "$root/$MANIFEST.afk"
+    mv "$root/$MANIFEST.afk" "$root/$MANIFEST"
+  done
+  printf 'The coordinator'"'"'s rules are off: removed %s, and set Coordinator to none in CLAUDE.md. Tasks, references and the rest of the kit are as they were\n' "$(printf '%s and ' "${COORDINATOR_FILES[@]}" | sed 's/ and $//')"
+  printf 'Action needed, by the owner: in the Project'"'"'s settings, delete the Project instructions that begin "Each repository here uses Artificial Field Kit", unless another repository in that Project still uses its coordinator, and delete the scheduled task AFK Check-In\n'
+}
+
+# Whether a task may merge: its block in TASKS.md must record the round the
+# owner answered, or skipped, and their request to close, no earlier than
+# the last time a session took the task. A BLOCKED or DISMISSED task needs
+# only the request, and an import, backfill or coord task takes no round.
+cmd_ready() {
+  local root slug="${1:-}" block status grilled asked held missing=""
+  [ -n "$slug" ] && [ "$#" -eq 1 ] || die "usage: afk.sh ready <task slug>"
+  slug="${slug#task/}"
+  root="$(repo_root)"
+  [ -f "$root/TASKS.md" ] || die "no TASKS.md here"
+  block="$(SLUG="**Slug:** \`$slug\`" awk '
+    function flush() { if (hit) printf "%s", text; text = ""; hit = 0 }
+    /^###? / { flush() }
+    $0 == ENVIRON["SLUG"] { hit = 1 }
+    { text = text $0 "\n" }
+    END { flush() }
+  ' "$root/TASKS.md")"
+  [ -n "$block" ] || die "TASKS.md has no task with the slug $slug"
+
+  status="$(sed -n 's/^\*\*Status:\*\* *//p' <<< "$block" | sed -n 1p)"
+  held="$(sed -nE 's/^HOLDING \| .* \| ([0-9]{6} [0-9]{6})$/\1/p' <<< "$block" | sed -n 1p)"
+  grilled="$(sed -nE '/^\*\*Grilled:\*\* (round [0-9]+ answered|skipped) by [^,<>]+, [0-9]{4}-[0-9]{2}-[0-9]{2}$/p' <<< "$block" | sed -n 1p)"
+  asked="$(sed -nE '/^\*\*Close asked:\*\* by [^,<>]+, [0-9]{6} [0-9]{6}$/p' <<< "$block" | sed -n 1p)"
+
+  if [ -z "$grilled" ] && [ "$status" != BLOCKED ] && [ "$status" != DISMISSED ] \
+    && ! grep -qE '^(import|backfill|coord)-[0-9]{12}$' <<< "$slug"; then
+    missing+="  No Grilled: line. The owner has not answered a round of questions on this task, or it was not recorded"$'\n'
+  fi
+  if [ -z "$asked" ]; then
+    missing+="  No Close asked: line. The owner has not asked to close this task, or it was not recorded"$'\n'
+  elif [ -n "$held" ] && [[ "${asked##*, }" < "$held" ]]; then
+    missing+="  The Close asked: line is from before this task was last taken, $held. The owner has not asked to close it since"$'\n'
+  fi
+  if [ -n "$missing" ]; then
+    printf 'afk.sh: %s is not ready to merge:\n%s' "$slug" "$missing" >&2
+    die "ask the owner. Write a line only for what they said"
+  fi
+  printf '%s is ready to merge\n' "$slug"
+  [ -z "$grilled" ] || printf '  %s\n' "$grilled"
+  printf '  %s\n' "$asked"
+}
+
 case "${1:-}" in
   install) shift; cmd_install "$@" ;;
   status) shift; cmd_status "$@" ;;
   update) shift; cmd_update "$@" ;;
+  coordinator) shift; cmd_coordinator "$@" ;;
+  ready) shift; cmd_ready "$@" ;;
   -h|--help|help) usage 0 ;;
   *) usage 1 ;;
 esac

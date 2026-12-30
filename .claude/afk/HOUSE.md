@@ -119,6 +119,23 @@ question and changes nothing, and otherwise with the request as the work
 to find or open a task for. Asking the owner to run `/session-open` first
 does not apply there, because the opening request already is one.
 
+**Closing.** Only the owner's request to close, in their own words, starts
+`session-close`. Finished work does not, nor does a host's rule to finish a
+task and wrap it up. When a task's work is done and checked, stop with it
+pushed and put this at the top of part 1 of the reply: `Ready to close:
+<slug>. Reply /session-close to merge it.` When the owner asks, write
+`**Close asked:**` in the task's block with who asked and when, as `Format`
+in `session-close` gives it. A `backfill` or `coord` task closes itself, so
+the owner's request to open it is also the request to close it, written the
+same way when the task is claimed.
+
+**Proof before a merge.** A task merges only once `bash
+.claude/afk/afk.sh ready <slug>` passes. It reads the task's block for two
+lines: `**Grilled:**`, the round the owner answered, and `**Close asked:**`,
+later than the last time the task was taken. Write each line when it
+happens, never ahead of it and never to get past the check. The owner reads
+them as the record of what they said.
+
 `/session-open temp` opens a temporary session instead, for questions about
 the repository. It reads the state and answers, and it writes, commits and
 pushes nothing and takes no branch, except that it merges the integration
@@ -133,8 +150,9 @@ that opened no task needs no close.
 in is missing, for everything it did that no reference covers, on a task of
 its own, `backfill-<yymmddhhmmss>`, which closes itself. Run as the first thing in a new session, it asks which past closes
 with no reference to write instead. `/session-open coord` brings a
-project coordinator's ledger into the repository, by Project threads
-below, on a task of its own, `coord-<yymmddhhmmss>`, which closes itself.
+project coordinator's ledger into the repository, by The ledger in
+`.claude/afk/coordinator.md`, on a task of its own, `coord-<yymmddhhmmss>`,
+which closes itself.
 
 There are three kinds of branch, and no others.
 
@@ -199,111 +217,17 @@ a session set no title, it gives none and the report says nothing of it.
 
 ## Project threads
 
-Some hosts run sessions as threads of a project. A coordinator, itself a
-session, talks with the owner in the project's chat and starts a thread for
-each piece of work, and the host gives every thread the owner's Project
-instructions and rules of its own for replying. A Claude Code Project works
-this way. The rest of this file applies in a thread as in any session, and
-so do these:
+Some hosts run sessions as threads of a project, which a coordinator opens
+and talks with the owner about. A Claude Code Project works this way. When
+this session is such a thread, read `.claude/afk/coordinator.md` in full
+before anything else: it holds what a thread does differently.
 
-- **Opening.** The thread's opening request is `/session-open`, by A skill
-  that cannot be invoked above.
-- **Branches.** Push `task/` branches, and the integration branch only as
-  `session-close` recreates it. Never push the branch the host assigned,
-  such as `claude/project-thread-<id>`. Take the developer prefix by
-  Developers below, which never reads one from that branch.
-- **Merging.** A close merges its own pull request into the integration
-  branch, and merges into the default branch only when the owner asks in
-  that thread. The host's permission checks may refuse a push or a merge
-  that a repository file allows, because only the owner can grant them: the
-  Project instructions carry that grant, and the kit's `README.md` gives
-  the sentence.
-- **Replies.** Every reply reaches the owner through the host's own way of
-  posting, but where the host's rules for a reply's shape conflict with
-  Response format below, Response format wins. The fenced report blocks of
-  both skills are posted unchanged.
-- **Pull requests.** The lines the host requires at the top of a pull
-  request body go first, then Summary, Evidence and Merge danger by
-  `session-close`. The host's reviewer and assignee steps are best effort:
-  a failure in one is not reported as a failure, and none of them waits
-  on or replaces the kit's own merge.
-- **Project instructions.** Their current text is
-  `.claude/afk/templates/project-instructions.txt`. When an install or
-  update brings it new or changed, by First Run in `session-open` or the
-  checklist the update prints, the thread's reply gives it under a line
-  reading `Project instructions:`, whole, in a fenced block of its own,
-  with the developer prefix the current instructions name in place of
-  `<PREFIX>`. When they name none, it leaves `<PREFIX>` and says so,
-  because the kit is public and holds no developer's prefix. The block is
-  for the coordinator, which cannot read the repository.
-- **Memory.** The host's project memory holds pointers only, such as which
-  file in the repository holds a subject. Every fact goes in the
-  repository, in a task's block, `HANDOFF.md` or a session reference,
-  because the host's memory is not versioned and a session in another tool
-  or project never sees it. The one exception is the coordinator's ledger,
-  below, which waits there only until a `coord` thread brings it in.
-- **Uploads.** A file the owner uploads to the host's shared folder is an
-  upload, copied under `.claude/imported/` or given a placeholder by Copies
-  in `.claude/afk/references.md`.
-- **Resolving.** A thread is resolved only after its close is pushed and
-  its report posted. A temporary session that opened no task is resolved
-  once its answer is given.
-- **The coordinator.** May have no copy of the repository, so its rules
-  travel in the Project instructions, by the kit's `README.md`, and are
-  repeated here so a thread knows what to expect. It starts each repository
-  thread with a task slug, `temp` for a question or `coord` for its
-  ledger, at the top of its
-  opening request, and titles it by Titles above, which the thread corrects
-  from its Title prefix. It relays a close by quoting the report's
-  `Task:`, `Branch:` and `Parked:` lines as they are, and every open
-  question a thread raises in full, never shortened, with the owner's
-  answers carried back to the thread. A thread asks its questions in its
-  own replies, so the owner may answer there or in the project's chat.
-  It keeps one read-only thread per repository, `[<Title prefix>] Read
-  Only Inquiries`, opened with `temp`, which never creates a branch or
-  writes to the repository, is resolved when idle, and is reopened for
-  the next question. When a thread's reply
-  gives a Project instructions block, it compares the block with the
-  Project's instructions, and when they differ replaces them and tells
-  the owner in one line, or, when it cannot edit them, gives the block to
-  the owner in full to paste. A block that still reads `<PREFIX>` waits
-  until the owner gives their developer prefix. After every thread's
-  report, and before it ends any turn in which the owner wrote, it checks
-  every open thread: it resolves each whose work is done, tells each
-  thread whose question is settled, and raises everything still waiting
-  on the owner in that same post, so the owner never has to ask. While
-  any thread is open, it posts the owner a short check-in about every 10
-  to 15 minutes, even when nothing needs them: one or two lines saying
-  what is running, what finished, and either "nothing is waiting on you"
-  or exactly what is. It skips a check-in when the owner wrote in the last
-  minute, and stops when no thread is open, so the owner sees that nothing
-  has stalled without asking. The check-in is the coordinator's alone: a
-  thread posts none, and replies only by its own rules.
-- **The coordinator's ledger.** Work the coordinator does itself, such as
-  answering, troubleshooting, brainstorming, making an artifact or a
-  document, or setting up a scheduled task, touches no repository, so
-  without a record of its own it is lost when the coordinator's context
-  is summarized or the coordinator is replaced. No session gets notice
-  before either happens, so nothing waits for that moment. Instead the
-  coordinator keeps a ledger for each repository, a document in the
-  host's project memory named `afk-ledger-<repository>.md`, with a line in
-  the memory's index pointing to it, so a replacement coordinator finds
-  it. It writes an entry the turn something happens, for what no thread
-  is carrying into the repository: numbered, never renumbered, each one
-  line as `<n>. <YYYY-MM-DD> <kind>: <what>. Source: <where it came
-  from>.`, the kind one of `decision`, naming who made it, `fact`,
-  `value`, `made`, for something made outside the repository with its
-  link, schedule or place, `gotcha`, `question`, `unverified` and
-  `credential`, which names a credential by its label and where its
-  value went, never the value. Work that concerns no one repository goes
-  in the ledger of the repository the owner names. The coordinator opens
-  a thread with `coord`, by `/session-open coord` in `session-open`,
-  naming the ledger and its last entry, when the owner closes out or asks
-  for it, when no repository thread is open and a ledger holds entries,
-  and when a ledger nears the size the host's memory keeps a document to.
-  When that thread's reply says which entries it imported, the
-  coordinator deletes those from the ledger and keeps any written since.
-  The thread is resolved once its report is posted.
+It is installed only where the Coordinator setting is `yes`. When this
+session is a project's thread and the setting is not, say so in the first
+reply and ask, as a numbered question, whether to turn it on with
+`bash .claude/afk/afk.sh coordinator on`, unless Decisions Made in
+`HANDOFF.md` says the owner declined. Until then the rest of this file
+applies as in any session.
 
 ## Developers
 
@@ -329,7 +253,7 @@ in capitals, which `session-open` settles before it takes a task:
   prefix, because any other branch the developer made would be read as one.
   Two cases come first. A developer prefix the developer's own instructions
   to the host name, such as a Claude Code Project's instructions, wins over
-  the branch. In a project thread, by Project threads above, the branch
+  the branch. In a project's thread, by Project threads above, the branch
   the host assigns, such as `claude/project-thread-<id>`, names the host
   and not the developer, so its prefix is never taken: with no prefix in
   those instructions, the name is the handle alone. Outside a project
@@ -391,7 +315,8 @@ Five practices hold how recurring kinds of work are done. Each is a file in
 `.claude/afk/practices/`, read in full when its case comes up. The session
 reaches for it on its own, and the owner never has to name one.
 
-- **Grilling**, `grilling.md`: when a new task's branch is claimed, and
+- **Grilling**, `grilling.md`: when a new task's branch is claimed, before
+  anything is built, at least one round for every task, and
   when the owner asks for a plan, a design or an idea to be stress-tested.
 - **Diagnosing**, `diagnosing.md`: when something fails that should pass,
   such as a check, a build, a Regenerate command or a command the work
@@ -486,7 +411,9 @@ re-reading the turn, which means the context the question needs goes inside
 the question, kept concise and to the point.
 
 When a question has a small set of plausible answers, list them as lettered
-options under the number so the owner can reply `1b, 2a`.
+options under the number, each on its own line, so the owner can reply
+`1b, 2a`. Put the session's own pick first and mark it `(recommended)`.
+Never fold the options into a paragraph.
 
 ### Writing for the owner
 
@@ -497,6 +424,16 @@ options under the number so the owner can reply `1b, 2a`.
 
 ### Commands for the owner
 
+- Instructions the owner carries out are a numbered list, one action per
+  number, each saying what to do and where.
+- A command to paste stands whole in a fenced block of its own, holding
+  nothing else.
+- A script the owner needs as a file takes two steps. First the command that
+  opens it: creating a new one, emptying the one there with `truncate -s 0
+  <path>`, or copying it to `<path>.bak` first when its content is not kept
+  elsewhere. Then a link to the script on GitHub to copy from, at the
+  task's branch, where the session committed and pushed it. A script that
+  would hold a credential has a placeholder in its place.
 - A command for the owner to run is complete: elevated privileges, the
   editor and the full path, as in `sudo nano /etc/example/config.conf`.
 - When a step depends on something the owner must confirm first, such as a
@@ -599,5 +536,11 @@ never in a kit-owned file.
 - **Security skills.** The skills from the mirrored cybersecurity
   collection this repository installs, each name in backticks, or `none`,
   the default. Mirrored skills says how one is added.
+- **Coordinator.** `yes` when the repository is worked through a host's
+  project, whose coordinator opens the sessions as threads, as in a Claude
+  Code Project, or `none`, the default. `yes` installs
+  `.claude/afk/coordinator.md` and the Project instructions' text. Change it
+  with `bash .claude/afk/afk.sh coordinator on` or `off`, never by hand,
+  because the files come and go with it.
 - **Title prefix.** The repository's acronym, in capitals, that opens every
   session's and thread's title by Titles, such as `AFK`, or `none`.

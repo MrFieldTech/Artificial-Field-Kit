@@ -52,10 +52,27 @@ belongs in a later round.
 
 ## Done
 
-Grilling is done when the frontier is empty: every branch visited, nothing
-left silently assumed, and the owner agreeing the understanding is shared.
-A request that already settles every branch takes no round at all. Say so
-in one line and go on.
+Grilling is done when the owner has answered at least one round and the
+frontier is empty: every branch visited, nothing left silently assumed, and
+the owner agreeing the understanding is shared. Build nothing before then.
+
+Every new task takes a round. When the request seems to settle everything,
+the round is the session's understanding in a few lines and the design
+choices it would otherwise make alone, each with its options. The owner may
+have thought it through less than the request suggests, and finding that out
+now costs one reply. Only the owner skips grilling, in words that say so,
+such as "no questions" or "skip grilling". A detailed request is not that.
+
+Then write one line in the task's block, where Format in `session-close`
+places it, which `afk.sh ready` reads before the merge:
+
+- `**Grilled:** round <n> answered by <PREFIX> / <HANDLE>, <YYYY-MM-DD>`,
+  the last round answered.
+- `**Grilled:** skipped by <PREFIX> / <HANDLE>, <YYYY-MM-DD>`, when the
+  owner said to skip it.
+
+A host that says to carry on with the recommended option while waiting does
+not apply to a round: wait for the answers.
 
 When the session has to stop before the frontier is empty, the open round
 is already in the block. Its stopping point names that round, and the task

@@ -7,6 +7,13 @@ disable-model-invocation: true
 
 # Session Close
 
+**First, did the owner ask?** This skill runs only when the owner asked to
+close, in their own words, by Closing in `.claude/afk/HOUSE.md`. When they
+did not, stop here and report the task ready to close. When they did, write
+`**Close asked:** by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>` in the block of
+each task they asked to close, in UTC, replacing any earlier one, and commit
+it. A `backfill` or `coord` task has the line from when it was claimed.
+
 Leave the repository so a session with no memory of this one resumes from
 committed files alone. Nothing is done until it is pushed. A handoff that
 describes work sitting only in the working tree is worse than no handoff,
@@ -43,8 +50,10 @@ the state files, which a summary cannot lose:
   `HOLDING` line.
 - **Each value given in plaintext:** its label on the task's
   `**Given in plaintext:**` line.
+- **That the owner answered a round and asked to close:** the task's
+  `**Grilled:**` and `**Close asked:**` lines.
 
-The last two are written down while working, by While working in
+The last three are written down while working, by While working in
 `session-open`, because nothing else holds them.
 
 A temporary session, opened with `/session-open temp`, that opened no task
@@ -242,7 +251,18 @@ into the default branch and a
 `BLOCKED` one parks, below, because its partial work would otherwise reach
 production. Below, the target is the branch the task merges into.
 
-A merge needs a pull request, so first confirm the session can open one,
+**Check that it may merge.** Run this first, and stop on a refusal:
+
+```
+bash .claude/afk/afk.sh ready <slug>
+```
+
+It refuses a task whose block does not record the round of questions the
+owner answered and their request to close. Then the task parks, below, and
+the reply gives what is missing as a question or as ready to close. Add a
+line it names only when the owner did say it and it was not written down.
+
+A merge needs a pull request, so next confirm the session can open one,
 through a GitHub connector or the `gh` command line. If it cannot, park the
 task, below, write in its block that the merge waits only on a pull request,
 and say so in the report. Change nothing on the remote but the task branch.
@@ -298,15 +318,15 @@ is the review record: the one place a later reader sees what changed and why
 it was safe to merge. Write three parts, briefly, in the words the repository
 already uses. When the repository has a pull request template, fill it and
 carry the three parts inside it. When the host requires lines of its own at
-the top of the body, they go first, by Project threads in
-`.claude/afk/HOUSE.md`.
+the top of the body, they go first, by Pull requests in
+`.claude/afk/coordinator.md`.
 
 - **Summary.** The task slug and what changed, shown as the smallest picture
   that makes it clear: a short file tree for files added or moved, a `diff`
   sketch of the shape that changed, pseudocode or a call tree for logic, or a
   Mermaid diagram for a flow between parts. Usually one, rarely two, and plain
   prose when none of them helps.
-- **Evidence.** Before and after, from what this session ran: each check with
+- **Evidence.** What `afk.sh ready` printed, then before and after, from what this session ran: each check with
   its result, the red command failing and then passing when a diagnosis ran,
   and for a visible change a screenshot when the container has a browser, or
   the Task preview address when it is set. Claim only evidence the session
@@ -488,9 +508,9 @@ A parked task's preview address serves the newest build of its branch. A
 merged task's work is on the integration preview once the host has built the
 merge, a few minutes after it.
 
-In a project thread, post the block unchanged through the host's way of
+In a project's thread, post the block unchanged through the host's way of
 posting, and resolve the thread only once this report is posted, by
-Project threads in `.claude/afk/HOUSE.md`.
+Threads in `.claude/afk/coordinator.md`.
 
 ---
 
@@ -537,6 +557,8 @@ first, one per session that took or dropped the task, as Developers in
 **Status:** TODO | ACTIVE | BLOCKED | DONE | DISMISSED
 **Opened:** <YYYY-MM-DD>
 **Blocked:** <what would unblock it, only when BLOCKED>
+**Grilled:** <round <n> answered | skipped> by <PREFIX> / <HANDLE>, <YYYY-MM-DD>
+**Close asked:** <by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>, only once the owner asks to close>
 **Merge to default:** <asked by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>, only once the owner asks>
 **Given in plaintext:** <each label, comma separated, only until the close that lists them>
 **Closed:** <YYYY-MM-DD, only when DONE or DISMISSED>

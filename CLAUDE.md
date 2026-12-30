@@ -34,6 +34,7 @@ here, never in a kit-owned file.
 - **Secrets checks:** none
 - **State file format:** kit templates
 - **Security skills:** none
+- **Coordinator:** yes
 - **Title prefix:** AFK
 
 ## Project rules
@@ -84,8 +85,10 @@ here, never in a kit-owned file.
   repository, and it hands the install to `.claude/afk/afk.sh`. Removing it
   strands every repository still on 1.x, so it goes only when MrFieldTech
   says none is left.
-- **The mirrors under `vendor/` are checked for updates at every
-  `/session-open` here, after its report, and before every release,** by
+- **The mirrors under `vendor/` are checked for updates before every
+  release, and at a `/session-open` here, after its report, only when the
+  remote holds no task branch but the one it opened,** so several sessions
+  never ask the owner the same thing, by
   `bash refresh.sh --check`, which downloads almost nothing. For each
   source it reports `available`, read what the update brings with
   `bash refresh.sh --changes <name>` and `--diff <name> [<file>]`, tell

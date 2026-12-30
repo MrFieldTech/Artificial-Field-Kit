@@ -17,8 +17,8 @@
 # 6. An install into a scratch repository works end to end: the manifest,
 #    the status line, the guard against overwriting local edits, the
 #    pointer in AGENTS.md, an update bringing a repository's own files to
-#    the current release, the mirrored skills and agents, and the TODO
-#    sweep.
+#    the current release, the coordinator's rules turning on and off, the
+#    merge check, the mirrored skills and agents, and the TODO sweep.
 # 7. The secrets tool stores, places, locks, checks, shows, rekeys and
 #    decrypts values with age, and prints the steps for keys. Fails when
 #    age is not installed. The Node decrypter is tested when
@@ -252,6 +252,11 @@ git clone --quiet "file://$AFK_ROOT" "$scratch/kit"
 AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$repo" >/dev/null
 
 for file in $(cd "$scratch/kit" && find "${AFK_OWNED[@]}" -type f | sort); do
+  case "$file" in
+    .claude/afk/coordinator.md|.claude/afk/templates/project-instructions.txt)
+      [ ! -e "$repo/$file" ] || fail "install gave $file to a repository whose Coordinator is not yes"
+      continue ;;
+  esac
   [ -f "$repo/$file" ] || fail "install left out $file"
   grep -q "  $file\$" "$repo/.claude/afk/MANIFEST" || fail "MANIFEST does not list $file"
 done
@@ -418,6 +423,7 @@ echo "check: an update brings a repository's own files to the current release in
 asks='When this session is a thread of a Claude Code Project: the Project instructions'
 fresh="$scratch/fresh"
 git init --quiet "$fresh"
+printf '## Session Settings\n\n- **Coordinator:** yes\n' > "$fresh/CLAUDE.md"
 grep -qF "$asks" <<< "$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$fresh")" \
   || fail "a first install did not ask for the Project instructions"
 grep -qF "$asks" <<< "$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$fresh")" \
@@ -426,6 +432,60 @@ printf 'older instructions\n' > "$fresh/.claude/afk/templates/project-instructio
 grep -qF "$asks" <<< "$(AFK_SOURCE="$scratch/kit" bash "$scratch/kit/.claude/afk/afk.sh" install "$fresh" --discard-local-edits)" \
   || fail "an install that changed the Project instructions did not ask for them"
 echo "check: an install asks for the Project instructions only when they are new or changed"
+
+# The coordinator's rules come and go with their setting. An update that adds
+# the key asks about it, on installs both files and reports current, off
+# changes nothing until the ledger is dealt with, and then removes only them.
+grep -qE '^  [0-9]+\. Ask the owner, as a numbered question, whether this repository is worked through a project' <<< "$brought" \
+  || fail "an update that added Coordinator did not ask about it"
+grep -q 'whether this repository is worked through a project' <<< "$again" && fail "a second update asked about Coordinator again"
+coordinator_files=(.claude/afk/coordinator.md .claude/afk/templates/project-instructions.txt)
+in_behind() { (cd "$behind" && bash .claude/afk/afk.sh "$@"); }
+cp "$behind/.claude/afk/MANIFEST" "$scratch/manifest.off"
+grep -qF "$asks" <<< "$(in_behind coordinator on)" || fail "coordinator on did not give the Project instructions"
+for file in "${coordinator_files[@]}"; do
+  [ -f "$behind/$file" ] || fail "coordinator on did not install $file"
+done
+grep -qx -- '- \*\*Coordinator:\*\* yes' "$behind/CLAUDE.md" || fail "coordinator on did not set the key"
+status="$(in_behind status)"
+[ "$status" = "$version, current" ] || fail "status with the coordinator on reads '$status'"
+in_behind coordinator off >/dev/null
+[ -f "$behind/.claude/afk/coordinator.md" ] || fail "coordinator off removed the rules before the ledger was dealt with"
+in_behind coordinator off --ledger-done >/dev/null
+for file in "${coordinator_files[@]}"; do
+  [ ! -e "$behind/$file" ] || fail "coordinator off left $file"
+done
+cmp -s "$behind/.claude/afk/MANIFEST" "$scratch/manifest.off" || fail "coordinator off did not put MANIFEST back as it was"
+cmp -s "$behind/CLAUDE.md" "$scratch/CLAUDE.md.once" || fail "coordinator off did not put CLAUDE.md back as it was"
+status="$(in_behind status)"
+[ "$status" = "$version, current" ] || fail "status with the coordinator off reads '$status'"
+echo "check: the coordinator's rules turn on and off with their setting"
+
+# A task merges only when its block records the round the owner answered and
+# a request to close made since the task was last taken.
+gate="$scratch/gate"
+git init --quiet "$gate"
+ready() {
+  local slug="$1" want="$2" got=pass
+  { printf '# Tasks\n\n## Open Tasks\n\n### Other\n\n**Slug:** `other`\n**Grilled:** round 9 answered by GRM / X, 2026-01-01\n**Close asked:** by GRM / X, 991231 000000\n\n### This\n\n%s\n\n**Slug:** `%s`\n' "HOLDING | GRM / X | 260102 000000" "$slug"
+    shift 2; printf '%s\n' "$@"; printf '\n## Closed Tasks\n'; } > "$gate/TASKS.md"
+  (cd "$gate" && bash "$AFK_ROOT/.claude/afk/afk.sh" ready "$slug" >/dev/null 2>&1) || got=refuse
+  [ "$got" = "$want" ] || fail "afk.sh ready gave $got, not $want, for $slug with: $*"
+}
+round='**Grilled:** round 1 answered by GRM / X, 2026-01-02'
+close='**Close asked:** by GRM / X, 260102 010000'
+ready one refuse '**Status:** DONE'
+ready one refuse '**Status:** DONE' "$round"
+ready one refuse '**Status:** DONE' "$close"
+ready one refuse '**Status:** DONE' "$round" '**Close asked:** by GRM / X, 260101 000000'
+ready one refuse '**Status:** DONE' '**Grilled:** round 1 asked' "$close"
+ready one pass '**Status:** DONE' "$round" "$close"
+ready one pass '**Status:** DONE' '**Grilled:** skipped by X, 2026-01-02' "$close"
+ready one pass '**Status:** BLOCKED' "$close"
+ready one refuse '**Status:** BLOCKED'
+ready coord-260102000000 pass '**Status:** DONE' "$close"
+ready coord-260102000000 refuse '**Status:** DONE'
+echo "check: a task merges only with an answered round and a request to close"
 
 # The mirrors: every skill and agent vendor/SOURCES installs everywhere is
 # installed and listed, a by-name skill only when Security skills names it,
@@ -576,6 +636,7 @@ git -C "$old" checkout --quiet -- .claude/kit/HOUSE.md
 moved="$(KIT_SOURCE=https://github.com/MrFieldTech/Claude-Kit bash "$scratch/kit/.claude/kit/kit.sh" install "$old")"
 [ ! -e "$old/.claude/kit" ] || fail "the move left .claude/kit/ behind"
 for file in $(cd "$scratch/kit" && find "${AFK_OWNED[@]}" -type f | sort); do
+  case "$file" in .claude/afk/coordinator.md|.claude/afk/templates/project-instructions.txt) continue ;; esac
   cmp -s "$scratch/kit/$file" "$old/$file" || fail "the move did not install $file"
 done
 grep -qx 'source: https://github.com/MrFieldTech/Artificial-Field-Kit' "$old/.claude/afk/MANIFEST" \
