@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-30 | GRM / MRFIELDTECH | `cyber-update-v80a9124`, DONE, merged into `preview`: release 2.13.1 refreshes the mukul975 cybersecurity skills mirror to `80a9124`, where only upstream's `README.md` changed | `7da82a9..257b7ed` |
 | 2026-12-09 | GRM / MRFIELDTECH | `coordinator-session-close`, DONE, merged into `preview`: release 2.13.0 has the coordinator keep a ledger per repository in project memory of work that touches no repository, and `/session-open coord` turn it into a session reference and `HANDOFF.md` entries | `1c6e115` |
 | 2026-12-09 | GRM / MRFIELDTECH | `status-check-in`, DONE, merged into `preview`: release 2.12.0 has the coordinator post the owner a one or two line status check-in about every 10 to 15 minutes while any thread is open, quiet when the owner wrote in the last minute, the coordinator's alone with threads posting none | `4c3d9f2..2714588` |
 | 2026-12-01 | GRM / MRFIELDTECH | `resolve-idle-readonly`, DONE, merged into `preview`: release 2.11.0 has the coordinator resolve the read-only inquiry thread when idle and reopen it for the next question | `f00e38d` |

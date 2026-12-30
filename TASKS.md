@@ -57,33 +57,6 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
-### Update The Mirrored Cybersecurity Skills
-
-HOLDING | GRM / MRFIELDTECH | 261230 180544
-
-**Slug:** `cyber-update-v80a9124`
-**Status:** ACTIVE
-**Opened:** 2026-12-30
-
-**Why.** MrFieldTech, 2026-12-30: `bash refresh.sh --check` reported
-`mukul975-cybersecurity-skills 54a7988..80a9124 available`, and
-MrFieldTech chose to update now, knowing that only upstream's `README.md`
-changed.
-
-**Decisions made.**
-
-- MrFieldTech, 2026-12-30: the slug names the version updated to. Upstream's
-  latest release tag, v1.3.0, is older than the copy already mirrored, so
-  the session used the commit, `80a9124`.
-- MrFieldTech, 2026-12-30: the Emil Kowalski update belongs to another
-  session and is not touched here.
-- The request settles every branch of the design, so no grilling round
-  was asked.
-
-**Stopping point.** The work is finished: the mirror is at `80a9124`,
-release 2.13.1 is written, and `bash check.sh` passed. Next step: the
-owner's `/session-close`.
-
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
@@ -203,6 +176,34 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Update The Mirrored Cybersecurity Skills
+
+DROPPED | GRM / MRFIELDTECH | 261230 180946
+HOLDING | GRM / MRFIELDTECH | 261230 180544
+
+**Slug:** `cyber-update-v80a9124`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30: `bash refresh.sh --check` reported
+`mukul975-cybersecurity-skills 54a7988..80a9124 available`, and
+MrFieldTech chose to update now, knowing that only upstream's `README.md`
+changed.
+
+**Decisions made.**
+
+- MrFieldTech, 2026-12-30: the slug names the version updated to. Upstream's
+  latest release tag, v1.3.0, is older than the copy already mirrored, so
+  the session used the commit, `80a9124`.
+- MrFieldTech, 2026-12-30: the Emil Kowalski update belongs to another
+  session and is not touched here.
+- The request settles every branch of the design, so no grilling round
+  was asked.
+
+**Done.** Release 2.13.1 in `7da82a9..257b7ed`: the mirror at `80a9124`,
+with no skill changed.
 
 ### Give The Coordinator Its Own Session Close
 
