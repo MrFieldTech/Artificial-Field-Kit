@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-30 | GRM / MRFIELDTECH | `cloud-update-vff8913c`, DONE, merged into `preview`: release 2.15.0 refreshes the Cloudflare security audit skill to `ff8913c`, rebuilt upstream around a scripted unit review, and stops `afk.sh status` listing untouched files as added when `MANIFEST` is long | `344d4fa..917d13b` |
 | 2026-12-30 | GRM / MRFIELDTECH | `github-inquiry`, DONE, merged into `preview`: GitHub stopped starting this repository's checks, so its workflow is removed and a merge rests on the session's own passing `check.sh`, which now fails without `age` | `fcd45d9..fb4a92d` |
 | 2026-12-30 | GRM / MRFIELDTECH | `cyber-update-v80a9124`, DONE, merged into `preview`: release 2.14.1 refreshes the mukul975 cybersecurity skills mirror to `80a9124`, where only upstream's `README.md` changed | `7da82a9..2435162` |
 | 2026-12-30 | GRM / MRFIELDTECH | `kowalski-update-v2`, DONE, merged into `preview`: release 2.14.0 refreshes the emilkowalski skills mirror to `3ee2f06`, upstream's 2.0.0, which merges five skills into two others and adds `fix-layout-shift` and `ui-research` | `3c754e5..95bad59` |
@@ -353,7 +354,25 @@ None.
   a round and a rewrite of the decisions. This is a change to a kit-owned
   file. Open a task for it?
 
+- **Should `check.sh` fail on a pipe into `grep -q` in a kit-owned
+  script?** Raised by GRM / MRFIELDTECH, 2026-12-30, in
+  `cloud-update-vff8913c`. Under `pipefail` such a pipe reads as no match
+  once its input is long, which made `afk.sh status` report every untouched
+  file as edited. The bug sat unseen until `MANIFEST` grew; a search for the
+  pattern would have caught it when written. Open a task for it?
+- **Should `HOUSE.md`'s conflict rule cover two releases in flight?** Raised
+  by GRM / MRFIELDTECH, 2026-12-30, in `cloud-update-vff8913c`. Three
+  sessions wrote releases at once, and each pair conflicts in `VERSION`,
+  `CHANGELOG.md` and `README.md`'s update block, where the rule stops for
+  the owner. The rule could say: keep every changelog entry, newest on top,
+  and take the higher version. Open a task for it?
+
 ## Flagged As Unverified
+
+**No session has used the security audit skill at `ff8913c`.** Upstream's
+own tests passed here, and the scripts that run programs, reach the network
+or set sandbox limits were read; the rest were searched, not read line by
+line. Verified by: the first review or audit run with it.
 
 - **Why GitHub stopped starting checks on 2026-12-30 is not known.** A run
   in another of the owner's repositories queued too, so it looks account

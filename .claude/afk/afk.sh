@@ -103,7 +103,7 @@ manifest_sums() {
 # including files the manifest lists that are gone and files it does not list.
 # Given "old", against the manifest of a release before 2.0.0.
 local_edits() {
-  local root="$1" which="${2:-}" manifest="$MANIFEST" want path
+  local root="$1" which="${2:-}" manifest="$MANIFEST" want path listed
   [ "$which" = old ] && manifest="$OLD_MANIFEST"
   manifest_sums "$root/$manifest" | while read -r want path; do
     if [ ! -f "$root/$path" ]; then
@@ -112,8 +112,11 @@ local_edits() {
       printf '%s\n' "$path"
     fi
   done
+  # Read whole before the search: grep -q stops at its match, and a pipe still
+  # writing a long manifest to it then fails, which reads as no match.
+  listed="$(manifest_sums "$root/$manifest" | cut -c67-)"
   { kit_files "$root" "$which"; [ "$which" = old ] || installed_files "$root"; } | while IFS= read -r path; do
-    manifest_sums "$root/$manifest" | cut -c67- | grep -qxF "$path" \
+    grep -qxF "$path" <<< "$listed" \
       || printf '%s (added)\n' "$path"
   done
 }
