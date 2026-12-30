@@ -80,8 +80,9 @@ changed.
 - The request settles every branch of the design, so no grilling round
   was asked.
 
-**Stopping point.** Not started. First step: `bash refresh.sh
-mukul975-cybersecurity-skills`, then release 2.13.1.
+**Stopping point.** The work is finished: the mirror is at `80a9124`,
+release 2.13.1 is written, and `bash check.sh` passed. Next step: the
+owner's `/session-close`.
 
 ### Fail The Check When A Task Block Disappears
 
