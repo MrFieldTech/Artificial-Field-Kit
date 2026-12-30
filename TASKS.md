@@ -83,9 +83,11 @@ the swipe handling in the recipes.
   MrFieldTech, 2026-12-30: other sessions carry them, on
   `cloud-update-vff8913c` and `cyber-update-v80a9124`.
 
-**Stopping point.** Claimed. Next: `bash refresh.sh emilkowalski-skills`,
-the skills table in `.claude/afk/standards/design.md`, which names the five
-removed skills, then the release files and `bash check.sh`.
+**Stopping point.** The work is finished: the mirror is at `3ee2f06`,
+release 2.14.0 is written, and `bash check.sh` passed. Next step: the
+owner's `/session-close`. `cyber-update-v80a9124` holds 2.13.1 and
+`cloud-update-vff8913c` is unreleased; whichever closes later merges the
+integration branch and keeps every changelog entry, newest on top.
 
 ### Fail The Check When A Task Block Disappears
 
