@@ -107,41 +107,77 @@ approaches, and whether the kit's tracking can work with a coordinator.
   in bold, holding nothing about any other task.
 - Threads grill by `session-open`, and do not close on their own.
 
-**Decisions left open.** Round 2, asked 2026-12-30:
+MrFieldTech, 2026-12-30, round 2 of grilling:
 
-1. Where do the coordinator's rules live?
-   a. This kit, in a file of their own, installed only when a new Session
-      Settings key says a coordinator is used, which install and update ask
-      (recommended).
-   b. This kit, always installed, read only in a Project thread.
-   c. A separate repository and install.
-2. When may a thread close and merge its task?
-   a. Only after the owner says to close it, in the thread or in a message
-      the coordinator passes on. It otherwise reports ready to close and
-      waits (recommended).
-   b. The same, but a task that changes only records may close itself.
-   c. On its own when the work is done, as now.
-3. Must every new task ask the owner something before building?
-   a. Yes, at least one round, which may be only its understanding and its
-      design choices to confirm, unless the owner says to skip it
-      (recommended).
-   b. Yes, with no way to skip.
-   c. Only when the session finds an open decision, as now.
-4. Which threads may the coordinator start without being asked?
-   a. Only the read-only thread. It asks before a `coord` thread
-      (recommended).
-   b. The read-only thread and `coord` threads.
-   c. None.
-5. Where does a script written for the owner live, so it can be linked?
-   a. Committed on the task's branch and linked there; a read-only thread
-      pastes it whole in its reply instead (recommended).
-   b. Always pasted whole in the reply, never linked.
+- One kit. The coordinator's rules move to a file of their own, installed
+  only when a new Session Settings key says a coordinator is used, which
+  install and update ask. It can also be turned off again, which removes
+  the rules, because the owner may stop using Projects.
+- A thread closes and merges only after the owner says to close it, there
+  or in a message the coordinator passes on. The owner wants this, and
+  threads opened only on request, because they do not trust that the two
+  skills are followed.
+- Every new task asks at least one round before building, even if only to
+  confirm its understanding and design choices, unless the owner says to
+  skip it.
+- The only thread the coordinator starts unasked is the read-only one. It
+  asks before a `coord` thread.
+- A script for the owner is committed on the task's branch and linked. The
+  read-only thread is only for the coordinator to look things up: work
+  that gives the owner commands or scripts belongs in a task's thread.
+- The check-in must actually happen. The owner found threads waiting or
+  idle that the coordinator never mentioned.
+- The ledger is wanted, and also covers what is decided or ruled out, and
+  why, through the read-only thread.
+- The mirror updates are other tasks: `cyber-update-v80a9124`,
+  `kowalski-update-v2` and `cloud-update-vff8913c`.
 
-Later, once 2 is settled: whether the Project instructions keep the standing
-permission to merge into the integration branch.
+**Checked by the session, 2026-12-30.** The project's scheduled messages
+hold none the coordinator set for itself, and its one check-in that day
+followed a thread's report within seconds: the rule asks for a timer and
+nothing sets one. Project memory holds no ledger, three weeks after 2.13.0
+asked for it. Four threads each asked the owner the same mirror
+questions. Claude's documentation gives the coordinator a model setting of
+its own, and lists scheduled tasks as at least hourly, one-time messages
+as finer.
 
-**Stopping point.** Round 2 of grilling is asked and unanswered. First
-step: the owner's answers to questions 1 to 5.
+**Decisions left open.** Round 3, asked 2026-12-30:
+
+1. How much does the coordinator do?
+   a. Little: opens a thread when asked, says which threads wait and links
+      them, does check-ins, keeps the ledger. Questions are answered in
+      the thread (recommended).
+   b. The same, and it still relays every question in full.
+2. What drives the check-in?
+   a. A one-time timer it sets for 15 minutes ahead at the end of every
+      turn while a thread is open, with an hourly scheduled task behind it
+      in case it forgets (recommended).
+   b. The timer alone.
+   c. The hourly scheduled task alone.
+3. How is it shown that grilling and the close request happened?
+   a. Two lines in the task's block, the round the owner answered and the
+      owner's request to close, and a kit command that refuses the merge
+      without them, in every session (recommended).
+   b. The same, in Project threads only.
+   c. Written rules only.
+4. What becomes of the standing permission to merge?
+   a. Reworded: a thread may merge into the integration branch only once
+      the owner asks it to close (recommended).
+   b. Removed.
+5. What does turning the coordinator off remove?
+   a. Its rules file and setting, after a reminder to bring in the ledger,
+      and it names the Project text to delete by hand. Task history and
+      the rest of the kit stay (recommended).
+   b. The whole kit.
+6. Who raises a mirror update in this repository?
+   a. Only a session opened when no other task branch is open
+      (recommended).
+   b. Every session, as now.
+
+**Stopping point.** Round 3 of grilling is asked and unanswered. First
+step: the owner's answers to questions 1 to 6. The release number waits on
+the three mirror tasks, which take 2.13.1, 2.14.0 and 2.15.0, and
+`cloud-update-vff8913c` also changes `afk.sh`.
 
 ### Fail The Check When A Task Block Disappears
 
