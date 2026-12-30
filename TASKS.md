@@ -57,6 +57,32 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Look Into A GitHub Question
+
+HOLDING | GRM / MRFIELDTECH | 261230 190118
+
+**Slug:** `github-inquiry`
+**Status:** ACTIVE
+**Opened:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, opened this task by its slug alone and
+gave no request with it. What it is for is the first question below.
+
+**Background.** Checked by the session, 2026-12-30 at 19:01 UTC: every
+GitHub Actions run created since 18:10 UTC is still `queued` with no runner
+assigned, namely the push to `preview` and pull requests 80, 81 and 82. The
+workflow asks for `ubuntu-latest`, the repository is public, and the last
+run to finish passed on 2026-12-18. Those three pull requests are the closes
+of the mirror updates, which wait on their checks.
+
+**Open questions.** Round 1:
+
+1. What should this task look into?
+   a. Why GitHub is not starting the checks (recommended).
+   b. Something else about GitHub, which MrFieldTech names.
+
+**Stopping point.** Round 1 of grilling is asked and not answered.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
