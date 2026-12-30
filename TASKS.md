@@ -202,8 +202,14 @@ changed.
 - The request settles every branch of the design, so no grilling round
   was asked.
 
-**Done.** Release 2.13.1 in `7da82a9..257b7ed`: the mirror at `80a9124`,
+**Done.** Release 2.14.1 in `7da82a9..2435162`: the mirror at `80a9124`,
 with no skill changed.
+
+The release was first written as 2.13.1 and renumbered, because 2.14.0
+reached `preview` first. GitHub's own check never started, so MrFieldTech
+approved merging into `preview` on the session's passing `check.sh`,
+2026-12-30, in the `github-inquiry` thread, for this task and the two
+other mirror updates.
 
 ### Refresh The Emil Kowalski Skills To 2.0.0
 
