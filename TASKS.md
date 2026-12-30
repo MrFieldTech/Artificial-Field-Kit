@@ -57,6 +57,32 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Update The Mirrored Cybersecurity Skills
+
+HOLDING | GRM / MRFIELDTECH | 261230 180544
+
+**Slug:** `cyber-update-v80a9124`
+**Status:** ACTIVE
+**Opened:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30: `bash refresh.sh --check` reported
+`mukul975-cybersecurity-skills 54a7988..80a9124 available`, and
+MrFieldTech chose to update now, knowing that only upstream's `README.md`
+changed.
+
+**Decisions made.**
+
+- MrFieldTech, 2026-12-30: the slug names the version updated to. Upstream's
+  latest release tag, v1.3.0, is older than the copy already mirrored, so
+  the session used the commit, `80a9124`.
+- MrFieldTech, 2026-12-30: the Emil Kowalski update belongs to another
+  session and is not touched here.
+- The request settles every branch of the design, so no grilling round
+  was asked.
+
+**Stopping point.** Not started. First step: `bash refresh.sh
+mukul975-cybersecurity-skills`, then release 2.13.1.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
