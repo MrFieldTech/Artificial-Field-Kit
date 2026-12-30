@@ -9,6 +9,24 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.14.0
+
+The mirror of emilkowalski/skills is refreshed from upstream, `cdc447a` to
+`3ee2f06`, which upstream labels 2.0.0.
+
+- Five skills are gone as skills of their own, and an update removes them:
+  `animate` is now part of `emil-design-eng`, and `review-animations`,
+  `find-animation-opportunities`, `remove-animations` and
+  `animation-performance` are now part of `improve-animations`.
+- Two skills are new. `fix-layout-shift` finds and fixes content that moves
+  when the visitor did not move it, and `ui-research` studies how good
+  products solve a design question before anything is built.
+- `improve-animations` also checks motion that is interrupted halfway.
+- `animate-expo`'s press recipe no longer crashes on Reanimated 4, and the
+  drag and swipe recipes judge a flick by its last movement.
+- The design standard's table of skills that help names the skills as they
+  are now.
+
 ## 2.13.0
 
 The coordinator of a Claude Code Project keeps its own record, so work that
