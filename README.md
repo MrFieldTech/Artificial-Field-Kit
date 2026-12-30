@@ -496,7 +496,7 @@ repository on one may still update.
   names no project, person, account, host, address or credential. `check.sh`
   refuses any web address, email address or host name, and any name on the
   owner's private list of project terms, which is kept out of the repository
-  in the `AFK_PRIVATE_TERMS` secret CI reads. This repository's own session
+  in the `AFK_PRIVATE_TERMS` environment variable. This repository's own session
   references and copies are public too, so the same list applies to them:
   the close redacts a match before committing a reference, and an upload
   holding one gets a placeholder in place of its copy. This repository never
@@ -528,7 +528,9 @@ repository on one may still update.
   file credits it without naming it, by the rule above.
 - **Run `bash check.sh` before a pull request.** It checks for addresses and
   project names, the em dash and the en dash, the scripts and the skills, and that a task
-  block's field and holder lines read as the `TASKS.md` template has them. Locally it checks
-  names only when an untracked `.private-terms` file holds the list. It also installs the kit into a
+  block's field and holder lines read as the `TASKS.md` template has them. It checks
+  names only when `AFK_PRIVATE_TERMS` or an untracked `.private-terms` file
+  holds the list, and it needs `age` installed. It also installs the kit into a
   scratch repository and exercises the install, status, update, the TODO
-  sweep and the secrets tool end to end. CI runs it on every pull request.
+  sweep and the secrets tool end to end. Nothing on GitHub runs it: the session's own
+  passing run is what a merge rests on.

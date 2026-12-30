@@ -1,6 +1,6 @@
 # Written by refresh.sh. Never edit by hand.
 repository: cloudflare/security-audit-skill
 path: .
-commit: c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
+commit: ff8913ca900023b4b50b7d0db54fb9c321d7d29f
 license: LICENSE
-refreshed: 2026-11-12
+refreshed: 2026-12-30

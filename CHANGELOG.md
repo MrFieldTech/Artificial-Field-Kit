@@ -42,6 +42,61 @@ of their own.
   Instructions for the owner are numbered, with each command whole in its
   own block and each script linked on the task's branch.
 
+## 2.15.0
+
+The mirror of cloudflare/security-audit-skill is refreshed from upstream,
+`c1c8a8c` to `ff8913c`. Upstream rebuilt the `security-audit` skill.
+
+- A full audit is now, by default, a review of the code in units of about
+  twelve files, planned and merged by scripts, which never runs the
+  audited code. The earlier six-phase audit stays, for findings reproduced
+  in a sandbox. `advise.cjs` reads the repository first and prints the
+  steps, with an estimate of agents and hours, for the owner to approve.
+- A review of one change, such as a pull request, is a mode of its own,
+  with a gate script that checks its result and example workflows for
+  GitHub and GitLab. A session can also draft a threat model.
+- A dependency check looks up locked versions for known defects. It sends
+  public package names and versions to outside services, only after the
+  owner approves.
+- The scripts run git on the audited repository with its configured
+  programs turned off, stop at symbolic links until the owner chooses, and
+  tell each agent to treat the audited text as data and never quote a
+  secret.
+- The scripts need Node.js 18 or later. An installed copy is about 2 MB,
+  half of it upstream's own tests. Upstream's `bench/` and `containers/`
+  are in the mirror, and no install copies them.
+- `afk.sh status`, and the guard an install runs before it overwrites a
+  file, no longer report untouched files as added by hand once `MANIFEST`
+  is long, as this release makes it.
+
+## 2.14.1
+
+The mirror of mukul975/Anthropic-Cybersecurity-Skills is refreshed from
+upstream, `54a7988` to `80a9124`.
+
+- Only upstream's `README.md` changed: a promotional section and its badge
+  are gone, and a contributor is listed in a new place. None of the 818
+  skills changed, so a repository that names some under Security skills
+  gets the same skills as before.
+
+## 2.14.0
+
+The mirror of emilkowalski/skills is refreshed from upstream, `cdc447a` to
+`3ee2f06`, which upstream labels 2.0.0.
+
+- Five skills are gone as skills of their own, and an update removes them:
+  `animate` is now part of `emil-design-eng`, and `review-animations`,
+  `find-animation-opportunities`, `remove-animations` and
+  `animation-performance` are now part of `improve-animations`.
+- Two skills are new. `fix-layout-shift` finds and fixes content that moves
+  when the visitor did not move it, and `ui-research` studies how good
+  products solve a design question before anything is built.
+- `improve-animations` also checks motion that is interrupted halfway.
+- `animate-expo`'s press recipe no longer crashes on Reanimated 4, and the
+  drag and swipe recipes judge a flick by its last movement.
+- The design standard's table of skills that help names the skills as they
+  are now.
+
 ## 2.13.0
 
 The coordinator of a Claude Code Project keeps its own record, so work that

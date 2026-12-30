@@ -161,11 +161,10 @@ and the disagreement is raised with the owner.
 
 | Work | Skill |
 |---|---|
-| Overall polish and component judgment | `emil-design-eng` |
-| Building one animation | `animate`; several moving together, `choreograph` |
-| Reviewing or auditing motion | `review-animations`, `improve-animations` |
-| Finding motion to add or to cut | `find-animation-opportunities`, `remove-animations` |
-| Dropped frames | `animation-performance` |
+| Overall polish, component judgment and building one animation | `emil-design-eng`; several elements moving together, `choreograph` |
+| Reviewing or auditing motion, finding motion to add or to cut, motion that breaks when interrupted, and dropped frames | `improve-animations` |
+| Content that jumps as a page loads or changes | `fix-layout-shift` |
+| Researching how good products solve a design question | `ui-research` |
 | Naming a motion effect | `animation-vocabulary` |
 | Drag, swipe and sheets | `gestures`, with `apple-design` for physical motion |
 | A web app on a phone | `mobile-native` |
