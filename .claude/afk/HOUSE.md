@@ -225,7 +225,8 @@ before anything else: it holds what a thread does differently.
 It is installed only where the Coordinator setting is `yes`. When this
 session is a project's thread and the setting is not, say so in the first
 reply and ask, as a numbered question, whether to turn it on with
-`bash .claude/afk/afk.sh coordinator on`. Until then the rest of this file
+`bash .claude/afk/afk.sh coordinator on`, unless Decisions Made in
+`HANDOFF.md` says the owner declined. Until then the rest of this file
 applies as in any session.
 
 ## Developers

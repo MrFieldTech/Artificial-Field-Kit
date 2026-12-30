@@ -17,8 +17,8 @@
 # 6. An install into a scratch repository works end to end: the manifest,
 #    the status line, the guard against overwriting local edits, the
 #    pointer in AGENTS.md, an update bringing a repository's own files to
-#    the current release, the mirrored skills and agents, and the TODO
-#    sweep.
+#    the current release, the coordinator's rules turning on and off, the
+#    merge check, the mirrored skills and agents, and the TODO sweep.
 # 7. The secrets tool stores, places, locks, checks, shows, rekeys and
 #    decrypts values with age, and prints the steps for keys. Skipped when
 #    age is not installed, except in CI. The Node decrypter is tested when
@@ -636,6 +636,7 @@ git -C "$old" checkout --quiet -- .claude/kit/HOUSE.md
 moved="$(KIT_SOURCE=https://github.com/MrFieldTech/Claude-Kit bash "$scratch/kit/.claude/kit/kit.sh" install "$old")"
 [ ! -e "$old/.claude/kit" ] || fail "the move left .claude/kit/ behind"
 for file in $(cd "$scratch/kit" && find "${AFK_OWNED[@]}" -type f | sort); do
+  case "$file" in .claude/afk/coordinator.md|.claude/afk/templates/project-instructions.txt) continue ;; esac
   cmp -s "$scratch/kit/$file" "$old/$file" || fail "the move did not install $file"
 done
 grep -qx 'source: https://github.com/MrFieldTech/Artificial-Field-Kit' "$old/.claude/afk/MANIFEST" \
