@@ -93,6 +93,12 @@ line; none of them reaches the network. Upstream's own tests pass. Four
 failed at first, only because this container wraps `git` and `tar` with
 its own guards, and passed with the plain programs.
 
+**A kit bug found on the way.** The larger skill made the `MANIFEST` long
+enough that `local_edits` in `afk.sh` piped it to `grep -q`, which stopped
+at its match and broke the pipe, so `afk.sh status` listed untouched files
+as `(added)` and an install would have refused to run. It now reads the
+list whole first. `check.sh` section 6 caught it.
+
 **Stopping point.** Release 2.15.0 is written and the mirror refreshed.
 Next step: the owner's `/session-close`.
 

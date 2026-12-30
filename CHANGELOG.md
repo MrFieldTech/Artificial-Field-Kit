@@ -32,6 +32,9 @@ The mirror of cloudflare/security-audit-skill is refreshed from upstream,
 - The scripts need Node.js 18 or later. An installed copy is about 2 MB,
   half of it upstream's own tests. Upstream's `bench/` and `containers/`
   are in the mirror, and no install copies them.
+- `afk.sh status`, and the guard an install runs before it overwrites a
+  file, no longer report untouched files as added by hand once `MANIFEST`
+  is long, as this release makes it.
 
 ## 2.13.0
 
