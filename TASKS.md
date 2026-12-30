@@ -75,13 +75,43 @@ workflow asks for `ubuntu-latest`, the repository is public, and the last
 run to finish passed on 2026-12-18. Those three pull requests are the closes
 of the mirror updates, which wait on their checks.
 
-**Open questions.** Round 1:
+**Decisions.** MrFieldTech, 2026-12-30: this task looks into why GitHub is
+not starting the checks, and into what the checks are for, what they cost,
+whether they are needed and whether Claude can run them instead.
 
-1. What should this task look into?
-   a. Why GitHub is not starting the checks (recommended).
-   b. Something else about GitHub, which MrFieldTech names.
+**Checked by the session, 2026-12-30 at 19:10 UTC.**
 
-**Stopping point.** Round 1 of grilling is asked and not answered.
+- Five runs are queued and none has started. The cause is not known. GitHub
+  reports every system operational, after an Actions incident marked
+  resolved at 16:21 UTC.
+- Cost is not the likely cause. GitHub's billing page says standard runners
+  are free in public repositories, and GitHub Free includes $12 of compute a
+  month for private ones. The owner's December usage is $3.29, all
+  discounted, with no payment ever made. Without a payment method GitHub
+  blocks usage past the allowance rather than charging for it.
+- The owner's budgets page shows Actions at $0.00 of $0.00, `Usage blocked`,
+  as it does for products with no usage. Whether that affects a public
+  repository's queue is unverified.
+- The kit installs no workflow. `.github/workflows/check.yml` is this
+  repository's own. The kit's part is `session-close` step 8, which waits
+  for every check GitHub reports, with no limit.
+- Neither `main` nor `preview` is protected, so GitHub does not require the
+  check. All 193 finished runs passed.
+- `check.sh` passes on this branch in 72 seconds in the session's container.
+
+**Open questions.** Round 2:
+
+1. How should the kit treat a GitHub check that never starts?
+   a. Keep GitHub's check, and let a close merge on the session's own pass
+      when GitHub has not started within 10 minutes (recommended).
+   b. Remove GitHub's check here and rely on the session's own run.
+   c. Change nothing, and keep waiting.
+2. May the three waiting mirror updates, pull requests 80, 81 and 82, merge
+   into `preview` once `check.sh` passes in their own threads?
+   a. Yes (recommended).
+   b. No, wait for GitHub.
+
+**Stopping point.** Round 2 of grilling is asked and not answered.
 
 ### Fail The Check When A Task Block Disappears
 
