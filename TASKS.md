@@ -57,6 +57,33 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Update The Cloudflare Security Audit Skill
+
+HOLDING | GRM / MRFIELDTECH | 261230 180756
+
+**Slug:** `cloud-update-vff8913c`
+**Status:** ACTIVE
+**Opened:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, after `bash refresh.sh --check`
+reported `cloudflare-security-audit-skill c1c8a8c..ff8913c available`:
+update the mirror of the Cloudflare security audit skill now, in this
+task.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-30: the slug names Cloudflare's version. Upstream
+  has no tag, release or version field, so it is the commit, `ff8913c`,
+  as `cyber-update-v80a9124` does for its source.
+- MrFieldTech, 2026-12-30: the emilkowalski and mukul975 updates are left
+  to other sessions. This task changes neither mirror.
+- MrFieldTech, 2026-12-30: the update is taken after the session reads the
+  new scripts in full. The request settles the rest, so no grilling round
+  ran.
+
+**Stopping point.** Claimed. First step: read upstream's changes to the
+installed skill, then `bash refresh.sh cloudflare-security-audit-skill`.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
