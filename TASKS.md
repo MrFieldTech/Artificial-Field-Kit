@@ -177,6 +177,39 @@ documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
 
+### Refresh The Emil Kowalski Skills To 2.0.0
+
+DROPPED | GRM / MRFIELDTECH | 261230 181709
+HOLDING | GRM / MRFIELDTECH | 261230 180905
+
+**Slug:** `kowalski-update-v2`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, asked for the update `refresh.sh --check`
+reports for `emilkowalski-skills`, `cdc447a..3ee2f06`, which upstream labels
+2.0.0.
+
+**What it brings.** Upstream merged `animate` into `emil-design-eng`, and
+`review-animations`, `find-animation-opportunities`, `remove-animations` and
+`animation-performance` into `improve-animations`. It adds
+`fix-layout-shift` and `ui-research`, and fixes the Expo press recipe and
+the swipe handling in the recipes.
+
+**Decisions Made.**
+
+- **The slug is `kowalski-update-v2`,** after upstream's 2.0.0 label.
+  MrFieldTech, 2026-12-30.
+- **The Cloudflare and cybersecurity updates are not part of this task.**
+  MrFieldTech, 2026-12-30: other sessions carry them, on
+  `cloud-update-vff8913c` and `cyber-update-v80a9124`.
+
+**Outcome.** Release 2.14.0: the mirror is at `3ee2f06`, the skills table
+in `.claude/afk/standards/design.md` names the skills as they are now, and
+`bash check.sh` passed. A scratch repository updated from 2.13.0 lost the
+five merged skills and gained the two new ones.
+
 ### Give The Coordinator Its Own Session Close
 
 DROPPED | GRM / MRFIELDTECH | 261209 222614
