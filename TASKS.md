@@ -177,6 +177,40 @@ documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
 
+### Update The Mirrored Cybersecurity Skills
+
+DROPPED | GRM / MRFIELDTECH | 261230 180946
+HOLDING | GRM / MRFIELDTECH | 261230 180544
+
+**Slug:** `cyber-update-v80a9124`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30: `bash refresh.sh --check` reported
+`mukul975-cybersecurity-skills 54a7988..80a9124 available`, and
+MrFieldTech chose to update now, knowing that only upstream's `README.md`
+changed.
+
+**Decisions made.**
+
+- MrFieldTech, 2026-12-30: the slug names the version updated to. Upstream's
+  latest release tag, v1.3.0, is older than the copy already mirrored, so
+  the session used the commit, `80a9124`.
+- MrFieldTech, 2026-12-30: the Emil Kowalski update belongs to another
+  session and is not touched here.
+- The request settles every branch of the design, so no grilling round
+  was asked.
+
+**Done.** Release 2.14.1 in `7da82a9..2435162`: the mirror at `80a9124`,
+with no skill changed.
+
+The release was first written as 2.13.1 and renumbered, because 2.14.0
+reached `preview` first. GitHub's own check never started, so MrFieldTech
+approved merging into `preview` on the session's passing `check.sh`,
+2026-12-30, in the `github-inquiry` thread, for this task and the two
+other mirror updates.
+
 ### Refresh The Emil Kowalski Skills To 2.0.0
 
 DROPPED | GRM / MRFIELDTECH | 261230 181709
