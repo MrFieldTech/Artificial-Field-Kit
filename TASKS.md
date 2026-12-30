@@ -67,6 +67,8 @@ HOLDING | GRM / MRFIELDTECH | 261230 175716
 **Status:** ACTIVE
 **Opened:** 2026-12-30
 **Grilled:** round 3 answered by GRM / MRFIELDTECH, 2026-12-30
+**Close asked:** by GRM / MRFIELDTECH, 261230 210921
+**Merge to default:** asked by GRM / MRFIELDTECH, 261230 210921
 
 **Why.** MrFieldTech, 2026-12-30, after using a Claude Code Project's
 coordinator for a while: it acts too loosely against the rules the kit
