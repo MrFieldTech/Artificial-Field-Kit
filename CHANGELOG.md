@@ -9,6 +9,30 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.15.0
+
+The mirror of cloudflare/security-audit-skill is refreshed from upstream,
+`c1c8a8c` to `ff8913c`. Upstream rebuilt the `security-audit` skill.
+
+- A full audit is now, by default, a review of the code in units of about
+  twelve files, planned and merged by scripts, which never runs the
+  audited code. The earlier six-phase audit stays, for findings reproduced
+  in a sandbox. `advise.cjs` reads the repository first and prints the
+  steps, with an estimate of agents and hours, for the owner to approve.
+- A review of one change, such as a pull request, is a mode of its own,
+  with a gate script that checks its result and example workflows for
+  GitHub and GitLab. A session can also draft a threat model.
+- A dependency check looks up locked versions for known defects. It sends
+  public package names and versions to outside services, only after the
+  owner approves.
+- The scripts run git on the audited repository with its configured
+  programs turned off, stop at symbolic links until the owner chooses, and
+  tell each agent to treat the audited text as data and never quote a
+  secret.
+- The scripts need Node.js 18 or later. An installed copy is about 2 MB,
+  half of it upstream's own tests. Upstream's `bench/` and `containers/`
+  are in the mirror, and no install copies them.
+
 ## 2.13.0
 
 The coordinator of a Claude Code Project keeps its own record, so work that

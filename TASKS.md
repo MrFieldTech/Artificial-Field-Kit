@@ -77,12 +77,24 @@ task.
   as `cyber-update-v80a9124` does for its source.
 - MrFieldTech, 2026-12-30: the emilkowalski and mukul975 updates are left
   to other sessions. This task changes neither mirror.
-- MrFieldTech, 2026-12-30: the update is taken after the session reads the
-  new scripts in full. The request settles the rest, so no grilling round
-  ran.
+- MrFieldTech, 2026-12-30: update now, in this task. The request settles
+  the rest, so no grilling round ran.
+- This task takes release 2.15.0. `cyber-update-v80a9124` holds 2.13.1 and
+  `kowalski-update-v2` holds 2.14.0, and whichever closes later merges the
+  integration branch first and keeps every `CHANGELOG.md` entry, newest
+  version on top.
 
-**Stopping point.** Claimed. First step: read upstream's changes to the
-installed skill, then `bash refresh.sh cloudflare-security-audit-skill`.
+**What was checked.** The mirror's git tree is identical to upstream's at
+`ff8913c`. Read in full: `safe-git.cjs`, `run-agents.cjs`,
+`omp-source.py` and the `containers/` scripts, with the network, unpacking
+and approval parts of `scan-deps.cjs`. The other scripts were searched for
+network calls, programs run, file writes and hidden code, not read line by
+line; none of them reaches the network. Upstream's own tests pass. Four
+failed at first, only because this container wraps `git` and `tar` with
+its own guards, and passed with the plain programs.
+
+**Stopping point.** Release 2.15.0 is written and the mirror refreshed.
+Next step: the owner's `/session-close`.
 
 ### Fail The Check When A Task Block Disappears
 
