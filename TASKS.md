@@ -57,7 +57,7 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
-### Look Into A GitHub Question
+### Stop Depending On GitHub To Run The Checks
 
 HOLDING | GRM / MRFIELDTECH | 261230 190118
 
@@ -99,19 +99,25 @@ whether they are needed and whether Claude can run them instead.
   check. All 193 finished runs passed.
 - `check.sh` passes on this branch in 72 seconds in the session's container.
 
-**Open questions.** Round 2:
+MrFieldTech, 2026-12-30, round 2 of grilling:
 
-1. How should the kit treat a GitHub check that never starts?
-   a. Keep GitHub's check, and let a close merge on the session's own pass
-      when GitHub has not started within 10 minutes (recommended).
-   b. Remove GitHub's check here and rely on the session's own run.
-   c. Change nothing, and keep waiting.
-2. May the three waiting mirror updates, pull requests 80, 81 and 82, merge
-   into `preview` once `check.sh` passes in their own threads?
-   a. Yes (recommended).
-   b. No, wait for GitHub.
+- GitHub's check is removed from this repository, and a session's own
+  passing run of `check.sh` is what a merge rests on.
+- The three waiting mirror updates, pull requests 80, 81 and 82, may merge
+  into `preview` once `check.sh` passes in their own threads.
 
-**Stopping point.** Round 2 of grilling is asked and not answered.
+MrFieldTech ran a workflow by hand in another repository the same day, and it
+stayed queued for 7 minutes too, so the whole account appears affected. They
+will look again in a few days, may contact GitHub Support, and will probably
+stop using GitHub Actions.
+
+**What was done.** `.github/workflows/check.yml` is removed. `check.sh` now
+fails when `age` is missing, because no other run would test the secrets
+tool. `CLAUDE.md`, `README.md`, `HANDOFF.md` and `private-terms` say what
+replaced CI. No kit-owned file changed, so this is not a release. The
+workflow stays on `main` until `preview` is next promoted.
+
+**Stopping point.** Built and checked. Next: MrFieldTech's request to close.
 
 ### Fail The Check When A Task Block Disappears
 
@@ -168,10 +174,12 @@ step: grill the open decisions.
 
 **Why.** MrFieldTech, 2026-11-11, at the close of `unique-name`: the
 `AFK_PRIVATE_TERMS` repository secret should be built out. Not urgent.
+Since `github-inquiry` removed CI, a repository secret has no reader, so the
+list has to reach sessions another way.
 
-**Background.** `check.sh` section 1 reads the secret in CI, or an
-untracked `.private-terms` file locally, as one extended regular
-expression matched case-sensitively by `grep -E`, and fails when it
+**Background.** `check.sh` section 1 reads the `AFK_PRIVATE_TERMS`
+environment variable, or an untracked `.private-terms` file, as one extended
+regular expression matched case-sensitively by `grep -E`, and fails when it
 matches anything in the kit-owned files, `.claude/references/` or
 `.claude/imported/`. Without it the names part is skipped with a line in
 the log. MrFieldTech found on 2026-11-11 that the secret, then named
@@ -186,12 +194,12 @@ stored in plain text.
    repositories, their domains and hosts, the names of clients and other
    people. Not `MrFieldTech`, which this repository's references name as
    the developer.
-2. Whether the list is also set in the cloud environment, so closes here
-   can redact.
-3. Whether CI should fail, rather than skip, when the secret is empty, so
+2. Whether the list is set in the cloud environment, which is now the only
+   way a cloud session can check names or redact.
+3. Whether `check.sh` should fail, rather than skip, when the secret is empty, so
    a missing list is never silent again.
 
-The first CI run with the list may fail on a name already in the
+The first run of `check.sh` with the list may fail on a name already in the
 repository; fixing that is part of the task.
 
 **Stopping point.** Not started. First step: MrFieldTech writes the list;

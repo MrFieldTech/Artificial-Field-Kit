@@ -59,6 +59,11 @@ None.
 
 ## Decisions Made
 
+- **No GitHub workflow checks this repository.** GRM / MRFIELDTECH,
+  2026-12-30, in `github-inquiry`: GitHub stopped starting its checks and
+  every close waited on them, while each session already runs `check.sh`
+  itself. Moved to `CLAUDE.md` as a project rule.
+
 - **The coordinator records its own work in a ledger written as it goes,
   not at compaction.** GRM / MRFIELDTECH, 2026-12-09, in
   `coordinator-session-close`: no session is warned before its context is
@@ -300,11 +305,12 @@ None.
   own pull requests, and a repository whose branch protection requires an
   approval would park every task at close. Not wanted now; open a task when
   it is?
-- **Should CI fail when `AFK_PRIVATE_TERMS` is empty?** Raised by GRM /
+- **Should `check.sh` fail when `AFK_PRIVATE_TERMS` is empty?** Raised by GRM /
   MRFIELDTECH, 2026-11-11, in `unique-name`, for `private-terms`. The
   secret never existed and CI skipped the names check with only a log
   line, so no session noticed, and this one told MrFieldTech to copy a
-  secret that was not there. Settle it in `private-terms`?
+  secret that was not there. `github-inquiry` has since removed CI, so only
+  a session's own run can check names. Settle it in `private-terms`?
 
 - **Should the kit make every remote branch tracked from the start?** A
   session working from a single-branch clone pushed its task branch, but git
@@ -481,7 +487,7 @@ patterns, which could catch project names, were not checked.
 **No reference or kit-owned file here has been checked against private
 terms.** The `KIT_PRIVATE_TERMS` secret never existed, found 2026-11-11, so
 CI skipped the check on every run. Verified by: `private-terms` setting
-`AFK_PRIVATE_TERMS` and a CI run passing with it.
+`AFK_PRIVATE_TERMS` and a run of `check.sh` passing with it.
 
 **No session has run 1.6.0's open or close from start to finish.** This
 session opened under 1.5.0 and wrote its own holder lines by hand. The next
@@ -496,8 +502,8 @@ not been tried; without one its holder line carries the handle alone.
 
 **The Node decrypter has been checked against one version of
 `age-encryption`.** Locally, `check.sh` matched its output to `secrets.py
-decrypt` with the package at 0.3.1, given by `CHECK_NODE_MODULES`. CI has no
-package, so it tests only the check build and the refusals. A repository
+decrypt` with the package at 0.3.1, given by `CHECK_NODE_MODULES`. Without the
+package it tests only the check build and the refusals. A repository
 that pins another version and decrypts with it verifies that version.
 
 **No repository has run the 1.5.0 setup or `secrets.py keys`.** The keys

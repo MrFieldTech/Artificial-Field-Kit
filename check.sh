@@ -20,8 +20,8 @@
 #    the current release, the mirrored skills and agents, and the TODO
 #    sweep.
 # 7. The secrets tool stores, places, locks, checks, shows, rekeys and
-#    decrypts values with age, and prints the steps for keys. Skipped when
-#    age is not installed, except in CI. The Node decrypter is tested when
+#    decrypts values with age, and prints the steps for keys. Fails when
+#    age is not installed. The Node decrypter is tested when
 #    node is installed, fully when CHECK_NODE_MODULES names a node_modules
 #    directory holding the age-encryption package.
 # 8. This repository's own TODO.md is current.
@@ -70,10 +70,10 @@ if [ -n "$bad" ]; then
   fail "the lines above hold an address, which belongs to one project"
 fi
 # Names cannot be caught by pattern, so they come from a list kept out of
-# this public repository: the AFK_PRIVATE_TERMS repository secret in CI, or an
-# untracked .private-terms file locally, holding one extended regular
-# expression. Add a term there whenever a project's detail leaks in. Without
-# either, this part is skipped, and CI still runs it on every pull request.
+# this public repository: the AFK_PRIVATE_TERMS environment variable, or an
+# untracked .private-terms file, holding one extended regular expression. Add
+# a term there whenever a project's detail leaks in. Without either, this
+# part is skipped and the line below says so.
 terms="${AFK_PRIVATE_TERMS:-}"
 if [ -z "$terms" ] && [ -f .private-terms ]; then
   terms="$(tr -d '\n' < .private-terms)"
@@ -818,10 +818,9 @@ if command -v age >/dev/null 2>&1 && command -v age-keygen >/dev/null 2>&1; then
     fi
   fi
   echo "check: the secrets tool works"
-elif [ -n "${CI:-}" ]; then
-  fail "age is not installed, and CI must test the secrets tool"
 else
-  echo "check: the secrets tool was not tested (age is not installed)"
+  # No other run tests it: a session's own run is this repository's only check.
+  fail "age is not installed, so the secrets tool cannot be tested. Install it, such as with: sudo apt-get install -y age"
 fi
 
 # 8. This repository keeps its own TODO.md by the sweep it ships. This file is
