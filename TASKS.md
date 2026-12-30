@@ -59,114 +59,6 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
-### Put The Coordinator On Rails
-
-HOLDING | GRM / MRFIELDTECH | 261230 175716
-
-**Slug:** `coordinator-rails`
-**Status:** ACTIVE
-**Opened:** 2026-12-30
-**Grilled:** round 3 answered by GRM / MRFIELDTECH, 2026-12-30
-**Close asked:** by GRM / MRFIELDTECH, 261230 210921
-**Merge to default:** asked by GRM / MRFIELDTECH, 261230 210921
-
-**Why.** MrFieldTech, 2026-12-30, after using a Claude Code Project's
-coordinator for a while: it acts too loosely against the rules the kit
-sets. It mixes answer options into a paragraph, gives steps with no
-structure, does not say when it starts a task or branch, and talks about
-several threads at once without saying which. Threads build new ideas with
-no grilling and close themselves. The read-only thread is underused. The
-owner asks whether coordinator and independent sessions need separate
-approaches, and whether the kit's tracking can work with a coordinator.
-
-**Background.** Checked by the session, 2026-12-30:
-
-- The instructions in the owner's other Project are 2.11.0's text word for
-  word. The current text, 2.13.0's, adds the check-in and the ledger.
-- `grilling.md`, Done, lets a session take no round when it judges that the
-  request settles every branch. `self-sufficient-update` and
-  `project-threads` skipped grilling by it, and `coordinator-session-close`
-  asked nothing although the owner said it needed more thought.
-- Only the opening of a skill says it runs at the owner's word. Nothing
-  under Project threads in `HOUSE.md` says a thread waits to be told to
-  close, and `coordinator-session-close` opened, released, merged and
-  resolved itself in one turn.
-- The Project instructions never say a thread needs the owner's request,
-  and they tell the coordinator to open `coord` threads on its own.
-- The coordinator cannot read the repository, so only the Project
-  instructions reach it, and nothing in a repository can enforce them.
-
-**Decisions.** MrFieldTech, 2026-12-30:
-
-- Both limits and reliability are in scope: this is the answer to round 1.
-- The coordinator asks questions as one numbered list, each with lettered
-  options and one marked recommended, never as a paragraph.
-- Instructions for the owner are numbered steps, each clear. A command to
-  paste is given whole in its own block. A script to create or replace
-  comes with the command that creates the file, or empties it, or backs it
-  up when that is needed, then a link to the script on GitHub to copy.
-- The read-only thread is used more, and stays read-only.
-- A new thread or branch starts only when the owner asks for one, always
-  opens with `/session-open`, and is announced by its slug.
-- Every coordinator message is in sections, each headed by a task's slug
-  in bold, holding nothing about any other task.
-- Threads grill by `session-open`, and do not close on their own.
-
-MrFieldTech, 2026-12-30, round 2 of grilling:
-
-- One kit. The coordinator's rules move to a file of their own, installed
-  only when a new Session Settings key says a coordinator is used, which
-  install and update ask. It can also be turned off again, which removes
-  the rules, because the owner may stop using Projects.
-- A thread closes and merges only after the owner says to close it, there
-  or in a message the coordinator passes on. The owner wants this, and
-  threads opened only on request, because they do not trust that the two
-  skills are followed.
-- Every new task asks at least one round before building, even if only to
-  confirm its understanding and design choices, unless the owner says to
-  skip it.
-- The only thread the coordinator starts unasked is the read-only one. It
-  asks before a `coord` thread.
-- A script for the owner is committed on the task's branch and linked. The
-  read-only thread is only for the coordinator to look things up: work
-  that gives the owner commands or scripts belongs in a task's thread.
-- The check-in must actually happen. The owner found threads waiting or
-  idle that the coordinator never mentioned.
-- The ledger is wanted, and also covers what is decided or ruled out, and
-  why, through the read-only thread.
-- The mirror updates are other tasks: `cyber-update-v80a9124`,
-  `kowalski-update-v2` and `cloud-update-vff8913c`.
-
-**Checked by the session, 2026-12-30.** The project's scheduled messages
-hold none the coordinator set for itself, and its one check-in that day
-followed a thread's report within seconds: the rule asks for a timer and
-nothing sets one. Project memory holds no ledger, three weeks after 2.13.0
-asked for it. Four threads each asked the owner the same mirror
-questions. Claude's documentation gives the coordinator a model setting of
-its own, and lists scheduled tasks as at least hourly, one-time messages
-as finer.
-
-MrFieldTech, 2026-12-30, round 3 of grilling, every recommendation:
-
-- The coordinator does little: opens a thread when asked, points at the
-  threads that wait, checks in, keeps the ledger. The owner answers
-  questions in the thread.
-- A one-time timer 15 minutes out, set at the end of every turn, drives the
-  check-in, with an hourly scheduled task behind it.
-- The answered round and the request to close are lines in the task's block,
-  and a kit command refuses the merge without them, in every session.
-- The standing permission to merge covers only a task the owner asked to
-  close.
-- Turning the coordinator off removes its rules and setting, after a
-  reminder to bring in the ledger, and names what to delete by hand.
-- Only a session opened with no other task branch on the remote raises a
-  mirror update here.
-- Opening a thread stays as it is, by sending the coordinator
-  `/session-open <slug>`.
-
-**Stopping point.** Release 2.16.0 is built on this branch, with 2.14.0,
-2.14.1 and 2.15.0 merged in. Next: the owner's request to close.
-
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
@@ -288,6 +180,118 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Put The Coordinator On Rails
+
+DROPPED | GRM / MRFIELDTECH | 261230 211004
+HOLDING | GRM / MRFIELDTECH | 261230 175716
+
+**Slug:** `coordinator-rails`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Grilled:** round 3 answered by GRM / MRFIELDTECH, 2026-12-30
+**Close asked:** by GRM / MRFIELDTECH, 261230 210921
+**Merge to default:** asked by GRM / MRFIELDTECH, 261230 210921
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, after using a Claude Code Project's
+coordinator for a while: it acts too loosely against the rules the kit
+sets. It mixes answer options into a paragraph, gives steps with no
+structure, does not say when it starts a task or branch, and talks about
+several threads at once without saying which. Threads build new ideas with
+no grilling and close themselves. The read-only thread is underused. The
+owner asks whether coordinator and independent sessions need separate
+approaches, and whether the kit's tracking can work with a coordinator.
+
+**Background.** Checked by the session, 2026-12-30:
+
+- The instructions in the owner's other Project are 2.11.0's text word for
+  word. The current text, 2.13.0's, adds the check-in and the ledger.
+- `grilling.md`, Done, lets a session take no round when it judges that the
+  request settles every branch. `self-sufficient-update` and
+  `project-threads` skipped grilling by it, and `coordinator-session-close`
+  asked nothing although the owner said it needed more thought.
+- Only the opening of a skill says it runs at the owner's word. Nothing
+  under Project threads in `HOUSE.md` says a thread waits to be told to
+  close, and `coordinator-session-close` opened, released, merged and
+  resolved itself in one turn.
+- The Project instructions never say a thread needs the owner's request,
+  and they tell the coordinator to open `coord` threads on its own.
+- The coordinator cannot read the repository, so only the Project
+  instructions reach it, and nothing in a repository can enforce them.
+
+**Decisions.** MrFieldTech, 2026-12-30:
+
+- Both limits and reliability are in scope: this is the answer to round 1.
+- The coordinator asks questions as one numbered list, each with lettered
+  options and one marked recommended, never as a paragraph.
+- Instructions for the owner are numbered steps, each clear. A command to
+  paste is given whole in its own block. A script to create or replace
+  comes with the command that creates the file, or empties it, or backs it
+  up when that is needed, then a link to the script on GitHub to copy.
+- The read-only thread is used more, and stays read-only.
+- A new thread or branch starts only when the owner asks for one, always
+  opens with `/session-open`, and is announced by its slug.
+- Every coordinator message is in sections, each headed by a task's slug
+  in bold, holding nothing about any other task.
+- Threads grill by `session-open`, and do not close on their own.
+
+MrFieldTech, 2026-12-30, round 2 of grilling:
+
+- One kit. The coordinator's rules move to a file of their own, installed
+  only when a new Session Settings key says a coordinator is used, which
+  install and update ask. It can also be turned off again, which removes
+  the rules, because the owner may stop using Projects.
+- A thread closes and merges only after the owner says to close it, there
+  or in a message the coordinator passes on. The owner wants this, and
+  threads opened only on request, because they do not trust that the two
+  skills are followed.
+- Every new task asks at least one round before building, even if only to
+  confirm its understanding and design choices, unless the owner says to
+  skip it.
+- The only thread the coordinator starts unasked is the read-only one. It
+  asks before a `coord` thread.
+- A script for the owner is committed on the task's branch and linked. The
+  read-only thread is only for the coordinator to look things up: work
+  that gives the owner commands or scripts belongs in a task's thread.
+- The check-in must actually happen. The owner found threads waiting or
+  idle that the coordinator never mentioned.
+- The ledger is wanted, and also covers what is decided or ruled out, and
+  why, through the read-only thread.
+- The mirror updates are other tasks: `cyber-update-v80a9124`,
+  `kowalski-update-v2` and `cloud-update-vff8913c`.
+
+**Checked by the session, 2026-12-30.** The project's scheduled messages
+hold none the coordinator set for itself, and its one check-in that day
+followed a thread's report within seconds: the rule asks for a timer and
+nothing sets one. Project memory holds no ledger, three weeks after 2.13.0
+asked for it. Four threads each asked the owner the same mirror
+questions. Claude's documentation gives the coordinator a model setting of
+its own, and lists scheduled tasks as at least hourly, one-time messages
+as finer.
+
+MrFieldTech, 2026-12-30, round 3 of grilling, every recommendation:
+
+- The coordinator does little: opens a thread when asked, points at the
+  threads that wait, checks in, keeps the ledger. The owner answers
+  questions in the thread.
+- A one-time timer 15 minutes out, set at the end of every turn, drives the
+  check-in, with an hourly scheduled task behind it.
+- The answered round and the request to close are lines in the task's block,
+  and a kit command refuses the merge without them, in every session.
+- The standing permission to merge covers only a task the owner asked to
+  close.
+- Turning the coordinator off removes its rules and setting, after a
+  reminder to bring in the ledger, and names what to delete by hand.
+- Only a session opened with no other task branch on the remote raises a
+  mirror update here.
+- Opening a thread stays as it is, by sending the coordinator
+  `/session-open <slug>`.
+
+**Done.** Release 2.16.0: every task takes a round of grilling and waits for
+the owner's request to close, `afk.sh ready` refuses a merge without both,
+and the coordinator's rules are `.claude/afk/coordinator.md`, installed by
+the Coordinator setting, with the Project instructions rewritten.
 
 ### Update The Cloudflare Security Audit Skill
 

@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2026-12-30 | GRM / MRFIELDTECH | `coordinator-rails`, DONE, merged into `preview` and then `main` at MrFieldTech's request, with 2.14.0 to 2.15.0: release 2.16.0 has every task wait for an answered round and a request to close, which `afk.sh ready` checks before a merge, and makes the coordinator's rules an optional file with rewritten Project instructions | `8d019cc..15d3b8a` |
 | 2026-12-30 | GRM / MRFIELDTECH | `cloud-update-vff8913c`, DONE, merged into `preview`: release 2.15.0 refreshes the Cloudflare security audit skill to `ff8913c`, rebuilt upstream around a scripted unit review, and stops `afk.sh status` listing untouched files as added when `MANIFEST` is long | `344d4fa..917d13b` |
 | 2026-12-30 | GRM / MRFIELDTECH | `github-inquiry`, DONE, merged into `preview`: GitHub stopped starting this repository's checks, so its workflow is removed and a merge rests on the session's own passing `check.sh`, which now fails without `age` | `fcd45d9..fb4a92d` |
 | 2026-12-30 | GRM / MRFIELDTECH | `cyber-update-v80a9124`, DONE, merged into `preview`: release 2.14.1 refreshes the mukul975 cybersecurity skills mirror to `80a9124`, where only upstream's `README.md` changed | `7da82a9..2435162` |
@@ -62,6 +63,13 @@ file at the same time.
 None.
 
 ## Decisions Made
+
+- **The coordinator is given little to do, and the firm stops are in the
+  threads.** GRM / MRFIELDTECH, 2026-12-30, in `coordinator-rails`: nothing
+  in a repository can make a coordinator follow a rule, so its rules are
+  optional, and a task's own record is what a merge is checked against.
+  Supersedes threads that close themselves and the coordinator relaying
+  every question in full. The full decisions are in that task's block.
 
 - **No GitHub workflow checks this repository.** GRM / MRFIELDTECH,
   2026-12-30, in `github-inquiry`: GitHub stopped starting its checks and
@@ -337,7 +345,9 @@ None.
   `check-block-fields`, `task-name-changes` and `backfill-intent` on
 2026-10-16, and in `backfill-no-close` on 2026-10-17, and in
   `backfill-problems` on 2026-11-10, and in `house-instructions` on
-  2026-11-11. Open a task for it?
+  2026-11-11. In `coordinator-rails` on
+  2026-12-30 a new file missing from the commit failed it the same way.
+  Open a task for it?
 - **Should `grilling.md` have a question carried from an earlier session
   rewritten before it is asked?** Raised by GRM / MRFIELDTECH, 2026-10-16,
   in `check-block-fields`. Its open questions were written in shorthand when
@@ -388,11 +398,11 @@ line. Verified by: the first review or audit run with it.
   Verified by: the first `coord` thread after the owner applies the new
   Project instructions.
 
-**Whether a coordinator can keep a 10 to 15 minute check-in going.** 2.12.0
-assumes the host lets the coordinator wake itself on a timer, such as a
-message scheduled back to itself, while no one writes. Verified by: a
-Project coordinator on 2.12.0's instructions posting check-ins while a
-long thread runs.
+**Whether a coordinator sets its own timer and follows 2.16.0's rules.** On
+2.12.0's text it set none. 2.16.0 names the timer and an hourly scheduled
+task behind it, and no coordinator has run on it. Verified by: a check-in
+within 20 minutes while a task's thread is open and nobody writes. If none
+comes, MrFieldTech expects to stop using a coordinator.
 
 **No repository has taken 2.8.0's update.** `check.sh` ran it on a
 scratch repository built to look several releases behind. Verified by:
