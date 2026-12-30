@@ -47,6 +47,8 @@ Then:
 **Status:** TODO | ACTIVE | BLOCKED | DONE | DISMISSED
 **Opened:** <YYYY-MM-DD>
 **Blocked:** <what would unblock it, only when BLOCKED>
+**Grilled:** <round <n> answered | skipped> by <PREFIX> / <HANDLE>, <YYYY-MM-DD>
+**Close asked:** <by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>, only once the owner asks to close>
 **Merge to default:** <asked by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>, only once the owner asks>
 **Given in plaintext:** <each label, comma separated, only until the close that lists them>
 **Closed:** <YYYY-MM-DD, only when DONE or DISMISSED>
@@ -112,10 +114,12 @@ step: grill the open decisions.
 
 **Why.** MrFieldTech, 2026-11-11, at the close of `unique-name`: the
 `AFK_PRIVATE_TERMS` repository secret should be built out. Not urgent.
+Since `github-inquiry` removed CI, a repository secret has no reader, so the
+list has to reach sessions another way.
 
-**Background.** `check.sh` section 1 reads the secret in CI, or an
-untracked `.private-terms` file locally, as one extended regular
-expression matched case-sensitively by `grep -E`, and fails when it
+**Background.** `check.sh` section 1 reads the `AFK_PRIVATE_TERMS`
+environment variable, or an untracked `.private-terms` file, as one extended
+regular expression matched case-sensitively by `grep -E`, and fails when it
 matches anything in the kit-owned files, `.claude/references/` or
 `.claude/imported/`. Without it the names part is skipped with a line in
 the log. MrFieldTech found on 2026-11-11 that the secret, then named
@@ -130,12 +134,12 @@ stored in plain text.
    repositories, their domains and hosts, the names of clients and other
    people. Not `MrFieldTech`, which this repository's references name as
    the developer.
-2. Whether the list is also set in the cloud environment, so closes here
-   can redact.
-3. Whether CI should fail, rather than skip, when the secret is empty, so
+2. Whether the list is set in the cloud environment, which is now the only
+   way a cloud session can check names or redact.
+3. Whether `check.sh` should fail, rather than skip, when the secret is empty, so
    a missing list is never silent again.
 
-The first CI run with the list may fail on a name already in the
+The first run of `check.sh` with the list may fail on a name already in the
 repository; fixing that is part of the task.
 
 **Stopping point.** Not started. First step: MrFieldTech writes the list;
@@ -176,6 +180,295 @@ Claude Code session.
 documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
+
+### Put The Coordinator On Rails
+
+DROPPED | GRM / MRFIELDTECH | 261230 211004
+HOLDING | GRM / MRFIELDTECH | 261230 175716
+
+**Slug:** `coordinator-rails`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Grilled:** round 3 answered by GRM / MRFIELDTECH, 2026-12-30
+**Close asked:** by GRM / MRFIELDTECH, 261230 210921
+**Merge to default:** asked by GRM / MRFIELDTECH, 261230 210921
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, after using a Claude Code Project's
+coordinator for a while: it acts too loosely against the rules the kit
+sets. It mixes answer options into a paragraph, gives steps with no
+structure, does not say when it starts a task or branch, and talks about
+several threads at once without saying which. Threads build new ideas with
+no grilling and close themselves. The read-only thread is underused. The
+owner asks whether coordinator and independent sessions need separate
+approaches, and whether the kit's tracking can work with a coordinator.
+
+**Background.** Checked by the session, 2026-12-30:
+
+- The instructions in the owner's other Project are 2.11.0's text word for
+  word. The current text, 2.13.0's, adds the check-in and the ledger.
+- `grilling.md`, Done, lets a session take no round when it judges that the
+  request settles every branch. `self-sufficient-update` and
+  `project-threads` skipped grilling by it, and `coordinator-session-close`
+  asked nothing although the owner said it needed more thought.
+- Only the opening of a skill says it runs at the owner's word. Nothing
+  under Project threads in `HOUSE.md` says a thread waits to be told to
+  close, and `coordinator-session-close` opened, released, merged and
+  resolved itself in one turn.
+- The Project instructions never say a thread needs the owner's request,
+  and they tell the coordinator to open `coord` threads on its own.
+- The coordinator cannot read the repository, so only the Project
+  instructions reach it, and nothing in a repository can enforce them.
+
+**Decisions.** MrFieldTech, 2026-12-30:
+
+- Both limits and reliability are in scope: this is the answer to round 1.
+- The coordinator asks questions as one numbered list, each with lettered
+  options and one marked recommended, never as a paragraph.
+- Instructions for the owner are numbered steps, each clear. A command to
+  paste is given whole in its own block. A script to create or replace
+  comes with the command that creates the file, or empties it, or backs it
+  up when that is needed, then a link to the script on GitHub to copy.
+- The read-only thread is used more, and stays read-only.
+- A new thread or branch starts only when the owner asks for one, always
+  opens with `/session-open`, and is announced by its slug.
+- Every coordinator message is in sections, each headed by a task's slug
+  in bold, holding nothing about any other task.
+- Threads grill by `session-open`, and do not close on their own.
+
+MrFieldTech, 2026-12-30, round 2 of grilling:
+
+- One kit. The coordinator's rules move to a file of their own, installed
+  only when a new Session Settings key says a coordinator is used, which
+  install and update ask. It can also be turned off again, which removes
+  the rules, because the owner may stop using Projects.
+- A thread closes and merges only after the owner says to close it, there
+  or in a message the coordinator passes on. The owner wants this, and
+  threads opened only on request, because they do not trust that the two
+  skills are followed.
+- Every new task asks at least one round before building, even if only to
+  confirm its understanding and design choices, unless the owner says to
+  skip it.
+- The only thread the coordinator starts unasked is the read-only one. It
+  asks before a `coord` thread.
+- A script for the owner is committed on the task's branch and linked. The
+  read-only thread is only for the coordinator to look things up: work
+  that gives the owner commands or scripts belongs in a task's thread.
+- The check-in must actually happen. The owner found threads waiting or
+  idle that the coordinator never mentioned.
+- The ledger is wanted, and also covers what is decided or ruled out, and
+  why, through the read-only thread.
+- The mirror updates are other tasks: `cyber-update-v80a9124`,
+  `kowalski-update-v2` and `cloud-update-vff8913c`.
+
+**Checked by the session, 2026-12-30.** The project's scheduled messages
+hold none the coordinator set for itself, and its one check-in that day
+followed a thread's report within seconds: the rule asks for a timer and
+nothing sets one. Project memory holds no ledger, three weeks after 2.13.0
+asked for it. Four threads each asked the owner the same mirror
+questions. Claude's documentation gives the coordinator a model setting of
+its own, and lists scheduled tasks as at least hourly, one-time messages
+as finer.
+
+MrFieldTech, 2026-12-30, round 3 of grilling, every recommendation:
+
+- The coordinator does little: opens a thread when asked, points at the
+  threads that wait, checks in, keeps the ledger. The owner answers
+  questions in the thread.
+- A one-time timer 15 minutes out, set at the end of every turn, drives the
+  check-in, with an hourly scheduled task behind it.
+- The answered round and the request to close are lines in the task's block,
+  and a kit command refuses the merge without them, in every session.
+- The standing permission to merge covers only a task the owner asked to
+  close.
+- Turning the coordinator off removes its rules and setting, after a
+  reminder to bring in the ledger, and names what to delete by hand.
+- Only a session opened with no other task branch on the remote raises a
+  mirror update here.
+- Opening a thread stays as it is, by sending the coordinator
+  `/session-open <slug>`.
+
+**Done.** Release 2.16.0: every task takes a round of grilling and waits for
+the owner's request to close, `afk.sh ready` refuses a merge without both,
+and the coordinator's rules are `.claude/afk/coordinator.md`, installed by
+the Coordinator setting, with the Project instructions rewritten.
+
+### Update The Cloudflare Security Audit Skill
+
+DROPPED | GRM / MRFIELDTECH | 261230 183354
+HOLDING | GRM / MRFIELDTECH | 261230 180756
+
+**Slug:** `cloud-update-vff8913c`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, after `bash refresh.sh --check`
+reported `cloudflare-security-audit-skill c1c8a8c..ff8913c available`:
+update the mirror of the Cloudflare security audit skill now, in this
+task.
+
+**Decisions.**
+
+- MrFieldTech, 2026-12-30: the slug names Cloudflare's version. Upstream
+  has no tag, release or version field, so it is the commit, `ff8913c`,
+  as `cyber-update-v80a9124` does for its source.
+- MrFieldTech, 2026-12-30: the emilkowalski and mukul975 updates are left
+  to other sessions. This task changes neither mirror.
+- MrFieldTech, 2026-12-30: update now, in this task. The request settles
+  the rest, so no grilling round ran.
+- This task takes release 2.15.0, above `kowalski-update-v2`'s 2.14.0 and
+  `cyber-update-v80a9124`'s 2.14.1, which merged first.
+- MrFieldTech, 2026-12-30: combine the three releases' records, keeping
+  every `CHANGELOG.md` entry, newest on top, and the version 2.15.0.
+- MrFieldTech, 2026-12-30, in `github-inquiry`: merge into `preview` on
+  `check.sh` passing in the session, because GitHub started no check.
+
+**What was checked.** The mirror's git tree is identical to upstream's at
+`ff8913c`. Read in full: `safe-git.cjs`, `run-agents.cjs`,
+`omp-source.py` and the `containers/` scripts, with the network, unpacking
+and approval parts of `scan-deps.cjs`. The other scripts were searched for
+network calls, programs run, file writes and hidden code, not read line by
+line; none of them reaches the network. Upstream's own tests pass. Four
+failed at first, only because this container wraps `git` and `tar` with
+its own guards, and passed with the plain programs.
+
+**A kit bug found on the way.** The larger skill made the `MANIFEST` long
+enough that `local_edits` in `afk.sh` piped it to `grep -q`, which stopped
+at its match and broke the pipe, so `afk.sh status` listed untouched files
+as `(added)` and an install would have refused to run. It now reads the
+list whole first. `check.sh` section 6 caught it.
+
+**Done.** Release 2.15.0 mirrors upstream at `ff8913c` and reads a long
+`MANIFEST` whole in `afk.sh`, in `344d4fa..917d13b`.
+
+### Stop Depending On GitHub To Run The Checks
+
+DROPPED | GRM / MRFIELDTECH | 261230 194750
+HOLDING | GRM / MRFIELDTECH | 261230 190118
+
+**Slug:** `github-inquiry`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, opened this task by its slug alone and
+gave no request with it. What it is for was settled by the first round.
+
+**Background.** Checked by the session, 2026-12-30 at 19:01 UTC: every
+GitHub Actions run created since 18:10 UTC is still `queued` with no runner
+assigned, namely the push to `preview` and pull requests 80, 81 and 82. The
+workflow asks for `ubuntu-latest`, the repository is public, and the last
+run to finish passed on 2026-12-18. Those three pull requests are the closes
+of the mirror updates, which wait on their checks.
+
+**Decisions.** MrFieldTech, 2026-12-30: this task looks into why GitHub is
+not starting the checks, and into what the checks are for, what they cost,
+whether they are needed and whether Claude can run them instead.
+
+**Checked by the session, 2026-12-30 at 19:10 UTC.**
+
+- Five runs are queued and none has started. The cause is not known. GitHub
+  reports every system operational, after an Actions incident marked
+  resolved at 16:21 UTC.
+- Cost is not the likely cause. GitHub's billing page says standard runners
+  are free in public repositories, and GitHub Free includes $12 of compute a
+  month for private ones. The owner reports usage
+  inside that allowance. Without a payment method GitHub blocks usage past it
+  rather than charging for it.
+- Whether the account's Actions budget setting affects a public repository's
+  queue is unverified.
+- The kit installs no workflow. `.github/workflows/check.yml` is this
+  repository's own. The kit's part is `session-close` step 8, which waits
+  for every check GitHub reports, with no limit.
+- Neither `main` nor `preview` is protected, so GitHub does not require the
+  check. All 193 finished runs passed.
+- `check.sh` passes on this branch in 72 seconds in the session's container.
+
+MrFieldTech, 2026-12-30, round 2 of grilling:
+
+- GitHub's check is removed from this repository, and a session's own
+  passing run of `check.sh` is what a merge rests on.
+- The three waiting mirror updates, pull requests 80, 81 and 82, may merge
+  into `preview` once `check.sh` passes in their own threads.
+
+MrFieldTech ran a workflow by hand in another repository the same day, and it
+stayed queued for 7 minutes too, so the whole account appears affected. They
+will look again in a few days, may contact GitHub Support, and will probably
+stop using GitHub Actions.
+
+**What was done.** `.github/workflows/check.yml` is removed. `check.sh` now
+fails when `age` is missing, because no other run would test the secrets
+tool. `CLAUDE.md`, `README.md`, `HANDOFF.md` and `private-terms` say what
+replaced CI. No kit-owned file changed, so this is not a release. The
+workflow stays on `main` until `preview` is next promoted.
+
+### Update The Mirrored Cybersecurity Skills
+
+DROPPED | GRM / MRFIELDTECH | 261230 180946
+HOLDING | GRM / MRFIELDTECH | 261230 180544
+
+**Slug:** `cyber-update-v80a9124`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30: `bash refresh.sh --check` reported
+`mukul975-cybersecurity-skills 54a7988..80a9124 available`, and
+MrFieldTech chose to update now, knowing that only upstream's `README.md`
+changed.
+
+**Decisions made.**
+
+- MrFieldTech, 2026-12-30: the slug names the version updated to. Upstream's
+  latest release tag, v1.3.0, is older than the copy already mirrored, so
+  the session used the commit, `80a9124`.
+- MrFieldTech, 2026-12-30: the Emil Kowalski update belongs to another
+  session and is not touched here.
+- The request settles every branch of the design, so no grilling round
+  was asked.
+
+**Done.** Release 2.14.1 in `7da82a9..2435162`: the mirror at `80a9124`,
+with no skill changed.
+
+The release was first written as 2.13.1 and renumbered, because 2.14.0
+reached `preview` first. GitHub's own check never started, so MrFieldTech
+approved merging into `preview` on the session's passing `check.sh`,
+2026-12-30, in the `github-inquiry` thread, for this task and the two
+other mirror updates.
+
+### Refresh The Emil Kowalski Skills To 2.0.0
+
+DROPPED | GRM / MRFIELDTECH | 261230 181709
+HOLDING | GRM / MRFIELDTECH | 261230 180905
+
+**Slug:** `kowalski-update-v2`
+**Status:** DONE
+**Opened:** 2026-12-30
+**Closed:** 2026-12-30
+
+**Why.** MrFieldTech, 2026-12-30, asked for the update `refresh.sh --check`
+reports for `emilkowalski-skills`, `cdc447a..3ee2f06`, which upstream labels
+2.0.0.
+
+**What it brings.** Upstream merged `animate` into `emil-design-eng`, and
+`review-animations`, `find-animation-opportunities`, `remove-animations` and
+`animation-performance` into `improve-animations`. It adds
+`fix-layout-shift` and `ui-research`, and fixes the Expo press recipe and
+the swipe handling in the recipes.
+
+**Decisions Made.**
+
+- **The slug is `kowalski-update-v2`,** after upstream's 2.0.0 label.
+  MrFieldTech, 2026-12-30.
+- **The Cloudflare and cybersecurity updates are not part of this task.**
+  MrFieldTech, 2026-12-30: other sessions carry them, on
+  `cloud-update-vff8913c` and `cyber-update-v80a9124`.
+
+**Outcome.** Release 2.14.0: the mirror is at `3ee2f06`, the skills table
+in `.claude/afk/standards/design.md` names the skills as they are now, and
+`bash check.sh` passed. A scratch repository updated from 2.13.0 lost the
+five merged skills and gained the two new ones.
 
 ### Give The Coordinator Its Own Session Close
 

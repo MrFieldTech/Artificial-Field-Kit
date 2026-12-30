@@ -34,6 +34,7 @@ here, never in a kit-owned file.
 - **Secrets checks:** none
 - **State file format:** kit templates
 - **Security skills:** none
+- **Coordinator:** yes
 - **Title prefix:** AFK
 
 ## Project rules
@@ -42,9 +43,13 @@ here, never in a kit-owned file.
   owner's other projects.** A kit-owned file is installed into every
   repository, and this repository is public, so it names no project, person,
   account, host, address or credential. When a name leaks in, remove it and
-  have the owner add it to the `AFK_PRIVATE_TERMS` repository secret, which
-  `check.sh` reads in CI, so it cannot return. The list itself never enters
+  have the owner add it to the `AFK_PRIVATE_TERMS` environment variable,
+  which `check.sh` reads, so it cannot return. The list itself never enters
   the repository.
+- **No GitHub workflow checks this repository.** The session's own passing
+  run of `bash check.sh`, on the commit being merged, is what a pull request
+  merges on, into `preview` and into `main`, and its result goes in the pull
+  request's Evidence.
 - **Every change to a kit-owned file is a release.** Bump `VERSION`, add a
   `CHANGELOG.md` entry, and keep `README.md` true, all in the same pull
   request. Keeping it true includes the slug in its update block, which names
@@ -80,8 +85,10 @@ here, never in a kit-owned file.
   repository, and it hands the install to `.claude/afk/afk.sh`. Removing it
   strands every repository still on 1.x, so it goes only when MrFieldTech
   says none is left.
-- **The mirrors under `vendor/` are checked for updates at every
-  `/session-open` here, after its report, and before every release,** by
+- **The mirrors under `vendor/` are checked for updates before every
+  release, and at a `/session-open` here, after its report, only when the
+  remote holds no task branch but the one it opened,** so several sessions
+  never ask the owner the same thing, by
   `bash refresh.sh --check`, which downloads almost nothing. For each
   source it reports `available`, read what the update brings with
   `bash refresh.sh --changes <name>` and `--diff <name> [<file>]`, tell

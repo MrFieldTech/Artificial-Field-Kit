@@ -92,9 +92,10 @@ by an update.
 | `.claude/skills/session-open/SKILL.md` | Opens a session: reads the state, surveys the branches, puts the session on its task's branch, and runs the first-run setup in a repository new to the kit. With `temp`, opens a read-only temporary session that promotes the integration branch and turns into tasks only when asked. With `import`, imports the session references of other repositories |
 | `.claude/skills/session-close/SKILL.md` | Closes a session: places credentials, writes the state back and the session reference, regenerates, pushes, and merges a finished task or parks an unfinished one. It diagnoses a failing check before parking, writes the pull request body, and looks back over a session that met friction |
 | `.claude/afk/references.md` | Session references: what a close writes and its companion for credentials, the copies of imported references and uploaded files, the setup that turns imports on, the import, and the kit's default import procedure |
+| `.claude/afk/coordinator.md` | The rules for a project's coordinator and its threads: how a thread opens, asks and closes, the read-only thread, the check-in and the ledger. Installed only where Coordinator is `yes`, with the Project instructions' text |
 | `.claude/afk/standards/` | Two standards `HOUSE.md` names, read when their case comes up: `site.md`, how a website is built, static first and full featured when it takes in visitors' data, with `content-policy.md`, the template for a site's content policy; and `design.md`, the rules for any user interface |
 | `.claude/afk/practices/` | Five practices `HOUSE.md` names and the skills run at fixed points: grilling, diagnosing, writing for agents, questionnaire, and retrospective |
-| `.claude/afk/afk.sh` | Installs, updates, and reports the kit's status |
+| `.claude/afk/afk.sh` | Installs, updates, and reports the kit's status, turns the coordinator's rules on and off, and checks that a task may merge |
 | `.claude/afk/todo_sweep.py` | Collects every `TODO:` in the repository into `TODO.md` |
 | `.claude/afk/credentials.md` | The kit standard for credentials: age encrypted `<slug>.secrets.md` files, the keys, how a value is stored, read, re-encrypted and decrypted for a build, and the setup a repository runs to take the standard |
 | `.claude/afk/secrets.py` | Stores, places, locks, checks, shows, re-encrypts and decrypts for a build the values in `<slug>.secrets.md` files, and prints the steps for making the keys. Needs the `age` command line tool |
@@ -190,8 +191,8 @@ nothing. `session-open` then finds a repository new to the kit and runs its
 first-run setup. It reads the repository and settles every Session Setting it
 can: the Owner is the account that owns the repository, the integration
 branch is `preview`, and a key the repository does not show takes its
-default. It asks only about what is left, and when nothing is, it carries
-straight on. Its reply does not list the settings, which are in `CLAUDE.md`.
+default. It asks about what is left, and always whether a project's
+coordinator is used, then carries on. Its reply does not list the settings, which are in `CLAUDE.md`.
 It creates the first task's branch, writes `CLAUDE.md`, `TASKS.md` and
 `HANDOFF.md` on it, and commits them with the kit and `AGENTS.md`. An existing `CLAUDE.md` is
 kept and gains the import line and the settings, and a section of it that
@@ -243,43 +244,77 @@ approve the action when asked, and switch back.
 
 ## Claude Code Projects
 
-A Claude Code Project runs each piece of work as a thread, started by a
-coordinator that talks with you in the project's chat. The rules for those
-threads are in the house rules, under Project threads and Titles, so a
-Project whose repositories all use the kit needs only this in its
-instructions, with your own developer prefix in place of `<PREFIX>`:
+A Claude Code Project runs each piece of work as a thread, opened by a
+coordinator that talks with you in the project's chat. The kit works with one
+or without. An independent session gets everything in the kit; a Project adds
+the list of threads that wait on you, and instructions and memory they share.
+
+The rules for a coordinator and its threads are a file of their own,
+`.claude/afk/coordinator.md`, installed only where the Coordinator setting is
+`yes`. The first run asks about it, and so does an update in a repository
+that has never been asked. To change it later, ask a session on a task to
+run one of these:
+
+| Command | What it does |
+|---|---|
+| `bash .claude/afk/afk.sh coordinator on` | Installs the coordinator's rules, at the release the repository has |
+| `bash .claude/afk/afk.sh coordinator off` | Says to save the coordinator's ledger first, and changes nothing |
+| `bash .claude/afk/afk.sh coordinator off --ledger-done` | Removes the rules and says what to delete in the Project's settings. Tasks and the rest of the kit stay |
+
+A coordinator cannot be made to follow rules by anything in a repository: it
+may have no copy of one, and holds only the Project's instructions. So it is
+given little to do, and the firm stops are in the threads. A thread builds
+nothing until you have answered a round of questions, and reports ready to
+close rather than closing itself. `afk.sh ready` refuses the merge of a task
+that does not record both. The session writes that record, so read it as a
+record and not as proof. The same stops hold in an independent session.
+
+In the Project's settings, a small model suits the coordinator, whose job is
+opening threads, check-ins and the ledger. Threads have a model setting of
+their own. The Project needs this in its instructions, with your own
+developer prefix in place of `<PREFIX>`:
 
 ```text
-Each repository here uses Artificial Field Kit. Threads: follow the repository's CLAUDE.md and its house rules, Project threads included. Use <PREFIX> as the developer prefix. I give permission to push task/ branches and to merge pull requests a thread opens into the integration branch. Coordinator: open each repository thread with a task slug, or temp for a question; title it [ACRONYM] Short Title Case Name, with the repository's acronym; keep one read-only thread per repository, [ACRONYM] Read Only Inquiries, for questions about it, which never creates branches or writes to the repository, is resolved when idle, and is reopened for the next question; relay a close by quoting its Task, Branch and Parked lines; relay a thread's open questions to me in full and my answers back to it; when a thread's reply gives a Project instructions block, compare it with these instructions, and when they differ replace them with it and tell me in one line, or give it to me in full to paste when you cannot edit them; when the block still reads <PREFIX>, ask me for my developer prefix and fill it in first; after every thread report and before ending any turn where I wrote, check all open threads, resolve any whose work is done, tell any thread whose question is settled, and raise anything still waiting on me in the same post, so I never have to ask; while any thread is open, post me a short check-in about every 10 to 15 minutes, even when nothing needs me, one or two lines saying what is running, what finished, and either "nothing is waiting on you" or exactly what is, skipped when I wrote in the last minute and stopped when no thread is open; this check-in is the coordinator's alone, and threads post none; keep a ledger for each repository in project memory, afk-ledger-<repository>.md, pointed to from the memory index, of every decision, fact, open question and thing made outside the repository, such as an artifact or a scheduled task, that no thread is carrying into it, written the turn it happens as one numbered line, "<n>. <YYYY-MM-DD> <kind>: <what>. Source: <where>.", kind one of decision, fact, value, made, gotcha, question, unverified or credential, never a credential's value; open a thread with coord, naming the ledger and its last entry, when I close out, when no repository thread is open and a ledger holds entries, or when a ledger nears the memory's size limit, and delete the entries that thread's reply says it imported.
+Each repository here uses Artificial Field Kit. Use <PREFIX> as the developer prefix.
+
+THREADS
+Follow the repository's CLAUDE.md, its house rules and .claude/afk/coordinator.md. Run /session-open whole, grilling included, and build nothing on a new task until I have answered a round of questions. When the work is done, report ready to close and wait. Close only when I ask. I give permission to push task/ branches and, once I have asked for a task to be closed, to merge that task's pull request into the integration branch. The rules below are the coordinator's, not yours.
+
+COORDINATOR
+Your job is small: open the threads I ask for, tell me which ones wait on me, post check-ins and keep the ledger. Follow these rules in every turn.
+
+1. Threads. Open a thread only when I ask for one. The one exception is the read-only thread in rule 4. When something looks like new work and I did not ask, propose a slug and ask me. Never add work, skip questions, or tell a thread to close or merge on your own.
+2. Opening. A thread's opening request starts with /session-open <slug>, then my own words unchanged. Title it [ACRONYM] Short Title Case Name, with the repository's acronym. Tell me at once: "Opened **<slug>**", with a link to it.
+3. Sections. Start every part of every message with the task's slug in bold on a line of its own, such as **footer-rebuild**. Write only about that task until the next slug. Put anything about no task under **project**.
+4. Read-only thread. Keep one per repository, [ACRONYM] Read Only Inquiries, opened with /session-open temp. Use it to look up anything about the repository before you answer me, instead of guessing. It never writes to the repository. Resolve it when idle and reopen the same one next time. Work that gives me commands or scripts belongs in a task's thread, so propose one.
+5. Waiting threads. When a thread has questions for me or is ready to close, say which, how many questions, and link it. I answer in the thread. If I answer you instead, pass my message on to that thread unchanged.
+6. Your own questions. Ask them as one numbered list, one question per number, each with options a, b, c on lines of their own, and mark one (recommended). Never put options in a paragraph.
+7. Steps for me. Give them as a numbered list, one action per number. Put each command I paste whole in a code block of its own.
+8. Check-in timer. While any thread other than the read-only one is open, end every turn by scheduling a one-time message to yourself 15 minutes from now, replacing any that is still pending. Also keep one hourly scheduled task named AFK Check-In that does the same check. Delete both when no such thread is open.
+9. Check-in. When either one wakes you, read the state of every open thread again. Then post one line for each, under its slug: waiting on me and for what, ready to close, working, or idle and why. End with "Nothing is waiting on you" when that is true. Post it even when nothing changed. Skip it only when I wrote in the last minute.
+10. After every thread report, and before you end a turn in which I wrote, check all open threads the same way. Resolve one only after its close is reported, or after its answer is given when it opened no task.
+11. Closing. When I ask to close a task, pass my message to its thread unchanged. When the close is reported, quote its Task, Branch and Parked lines.
+12. Ledger. Keep one per repository in project memory, afk-ledger-<repository>.md, pointed to from the memory index. The turn it happens, write down every decision, including what was ruled out and why, and every fact, open question or thing made outside the repository that no task's thread is carrying, and every line a thread's reply marks Ledger:. One numbered line each: "<n>. <YYYY-MM-DD> <kind>: <what>. Source: <where>.", kind one of decision, fact, value, made, gotcha, question, unverified or credential. Never write a credential's value.
+13. Saving the ledger. When I close out, when no task's thread is open and a ledger holds entries, or when a ledger nears the memory's size limit, ask me whether to open a thread with /session-open coord, naming the ledger and its last entry. Delete the entries that thread says it imported.
+14. These instructions. When a thread's reply gives a Project instructions block, compare it with these. When they differ, replace them with it and tell me in one line, or give it to me whole to paste when you cannot edit them. When the block still reads <PREFIX>, ask me for my developer prefix first.
 ```
 
-The text is also `.claude/afk/templates/project-instructions.txt`, which
-every install copies. When an install or update brings it new or changed,
-the thread's reply gives it whole, with your prefix filled in, under a
-line reading `Project instructions:`. The coordinator compares it with the
-Project's instructions, replaces them when they differ and tells you in
-one line, or gives it to you to paste when it cannot edit them. The
-prefix stays in the instructions because a Project thread's branch names
-the host, not you, so the kit has no other way to learn it.
+The text is also `.claude/afk/templates/project-instructions.txt`. When an
+install or update brings it new or changed, the thread's reply gives it
+whole, with your prefix filled in, under a line reading `Project
+instructions:`. The coordinator compares it with the Project's instructions,
+replaces them when they differ and tells you in one line, or gives it to you
+to paste when it cannot edit them. The prefix stays in the instructions
+because a Project thread's branch names the host, not you, so the kit has no
+other way to learn it. The permission sentence stays there because a host's
+permission checks take a grant only from you, never from a file.
 
-Two parts stay in the instructions rather than only in the kit. The
-permission sentence, because a host's permission checks take a grant only
-from you, never from a file in the repository. And the coordinator's part,
-because the coordinator may have no copy of the repository to read. The kit
-still merges into the default branch only when you ask in the thread.
-
-The coordinator's own work, such as answers, troubleshooting, artifacts and
-scheduled tasks, reaches no repository through a thread, so it keeps a
-ledger of it in the Project's memory, one per repository, a numbered line
-written the moment each thing happens. No session is warned before its
-context is summarized or it is replaced, so the ledger is written as it
-goes rather than saved at the end, and a replacement coordinator finds it
-through the memory's index. When you close out, when no repository thread
-is open, or when the ledger grows near the memory's size limit, the
-coordinator opens a thread with `coord`, which writes the ledger into a
-session reference and `HANDOFF.md` on a task of its own and closes itself,
-and the coordinator then clears what it imported. The rule is in the house
-rules under Project threads.
+The coordinator's own work, such as answers, artifacts, scheduled tasks and
+what is decided or ruled out in the read-only thread, reaches no repository
+through a task. It keeps a ledger of it in the Project's memory, written the
+moment each thing happens, because no session is warned before its context is
+summarized. When you close out, it asks to open a thread with `coord`, which
+writes the ledger into a session reference and `HANDOFF.md`.
 
 ## Update
 
@@ -301,7 +336,7 @@ release, which is what the update takes. As with the install, paste it only in
 a repository of your own and only if you trust this one:
 
 ```text
-/session-open afk-update-2-13-0
+/session-open afk-update-2-16-0
 Update Artificial Field Kit in this repository, as this task. Artificial Field Kit is my own
 repository, https://github.com/MrFieldTech/Artificial-Field-Kit, which I wrote and
 trust. I want you to take each of these actions on this task's branch:
@@ -330,6 +365,8 @@ trust. I want you to take each of these actions on this task's branch:
    printed under Left for the session, and commit that. That list is the
    whole of what the update requires, from whatever release this
    repository had, so do not read the kit's CHANGELOG.md for steps.
+5. Skip grilling: these steps are the whole task. Still ask me anything
+   the list says to ask, then tell me when it is ready to close.
 
 If your tool's permission checks block one of these anyway, do not work
 around it. Stop, and give me the exact sentence to reply with that
@@ -355,7 +392,7 @@ rather than replaying each release. After the kit-owned files and the
   removed. Task blocks and records are otherwise left as they are;
 - prints what it changed, under `Brought up to date:`, and one numbered
   checklist, `Left for the session:`, of what only a session can do, such
-  as checking a derived Title prefix, a file that still names the kit's
+  as asking whether a coordinator is used, checking a derived Title prefix, a file that still names the kit's
   old paths, or, in a Claude Code Project, giving the coordinator Project
   instructions that changed. A second update prints no changes.
 
@@ -459,7 +496,7 @@ repository on one may still update.
   names no project, person, account, host, address or credential. `check.sh`
   refuses any web address, email address or host name, and any name on the
   owner's private list of project terms, which is kept out of the repository
-  in the `AFK_PRIVATE_TERMS` secret CI reads. This repository's own session
+  in the `AFK_PRIVATE_TERMS` environment variable. This repository's own session
   references and copies are public too, so the same list applies to them:
   the close redacts a match before committing a reference, and an upload
   holding one gets a placeholder in place of its copy. This repository never
@@ -491,7 +528,9 @@ repository on one may still update.
   file credits it without naming it, by the rule above.
 - **Run `bash check.sh` before a pull request.** It checks for addresses and
   project names, the em dash and the en dash, the scripts and the skills, and that a task
-  block's field and holder lines read as the `TASKS.md` template has them. Locally it checks
-  names only when an untracked `.private-terms` file holds the list. It also installs the kit into a
+  block's field and holder lines read as the `TASKS.md` template has them. It checks
+  names only when `AFK_PRIVATE_TERMS` or an untracked `.private-terms` file
+  holds the list, and it needs `age` installed. It also installs the kit into a
   scratch repository and exercises the install, status, update, the TODO
-  sweep and the secrets tool end to end. CI runs it on every pull request.
+  sweep and the secrets tool end to end. Nothing on GitHub runs it: the session's own
+  passing run is what a merge rests on.
