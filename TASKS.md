@@ -47,6 +47,8 @@ Then:
 **Status:** TODO | ACTIVE | BLOCKED | DONE | DISMISSED
 **Opened:** <YYYY-MM-DD>
 **Blocked:** <what would unblock it, only when BLOCKED>
+**Grilled:** <round <n> answered | skipped> by <PREFIX> / <HANDLE>, <YYYY-MM-DD>
+**Close asked:** <by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>, only once the owner asks to close>
 **Merge to default:** <asked by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>, only once the owner asks>
 **Given in plaintext:** <each label, comma separated, only until the close that lists them>
 **Closed:** <YYYY-MM-DD, only when DONE or DISMISSED>
@@ -64,6 +66,7 @@ HOLDING | GRM / MRFIELDTECH | 261230 175716
 **Slug:** `coordinator-rails`
 **Status:** ACTIVE
 **Opened:** 2026-12-30
+**Grilled:** round 3 answered by GRM / MRFIELDTECH, 2026-12-30
 
 **Why.** MrFieldTech, 2026-12-30, after using a Claude Code Project's
 coordinator for a while: it acts too loosely against the rules the kit
@@ -141,43 +144,27 @@ questions. Claude's documentation gives the coordinator a model setting of
 its own, and lists scheduled tasks as at least hourly, one-time messages
 as finer.
 
-**Decisions left open.** Round 3, asked 2026-12-30:
+MrFieldTech, 2026-12-30, round 3 of grilling, every recommendation:
 
-1. How much does the coordinator do?
-   a. Little: opens a thread when asked, says which threads wait and links
-      them, does check-ins, keeps the ledger. Questions are answered in
-      the thread (recommended).
-   b. The same, and it still relays every question in full.
-2. What drives the check-in?
-   a. A one-time timer it sets for 15 minutes ahead at the end of every
-      turn while a thread is open, with an hourly scheduled task behind it
-      in case it forgets (recommended).
-   b. The timer alone.
-   c. The hourly scheduled task alone.
-3. How is it shown that grilling and the close request happened?
-   a. Two lines in the task's block, the round the owner answered and the
-      owner's request to close, and a kit command that refuses the merge
-      without them, in every session (recommended).
-   b. The same, in Project threads only.
-   c. Written rules only.
-4. What becomes of the standing permission to merge?
-   a. Reworded: a thread may merge into the integration branch only once
-      the owner asks it to close (recommended).
-   b. Removed.
-5. What does turning the coordinator off remove?
-   a. Its rules file and setting, after a reminder to bring in the ledger,
-      and it names the Project text to delete by hand. Task history and
-      the rest of the kit stay (recommended).
-   b. The whole kit.
-6. Who raises a mirror update in this repository?
-   a. Only a session opened when no other task branch is open
-      (recommended).
-   b. Every session, as now.
+- The coordinator does little: opens a thread when asked, points at the
+  threads that wait, checks in, keeps the ledger. The owner answers
+  questions in the thread.
+- A one-time timer 15 minutes out, set at the end of every turn, drives the
+  check-in, with an hourly scheduled task behind it.
+- The answered round and the request to close are lines in the task's block,
+  and a kit command refuses the merge without them, in every session.
+- The standing permission to merge covers only a task the owner asked to
+  close.
+- Turning the coordinator off removes its rules and setting, after a
+  reminder to bring in the ledger, and names what to delete by hand.
+- Only a session opened with no other task branch on the remote raises a
+  mirror update here.
+- Opening a thread stays as it is, by sending the coordinator
+  `/session-open <slug>`.
 
-**Stopping point.** Round 3 of grilling is asked and unanswered. First
-step: the owner's answers to questions 1 to 6. The release number waits on
-the three mirror tasks, which take 2.13.1, 2.14.0 and 2.15.0, and
-`cloud-update-vff8913c` also changes `afk.sh`.
+**Stopping point.** Release 2.16.0 is built on this branch. Next: merge the
+three mirror releases in once they reach `preview`, then the owner's request
+to close.
 
 ### Fail The Check When A Task Block Disappears
 

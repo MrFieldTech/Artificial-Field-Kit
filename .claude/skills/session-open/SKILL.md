@@ -312,13 +312,20 @@ so the address works a few minutes later; say so on the `Preview:` line.
 A task this session opened by case c or d is settled first by grilling,
 `.claude/afk/practices/grilling.md`, on its claimed branch: each round is
 written into its block and pushed before it is asked, and each answer
-becomes a decision there. Done when the frontier is empty.
+becomes a decision there. At least one round is asked and answered whatever
+the request says, unless the owner skips it, and nothing is built before
+then. Done when the frontier is empty and the block has its `**Grilled:**`
+line. A task taken from the queue, or resumed with no `**Grilled:**` line, is
+settled the same way before its next step.
 
 Then work the task from its stopping point. Follow its detail block. Do not
 re-plan a task the block already specifies and do not ask the owner to
 re-confirm anything recorded under Decisions Made. When the block leaves open
 a decision the next step depends on, settle it first by grilling,
 `.claude/afk/practices/grilling.md`, and record the answer in the block.
+
+**When the work is done,** stop: push, and report the task ready to close by
+Closing in `.claude/afk/HOUSE.md`. `session-close` waits for the owner.
 
 ## While working
 
@@ -332,10 +339,14 @@ branch other than a task's, and never force push.
 
 **Write down what only the conversation holds.** `session-close` reads every
 other value it needs again from git, GitHub and the state files, so a
-summarized conversation loses nothing else. Two things it cannot read go in
+summarized conversation loses nothing else. Four things it cannot read go in
 the current task's block, where Format in `session-close` places them,
 committed and pushed the moment they happen:
 
+- When the owner answers a round of grilling, or says to skip it, the
+  `**Grilled:**` line, by Done in `.claude/afk/practices/grilling.md`.
+- When the owner asks to close the task, the `**Close asked:**` line, by
+  Closing in `.claude/afk/HOUSE.md`.
 - When the owner asks for the merge into the default branch, a
   `**Merge to default:** asked by <PREFIX> / <HANDLE>, <YYMMDD HHMMSS>` line,
   in UTC, replacing any earlier one.
@@ -540,7 +551,9 @@ before anything below.
    step 4 case c with no grilling: its block lists each reference to write
    by its name, from Its name, and what it covers, the session's own work
    or a past close by its `handoff:` commit, oldest first, each `not
-   written`. Claim it by step 5 and report step 6's lines.
+   written`, and the owner's request to backfill as its `**Close asked:**`
+   line, by Closing in `.claude/afk/HOUSE.md`. Claim it by step 5 and report
+   step 6's lines.
 4. **Write each reference** by Backfilling: from this conversation for what
    it did, otherwise from the repository. One commit per reference, with
    its entry marked `written` in the task's block, pushed after each. Done
@@ -550,8 +563,7 @@ before anything below.
 ## Coordinator Ledger
 
 For `/session-open coord`, which a project's coordinator opens to bring its
-ledger into the repository, by The coordinator's ledger under Project
-threads in `.claude/afk/HOUSE.md`. The ledger records work the coordinator
+ledger into the repository, by The ledger in `.claude/afk/coordinator.md`. The ledger records work the coordinator
 did that touched no repository. It ran steps 1 to 3 like any session, and a
 stray stops it there. In a repository new to the kit it does not run First
 Run: say so and stop. Read The reference in `.claude/afk/references.md`
@@ -565,8 +577,10 @@ before anything below.
    Nothing is written and no branch is taken.
 2. **Open the task** `coord-<yymmddhhmmss>`, the time in UTC now, by step 4
    case c with no grilling: its block names the ledger, the first and last
-   entry it carries, and their count. Claim it by step 5 and report step
-   6's lines.
+   entry it carries, and their count, and the owner's yes to this thread as
+   its `**Close asked:**` line, by Closing in `.claude/afk/HOUSE.md`. When
+   nothing in the opening request shows the owner said yes, ask first. Claim
+   it by step 5 and report step 6's lines.
 3. **Write the reference,** one for the entries carried, named
    `<yymmddhhmmss>-<task slug>.md`, by The reference. It is transcribed,
    never reconstructed by inference: each entry goes under the heading its
@@ -638,6 +652,12 @@ run and its reply as they govern every session.
      `secrets-recipients.txt`, a secrets manager, or notes on where values
      live.
 
+   Coordinator is always asked, in item 3: whether the owner works this
+   repository through a project whose coordinator opens the sessions as
+   threads, such as a Claude Code Project. Recommend yes when this session
+   is such a thread, and no otherwise. That question is the first task's
+   round of grilling, and its answer writes the `**Grilled:**` line.
+
    Five keys are settled by rule rather than asked:
    - **Owner** is the account that owns the repository on its host, the path
      segment before the repository's name in `git remote get-url origin`, or
@@ -672,8 +692,7 @@ run and its reply as they govern every session.
 3. **Ask only what is left.** Ask about each value still open, and about each
    section of an existing `CLAUDE.md` that repeats `HOUSE.md` but also says
    something `HOUSE.md` does not, with lettered options where a few answers
-   are plausible. When nothing is open, carry on to item 4 without stopping.
-   Otherwise stop until the owner answers.
+   are plausible, and always about Coordinator. Stop until the owner answers.
 
    The reply never lists the settings. They are in `CLAUDE.md` once item 4
    writes it, where the owner reads or changes any of them, and a value the
@@ -706,6 +725,9 @@ run and its reply as they govern every session.
    - `TASKS.md` from `.claude/afk/templates/TASKS.md`, with the first task's
      block under Open Tasks.
    - `HANDOFF.md` from `.claude/afk/templates/HANDOFF.md`.
+   - When Coordinator is `yes`, the coordinator's files, once `CLAUDE.md` is
+     written with the key at `none`, by `bash .claude/afk/afk.sh coordinator
+     on`, which sets it.
    - Whatever the Regenerate commands write, by running them.
    - The kit's paths, in any list of the repository's files that a
      `README.md` or contributing guide keeps.
@@ -735,8 +757,8 @@ run and its reply as they govern every session.
      session reference, and push protection refuses a push that holds a
      credential in a format GitHub knows.
 
-   In a thread of a Claude Code Project, give the Project instructions by
-   Project threads in `HOUSE.md`.
+   When Coordinator is `yes`, give the Project instructions by Project
+   instructions in `.claude/afk/coordinator.md`.
 
    Then ask, as numbered questions, about each rule in the repository's own
    files that contradicts `HOUSE.md`, such as a release process that pushes

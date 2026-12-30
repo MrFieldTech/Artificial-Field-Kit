@@ -9,6 +9,39 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.16.0
+
+A task no longer builds before the owner answers, or merges before the owner
+asks, and the rules for a Claude Code Project's coordinator become an option
+of their own.
+
+- Every new task takes at least one round of grilling, however complete the
+  request looks. Only the owner skips it.
+- `session-close` starts only at the owner's own request. A session whose
+  work is done reports `Ready to close` and waits, whatever its host says
+  about finishing a task.
+- `afk.sh ready <slug>` refuses to pass a task whose block lacks a
+  `**Grilled:**` line or a `**Close asked:**` line later than the last time
+  the task was taken, and `session-close` runs it before every merge.
+- The new Session Settings key Coordinator, `yes` or `none`, decides whether
+  `.claude/afk/coordinator.md` and the Project instructions' text are
+  installed. The first run asks, and so does an update where the key is
+  missing. `afk.sh coordinator on` and `off` change it, and `off` first says
+  to save the ledger. The rules leave `HOUSE.md`, which points at the file.
+- The Project instructions are rewritten as numbered rules. The coordinator
+  opens a thread only when asked, with the owner's words unchanged, writes
+  in sections headed by task slug, points at the threads that wait rather
+  than repeating their questions, and keeps its check-in going with a timer
+  it sets at the end of every turn and an hourly scheduled task behind it.
+  It asks before opening a `coord` thread, and the permission to merge
+  covers only a task the owner asked to close.
+- The read-only thread is for the coordinator's lookups. It never becomes a
+  task or gives the owner commands, and it hands over what was decided or
+  ruled out in it as ledger lines.
+- Questions put the recommended option first, each option on its own line.
+  Instructions for the owner are numbered, with each command whole in its
+  own block and each script linked on the task's branch.
+
 ## 2.13.0
 
 The coordinator of a Claude Code Project keeps its own record, so work that
