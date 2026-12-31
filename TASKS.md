@@ -66,6 +66,7 @@ HOLDING | GRM / MRFIELDTECH | 261231 174528
 **Slug:** `go-public-practice`
 **Status:** ACTIVE
 **Opened:** 2026-12-31
+**Grilled:** round 1 answered by GRM / MRFIELDTECH, 2026-12-31
 
 **Why.** GRM / MRFIELDTECH, 2026-12-31, from a temporary session that asked
 what in AFK supports making a private repository public. AFK has pieces and
@@ -99,9 +100,32 @@ built.
 - GRM / MRFIELDTECH, 2026-12-31: build it, on this task, now.
 - GRM / MRFIELDTECH, 2026-12-31: it is self contained and runs only when
   called upon, so its exceptions to the rules reach nothing else.
-- GRM / MRFIELDTECH, 2026-12-31: two of the owner's private repositories,
-  which they mean to make public, may be read as test cases. This file names
-  neither, by the project rule.
+- GRM / MRFIELDTECH, 2026-12-31, round 1, each as recommended except where
+  said:
+  - Private work is left alone. The skill never speaks up, warns or checks
+    while a repository is being built in private; it acts only when run.
+  - A history the review finds nothing private in is published as it is. One
+    that holds something private is not rewritten: a clean copy is published
+    as a new repository and the original stays private. No force push.
+  - The owner makes the repository public by hand, once told it is ready.
+  - Any credential stops it. Everything else is shown as categories with
+    counts, ruled on by category, and opened up only when the owner asks, so
+    a review never asks one question per name. A public business's own
+    address or site is not a finding.
+  - A credential found in plaintext in any version is replaced at its
+    service first, even one that looks dead or was deleted.
+  - AFK stays in a repository that goes public. `TASKS.md`, `HANDOFF.md` and
+    the session references are reviewed and kept. The only thing removed is
+    a copy under `.claude/imported/` that came from another, private
+    repository.
+  - Credentials are searched for by an established scanner over the whole
+    history and by the session's reading. It stops when no scanner runs.
+  - Private names come from the owner at each run and are never saved in the
+    repository.
+  - A second, fresh session repeats the review without the first one's
+    findings, and both must agree.
+- Answered but waiting on the owner, because it reverses a recorded
+  decision: a skill of its own, `/go-public`. See round 2, question 1.
 
 **Facts looked up, 2026-12-31,** from GitHub's documentation on repository
 visibility and on removing sensitive data:
@@ -118,56 +142,63 @@ visibility and on removing sensitive data:
   is what is private: it comes from `AFK_PRIVATE_TERMS`, which was not set
   in this session. The check can be shipped; the list cannot.
 
-The two test repositories have not been read yet.
+- A cloud session could not download Gitleaks from its own releases page,
+  which the network refused, and could install an older version, 8.16.0,
+  from Ubuntu's packages. The skill has to try more than one source and say
+  which version ran.
+- A credential scanner reports no names, email addresses, IP addresses or
+  old repository names. Those are found only by separate searches.
+- Session references are where private details gather: a repository's
+  earlier names, addresses looked up, and links to sessions. Commit messages
+  carry a session link each, and pull request text names who asked.
+- Text removed from today's files stays in every earlier commit.
 
-**Round 1, open questions.**
+**Round 2, open questions.**
 
-1. What form does it take?
-   a. A skill of its own, `/go-public`, installed everywhere, run only when
-      the owner types it, holding its own exceptions (recommended)
-   b. A mode of the session skill, `/session-open public`
-   c. A practice file, like grilling
-2. How is something private in the history dealt with?
-   a. Keep the history when the review finds it clean. Otherwise publish a
-      clean copy as a new repository and keep the original private. No
-      force push (recommended)
-   b. Rewrite the history in place by force push, then ask GitHub Support
-      to clear the old pull requests
-   c. Offer both each time
-3. Who makes the repository public?
-   a. The owner, by hand, once the skill reports it ready (recommended)
-   b. The session, after the owner types the repository's name to confirm
-4. What stops a repository from going public?
-   a. Any credential stops it. Everything else, such as names, clients,
-      addresses, hosts and other projects, is listed for the owner to rule
-      on one by one (recommended)
-   b. Every finding stops it until removed
-   c. Only credentials stop it, and the rest is a note
-5. What happens to a credential found in plaintext, in any version?
-   a. It is replaced at its service before going public, even when it looks
-      dead or has been deleted (recommended)
-   b. It is replaced only when it still works
-6. What happens to AFK's own files?
-   a. `TASKS.md`, `HANDOFF.md` and the session references are reviewed and
-      kept, and copies imported from private repositories are removed
+1. `HANDOFF.md`, 2026-10-11, decided that recurring work is plain files the
+   protocol reaches and not skills, so that there is no command to remember
+   and no name to clash. `/go-public` reverses it. Which stands?
+   a. `/go-public` as a skill, as an exception for work that must never
+      start on its own (recommended)
+   b. The old decision: a plain file, read only when the owner asks in words
+2. The owner rules that something must go, and it is in old commits too.
+   a. The owner says per category whether removing it from today's files is
+      enough, or it must leave the history, which means a clean copy
       (recommended)
-   b. All of them start empty in the public repository
-   c. AFK is taken out of the public repository
-7. How are credentials searched for?
-   a. By an established scanner over the whole history and by the session's
-      own reading, stopping when the scanner cannot run (recommended)
-   b. By the session's own reading and patterns alone
-8. How are private names searched for?
-   a. The skill asks the owner for the names each time, checks files,
-      history and pull requests, and never saves the list in the repository
+   b. Any removal means a clean copy
+3. What does a clean copy hold?
+   a. Today's files as one first commit. The original is renamed and stays
+      private, and the copy takes its name. Old commits, pull requests,
+      issues and releases stay behind (recommended)
+   b. The old commits as well, with the private parts taken out
+4. What happens to Actions logs and stored build files, which go public?
+   a. They are deleted first, once the owner approves the count
       (recommended)
-   b. It uses only a list the owner set up beforehand in the environment
-9. Who checks the review?
-   a. A second, fresh session repeats it without seeing the first one's
-      findings, and both must agree (recommended)
-   b. The one session that did it
+   b. They are reviewed like files and kept when clean
+5. Names, email addresses and session links on commits and pull requests?
+   a. One category, "who made it", accepted unless the owner objects
+      (recommended)
+   b. Reason enough for a clean copy
+6. A repository that holds encrypted credentials?
+   a. Every value is replaced and the encrypted files removed, so the old
+      ones in the history open nothing useful (recommended)
+   b. A clean copy without them, and the values stay in use
+7. Where do the findings go, since the repository is about to be public?
+   a. Only in the session's reply. The repository records the date, the
+      commit reviewed and that it passed (recommended)
+   b. In the task's block, with private parts masked
+8. Does the review also cover being ready for strangers?
+   a. Yes: license, README, a way to report security problems, and whether
+      a stranger's pull request could reach a workflow's secrets. Only the
+      last stops it (recommended)
+   b. No, only what is private
+9. What happens once it is public?
+   a. The session checks the page as a visitor, has secret scanning with
+      push protection turned on, and corrects AFK's settings to say public
+      (recommended)
+   b. Nothing, the skill ends when the owner makes it public
 
-**Stopping point.** Round 1 of grilling is asked and waits on the owner.
+**Stopping point.** Round 2 of grilling is asked and waits on the owner.
 
 ### Fail The Check When A Task Block Disappears
 
