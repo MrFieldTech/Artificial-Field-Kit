@@ -103,7 +103,71 @@ built.
   which they mean to make public, may be read as test cases. This file names
   neither, by the project rule.
 
-**Stopping point.** Round 1 of grilling is being prepared.
+**Facts looked up, 2026-12-31,** from GitHub's documentation on repository
+visibility and on removing sensitive data:
+
+- Going public shows everyone the Actions history and logs, erases stars and
+  watchers, turns off push rulesets, and lets anyone fork.
+- After a history rewrite and a force push, the old commits stay reachable
+  through pull requests, cached pages and forks. `refs/pull/` cannot be
+  pushed to. Only GitHub Support can clear it, and it helps only where
+  replacing the credential does not remove the risk.
+- GitHub's first step for an exposed credential is to replace it. After
+  that, a rewrite is generally not needed.
+- `check.sh` is public already and holds no private name. The list of names
+  is what is private: it comes from `AFK_PRIVATE_TERMS`, which was not set
+  in this session. The check can be shipped; the list cannot.
+
+The two test repositories have not been read yet.
+
+**Round 1, open questions.**
+
+1. What form does it take?
+   a. A skill of its own, `/go-public`, installed everywhere, run only when
+      the owner types it, holding its own exceptions (recommended)
+   b. A mode of the session skill, `/session-open public`
+   c. A practice file, like grilling
+2. How is something private in the history dealt with?
+   a. Keep the history when the review finds it clean. Otherwise publish a
+      clean copy as a new repository and keep the original private. No
+      force push (recommended)
+   b. Rewrite the history in place by force push, then ask GitHub Support
+      to clear the old pull requests
+   c. Offer both each time
+3. Who makes the repository public?
+   a. The owner, by hand, once the skill reports it ready (recommended)
+   b. The session, after the owner types the repository's name to confirm
+4. What stops a repository from going public?
+   a. Any credential stops it. Everything else, such as names, clients,
+      addresses, hosts and other projects, is listed for the owner to rule
+      on one by one (recommended)
+   b. Every finding stops it until removed
+   c. Only credentials stop it, and the rest is a note
+5. What happens to a credential found in plaintext, in any version?
+   a. It is replaced at its service before going public, even when it looks
+      dead or has been deleted (recommended)
+   b. It is replaced only when it still works
+6. What happens to AFK's own files?
+   a. `TASKS.md`, `HANDOFF.md` and the session references are reviewed and
+      kept, and copies imported from private repositories are removed
+      (recommended)
+   b. All of them start empty in the public repository
+   c. AFK is taken out of the public repository
+7. How are credentials searched for?
+   a. By an established scanner over the whole history and by the session's
+      own reading, stopping when the scanner cannot run (recommended)
+   b. By the session's own reading and patterns alone
+8. How are private names searched for?
+   a. The skill asks the owner for the names each time, checks files,
+      history and pull requests, and never saves the list in the repository
+      (recommended)
+   b. It uses only a list the owner set up beforehand in the environment
+9. Who checks the review?
+   a. A second, fresh session repeats it without seeing the first one's
+      findings, and both must agree (recommended)
+   b. The one session that did it
+
+**Stopping point.** Round 1 of grilling is asked and waits on the owner.
 
 ### Fail The Check When A Task Block Disappears
 
