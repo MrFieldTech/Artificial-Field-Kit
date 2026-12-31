@@ -59,6 +59,52 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Add A Self-Contained Practice For Making A Repository Public
+
+HOLDING | GRM / MRFIELDTECH | 261231 174528
+
+**Slug:** `go-public-practice`
+**Status:** ACTIVE
+**Opened:** 2026-12-31
+
+**Why.** GRM / MRFIELDTECH, 2026-12-31, from a temporary session that asked
+what in AFK supports making a private repository public. AFK has pieces and
+no process. The owner wants one, as a skill or section of AFK that is self
+contained and used only when called upon, because some of its steps, such as
+a force push, break rules that hold everywhere else. It is to be grilled
+over many rounds, both ways, until it is bulletproof, before anything is
+built.
+
+**What the temporary session found.**
+
+- What helps today: the mirrored `security-audit` skill, installed
+  everywhere; `implementing-secret-scanning-with-gitleaks`, by name only and
+  unreviewed; the credential rules, which commit nothing to a public
+  repository; and a prompt for secret scanning with push protection, given
+  only once a repository is already public.
+- What is missing: a review before going public of the whole history, pull
+  request text, names, email addresses and license; a review of AFK's own
+  files, `TASKS.md`, `HANDOFF.md`, `.claude/references/` and
+  `.claude/imported/`, which become public too; a way out of `kit standard`
+  for a repository holding encrypted credentials, whose old versions stay
+  in the history; and any allowed way to rewrite history, since `HOUSE.md`
+  forbids every force push.
+- This repository's own `go-public` task, in September, did a review of
+  commits, file versions and pull request text by hand. It is the only
+  precedent.
+- Only `check.sh` here checks for private names, and it is not installed.
+
+**Decisions.**
+
+- GRM / MRFIELDTECH, 2026-12-31: build it, on this task, now.
+- GRM / MRFIELDTECH, 2026-12-31: it is self contained and runs only when
+  called upon, so its exceptions to the rules reach nothing else.
+- GRM / MRFIELDTECH, 2026-12-31: two of the owner's private repositories,
+  which they mean to make public, may be read as test cases. This file names
+  neither, by the project rule.
+
+**Stopping point.** Round 1 of grilling is being prepared.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
