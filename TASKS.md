@@ -82,11 +82,11 @@ for an opinion.
   and had no claim and no round of questions.
 - After the correction it stopped at step 4 on a slug question, with the
   file already read, and went on researching the request while it waited.
-- This task's own thread also opened with an attachment, and there the host
-  ran `/session-open` as a command and loaded the skill's text. So an
-  attachment alone does not always cause the failure.
-- This thread was given no notice of its attachment. It was found only by
-  listing the uploads folder.
+- This task's own thread opened with no attachment, and there the host ran
+  `/session-open` as a command and loaded the skill's text. The owner's
+  screenshot came in a second message, which listed it as an upload. The
+  difference fits an attachment stopping the command from running, but one
+  case of each does not prove it.
 - `coordinator.md` and the Project instructions both say to run
   `/session-open` whole. Neither says that reading its `SKILL.md` is the
   first action, or that attachments wait. `HOUSE.md` says to read the file
@@ -107,10 +107,6 @@ for an opinion.
 3. While a question holds up the claim, such as one about the slug, what may
    a thread do? a. Wait (recommended). b. Research the request, reporting
    nothing until the claim.
-4. Should every opening check for attachments and name what arrived? a. Yes,
-   on a line of the opening report (recommended). b. Only when the request
-   mentions a file. c. No.
-
 **Stopping point.** Round 1 is asked and waits for the owner. Nothing is
 built.
 
