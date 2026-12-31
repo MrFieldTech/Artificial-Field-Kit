@@ -59,6 +59,61 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Keep Threads With Attachments On Session Open
+
+HOLDING | GRM / MRFIELDTECH | 261231 181423
+
+**Slug:** `coord-thread-fail`
+**Status:** ACTIVE
+**Opened:** 2026-12-31
+
+**Why.** GRM / MRFIELDTECH, 2026-12-31: the coordinator's rules work well
+since 2.16.0, but a thread opened with `/session-open <slug>` and an attached
+file started on the request instead of `session-open`. The owner stopped it
+and told it to find the skill and follow it, and it did at once. They ask
+for an opinion.
+
+**Background.** Checked by the session, 2026-12-31:
+
+- The owner's screenshot, described in
+  `.claude/imported/session-import/image-261231181423.md`, shows the thread's
+  first reply: it would read the attached file, then recommend changes. Its
+  checklist named opening the session only together with reading the file,
+  and had no claim and no round of questions.
+- After the correction it stopped at step 4 on a slug question, with the
+  file already read, and went on researching the request while it waited.
+- This task's own thread also opened with an attachment, and there the host
+  ran `/session-open` as a command and loaded the skill's text. So an
+  attachment alone does not always cause the failure.
+- This thread was given no notice of its attachment. It was found only by
+  listing the uploads folder.
+- `coordinator.md` and the Project instructions both say to run
+  `/session-open` whole. Neither says that reading its `SKILL.md` is the
+  first action, or that attachments wait. `HOUSE.md` says to read the file
+  when the skill cannot run as a command, but gives no order either.
+- Unverified: that the failing thread received `/session-open` as plain
+  text, with the skill never loaded. That thread is in another project and
+  cannot be read from here.
+
+**Open questions, round 1.**
+
+1. Where should the fix go? a. The Project instructions and the kit's own
+   rules (recommended). b. The kit's own rules only. c. Both, plus a Claude
+   Code hook that reminds the session of the skill.
+2. When may a thread open an attached file? a. After the task's branch is
+   claimed, or earlier only when no slug was given and the file is needed to
+   choose the task (recommended). b. Any time, as long as nothing is
+   answered from it before the claim.
+3. While a question holds up the claim, such as one about the slug, what may
+   a thread do? a. Wait (recommended). b. Research the request, reporting
+   nothing until the claim.
+4. Should every opening check for attachments and name what arrived? a. Yes,
+   on a line of the opening report (recommended). b. Only when the request
+   mentions a file. c. No.
+
+**Stopping point.** Round 1 is asked and waits for the owner. Nothing is
+built.
+
 ### Fail The Check When A Task Block Disappears
 
 **Slug:** `task-block-guard`
