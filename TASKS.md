@@ -67,6 +67,7 @@ HOLDING | GRM / MRFIELDTECH | 261231 181423
 **Status:** ACTIVE
 **Opened:** 2026-12-31
 **Grilled:** round 1 answered by GRM / MRFIELDTECH, 2027-01-01
+**Close asked:** by GRM / MRFIELDTECH, 270101 220430
 
 **Why.** GRM / MRFIELDTECH, 2026-12-31: the coordinator's rules work well
 since 2.16.0, but a thread opened with `/session-open <slug>` and an attached
@@ -109,11 +110,10 @@ for an opinion.
   this with the decision above: that research uses the request's words and
   the repository, and the attached file stays closed.
 
-**Stopping point.** Release 2.16.1 is written and `check.sh` passes, with the
-private names check skipped because `AFK_PRIVATE_TERMS` is not set. Reported
-ready to close. At close, the reply gives the Project instructions whole.
-Unverified until a thread in an updated repository opens with an attachment:
-that the new wording holds.
+- The update to the emilkowalski skills mirror, offered before the release,
+  is done in this task rather than in one of its own.
+
+**Stopping point.** Release 2.17.0 is written with both changes. Next: close.
 
 ### Fail The Check When A Task Block Disappears
 

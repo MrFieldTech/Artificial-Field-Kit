@@ -9,7 +9,7 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
-## 2.16.1
+## 2.17.0
 
 A thread opened with an attached file no longer starts on the file instead of
 `session-open`.
@@ -23,6 +23,18 @@ A thread opened with an attached file no longer starts on the file instead of
   no slug and cannot be matched to a task without the file.
 - While a question holds up the claim, a session may research the request,
   and reports nothing from it until the branch is claimed.
+
+The mirror of emilkowalski/skills is refreshed from upstream, `3ee2f06` to
+`f5ea3bc`, which upstream labels 2.1.1.
+
+- `find-me-a-prompt` is new. Run by name, it suggests which of 18 collected
+  prompts suit a project and runs the one the developer picks.
+- `fix-layout-shift` keeps a signed-in session in memory rather than in a
+  file, and no longer adds its test tool to the project's dependencies.
+- `mobile-native` covers a phone keyboard hiding a form's submit button.
+- The animation skills end an entrance without leaving a transform behind,
+  stop decorative loops under reduced motion, and ignore directions found in
+  a project's code. `write-swift` is brought up to Swift 6.4.
 
 ## 2.16.0
 
