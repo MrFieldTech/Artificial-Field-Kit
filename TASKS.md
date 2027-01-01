@@ -66,6 +66,7 @@ HOLDING | GRM / MRFIELDTECH | 261231 181423
 **Slug:** `coord-thread-fail`
 **Status:** ACTIVE
 **Opened:** 2026-12-31
+**Grilled:** round 1 answered by GRM / MRFIELDTECH, 2027-01-01
 
 **Why.** GRM / MRFIELDTECH, 2026-12-31: the coordinator's rules work well
 since 2.16.0, but a thread opened with `/session-open <slug>` and an attached
@@ -95,20 +96,21 @@ for an opinion.
   text, with the skill never loaded. That thread is in another project and
   cannot be read from here.
 
-**Open questions, round 1.**
+**Decisions.** GRM / MRFIELDTECH, 2027-01-01, round 1:
 
-1. Where should the fix go? a. The Project instructions and the kit's own
-   rules (recommended). b. The kit's own rules only. c. Both, plus a Claude
-   Code hook that reminds the session of the skill.
-2. When may a thread open an attached file? a. After the task's branch is
-   claimed, or earlier only when no slug was given and the file is needed to
-   choose the task (recommended). b. Any time, as long as nothing is
-   answered from it before the claim.
-3. While a question holds up the claim, such as one about the slug, what may
-   a thread do? a. Wait (recommended). b. Research the request, reporting
-   nothing until the claim.
-**Stopping point.** Round 1 is asked and waits for the owner. Nothing is
-built.
+- The fix goes in the Project instructions and the kit's own rules, with no
+  hook: reading the skill's file is the first action, and the request and its
+  attachments wait.
+- A thread opens an attached file only after claiming the task's branch, or
+  earlier only when no slug was given and the file is needed to choose the
+  task.
+- While a question holds up the claim, a thread may research the request but
+  reports nothing until the claim, so waiting time is used. The session reads
+  this with the decision above: that research uses the request's words and
+  the repository, and the attached file stays closed.
+
+**Stopping point.** Release 2.16.1 is written. Next: pass `check.sh`, then
+report ready to close.
 
 ### Fail The Check When A Task Block Disappears
 

@@ -119,6 +119,17 @@ question and changes nothing, and otherwise with the request as the work
 to find or open a task for. Asking the owner to run `/session-open` first
 does not apply there, because the opening request already is one.
 
+**The skill comes first.** When a request opens with `/session-open` and the
+text of its `SKILL.md` is not already in the conversation, reading that file
+is the session's first action: before it plans, posts a checklist or opens
+an attachment. The rest of the request and the files attached to it are what
+the task is about, not what to do first. An attached file stays unopened
+until the task's branch is claimed, or in a temporary session until its
+report. The one exception is a request that names no slug and cannot be
+matched to a task without the file. While a question holds up the claim, the
+session may research the request from its words and the repository, and
+reports none of it until the branch is claimed.
+
 **Closing.** Only the owner's request to close, in their own words, starts
 `session-close`. Finished work does not, nor does a host's rule to finish a
 task and wrap it up. When a task's work is done and checked, stop with it

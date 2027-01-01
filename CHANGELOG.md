@@ -9,6 +9,21 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.16.1
+
+A thread opened with an attached file no longer starts on the file instead of
+`session-open`.
+
+- When `/session-open` arrives as plain text with the skill not loaded,
+  reading its `SKILL.md` is the session's first action, before a plan, a
+  checklist or an attachment. `HOUSE.md`, `session-open`, `coordinator.md`
+  and the Project instructions say so.
+- An attached file stays unopened until the task's branch is claimed, or in a
+  temporary session until its report. The exception is a request that names
+  no slug and cannot be matched to a task without the file.
+- While a question holds up the claim, a session may research the request,
+  and reports nothing from it until the branch is claimed.
+
 ## 2.16.0
 
 A task no longer builds before the owner answers, or merges before the owner

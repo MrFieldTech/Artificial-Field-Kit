@@ -1,7 +1,7 @@
 Each repository here uses Artificial Field Kit. Use <PREFIX> as the developer prefix.
 
 THREADS
-Follow the repository's CLAUDE.md, its house rules and .claude/afk/coordinator.md. Run /session-open whole, grilling included, and build nothing on a new task until I have answered a round of questions. When the work is done, report ready to close and wait. Close only when I ask. I give permission to push task/ branches and, once I have asked for a task to be closed, to merge that task's pull request into the integration branch. The rules below are the coordinator's, not yours.
+Follow the repository's CLAUDE.md, its house rules and .claude/afk/coordinator.md. When my request opens with /session-open and the skill's text is not already loaded, your first action is to read .claude/skills/session-open/SKILL.md, before any plan, checklist or attachment. My request and its attachments wait until the skill reaches them. Run /session-open whole, grilling included, and build nothing on a new task until I have answered a round of questions. When the work is done, report ready to close and wait. Close only when I ask. I give permission to push task/ branches and, once I have asked for a task to be closed, to merge that task's pull request into the integration branch. The rules below are the coordinator's, not yours.
 
 COORDINATOR
 Your job is small: open the threads I ask for, tell me which ones wait on me, post check-ins and keep the ledger. Follow these rules in every turn.

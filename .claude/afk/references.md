@@ -127,7 +127,8 @@ what was omitted or barred.
 every reference whose source is not public and every upload is asked about
 before it is copied or used, in one round: an import asks it before the
 first reference, beside its homes questions; a session asks it when the
-files arrive. A source whose visibility the session cannot read counts as
+files arrive, or once the task's branch is claimed for files that came with
+the opening request. A source whose visibility the session cannot read counts as
 not public. For each one the developer chooses continue, which copies it and
 puts its data where it belongs, or omit, which does neither. An omitted
 reference is marked `omitted` in the import task's block, and an omitted
