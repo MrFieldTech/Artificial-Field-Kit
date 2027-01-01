@@ -66,7 +66,7 @@ HOLDING | GRM / MRFIELDTECH | 261231 174528
 **Slug:** `go-public-practice`
 **Status:** ACTIVE
 **Opened:** 2026-12-31
-**Grilled:** round 1 answered by GRM / MRFIELDTECH, 2026-12-31
+**Grilled:** round 2 answered by GRM / MRFIELDTECH, 2027-01-01
 
 **Why.** GRM / MRFIELDTECH, 2026-12-31, from a temporary session that asked
 what in AFK supports making a private repository public. AFK has pieces and
@@ -124,8 +124,37 @@ built.
     repository.
   - A second, fresh session repeats the review without the first one's
     findings, and both must agree.
-- Answered but waiting on the owner, because it reverses a recorded
-  decision: a skill of its own, `/go-public`. See round 2, question 1.
+- GRM / MRFIELDTECH, 2027-01-01, round 2:
+  - The form is a skill of its own, `/go-public`. This supersedes, for this
+    one case, the 2026-10-11 decision that recurring work is plain files and
+    not skills: that one wanted nothing to remember and no name to clash,
+    and this work must never start on its own. The close adds it to
+    `HANDOFF.md`.
+  - Anything that has to be removed means a clean copy, never only a change
+    to today's files. So a repository is published in place only when
+    nothing at all had to go.
+  - `.claude/imported/` is dropped from a public release, whole. Nothing is
+    lost, because the private original keeps it, which is what the
+    2026-10-17 decision to keep copies wanted. Under the rule above, a
+    repository holding that folder always gets a clean copy.
+  - A clean copy holds today's files as one first commit. The original is
+    renamed with `.OLD` at the end and stays private, and the copy takes its
+    name. Old commits, pull requests, issues and releases stay behind.
+  - Actions logs and stored build files are deleted before a repository is
+    published in place, once the owner approves the count: no scan of the
+    repository reads them, everyone could, and they can be built again.
+  - Names, email addresses and session links on commits and pull requests
+    are one category, "who made it", accepted unless the owner objects.
+  - Encrypted credentials: every value replaced and the files removed. The
+    owner asked whether it matters when they are encrypted. Reopened in
+    round 3, question 1, because a clean copy never publishes them.
+  - Findings are only in the session's reply. The repository records the
+    date, the commit reviewed and that it passed.
+  - The review covers license, README, a way to report security problems and
+    whether a stranger's pull request could reach a workflow's secrets. Only
+    the last stops it.
+  - Once public, the session checks the page as a visitor, has secret
+    scanning with push protection turned on, and corrects AFK's settings.
 
 **Facts looked up, 2026-12-31,** from GitHub's documentation on repository
 visibility and on removing sensitive data:
@@ -153,52 +182,59 @@ visibility and on removing sensitive data:
   carry a session link each, and pull request text names who asked.
 - Text removed from today's files stays in every earlier commit.
 
-**Round 2, open questions.**
+- GitHub sends the old address on to a renamed repository until a new one
+  takes the old name. Then the old address is the new repository, and GitHub
+  advises against reusing a name. So after a swap, a local copy or a session
+  made from the original still points at the old address, and one push from
+  it would put old commits in the public repository.
 
-1. `HANDOFF.md`, 2026-10-11, decided that recurring work is plain files the
-   protocol reaches and not skills, so that there is no command to remember
-   and no name to clash. `/go-public` reverses it. Which stands?
-   a. `/go-public` as a skill, as an exception for work that must never
-      start on its own (recommended)
-   b. The old decision: a plain file, read only when the owner asks in words
-2. The owner rules that something must go, and it is in old commits too.
-   a. The owner says per category whether removing it from today's files is
-      enough, or it must leave the history, which means a clean copy
-      (recommended)
-   b. Any removal means a clean copy
-3. What does a clean copy hold?
-   a. Today's files as one first commit. The original is renamed and stays
-      private, and the copy takes its name. Old commits, pull requests,
-      issues and releases stay behind (recommended)
-   b. The old commits as well, with the private parts taken out
-4. What happens to Actions logs and stored build files, which go public?
-   a. They are deleted first, once the owner approves the count
-      (recommended)
-   b. They are reviewed like files and kept when clean
-5. Names, email addresses and session links on commits and pull requests?
-   a. One category, "who made it", accepted unless the owner objects
-      (recommended)
-   b. Reason enough for a clean copy
-6. A repository that holds encrypted credentials?
-   a. Every value is replaced and the encrypted files removed, so the old
-      ones in the history open nothing useful (recommended)
-   b. A clean copy without them, and the values stay in use
-7. Where do the findings go, since the repository is about to be public?
-   a. Only in the session's reply. The repository records the date, the
-      commit reviewed and that it passed (recommended)
-   b. In the task's block, with private parts masked
-8. Does the review also cover being ready for strangers?
-   a. Yes: license, README, a way to report security problems, and whether
-      a stranger's pull request could reach a workflow's secrets. Only the
-      last stops it (recommended)
-   b. No, only what is private
-9. What happens once it is public?
-   a. The session checks the page as a visitor, has secret scanning with
-      push protection turned on, and corrects AFK's settings to say public
-      (recommended)
-   b. Nothing, the skill ends when the owner makes it public
+**Round 3, open questions.**
 
-**Stopping point.** Round 2 of grilling is asked and waits on the owner.
+1. With 2b, do credentials follow the same rule as everything else?
+   a. Yes. Any credential in the history, plain or encrypted, means a clean
+      copy. Plain ones are replaced too; encrypted ones need not be, since
+      the public never gets them (recommended)
+   b. Yes, and encrypted ones are replaced as well
+   c. No. Once replaced, a credential may stay in the published history
+2. What stops an old local copy from pushing old commits to the public one?
+   a. The original is archived, which makes it read only, and the copy is
+      not made public until the owner confirms every old local copy,
+      project and session is deleted or pointed elsewhere (recommended)
+   b. The copy takes a new name, so old addresses never reach it
+3. What about unfinished work when the copy is made?
+   a. It waits until no task branch or pull request is open (recommended)
+   b. Unfinished branches stay behind in the original
+4. Where are fixes made?
+   a. Only in the copy, while it is still private. The original is never
+      changed (recommended)
+   b. In the original first, then copied
+5. What do AFK's own files say in the copy, where old commits and pull
+   requests they mention no longer exist?
+   a. They are kept, with one line on top saying that earlier commits and
+      pull requests are not in this repository (recommended)
+   b. They keep only open tasks, decisions and open questions
+6. Which settings does the copy get, as GitHub copies none of them?
+   a. The session lists what the original has, such as workflow secrets,
+      hosting, branch rules and webhooks, sets what it can and gives the
+      owner steps for the rest (recommended)
+   b. The session only lists them
+7. What about downloads under Releases?
+   a. The newest version is released again from the copy (recommended)
+   b. None, until the next version
+   c. All of them are uploaded again
+8. How does the second session work?
+   a. The owner opens it with `/go-public check`. It reviews first, then
+      asks for the first report and lists every difference (recommended)
+   b. It reviews and reports, and the owner compares
+9. Something changes after both reviews passed. What then?
+   a. Only the new changes are reviewed, by one session (recommended)
+   b. Both reviews start over
+10. Does a run open a task?
+   a. Yes, `go-public-<yymmddhhmmss>`, whose block says what step it is on
+      and never what was found (recommended)
+   b. No, it writes nothing until it passes
+
+**Stopping point.** Round 3 of grilling is asked and waits on the owner.
 
 ### Fail The Check When A Task Block Disappears
 
