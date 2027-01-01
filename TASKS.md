@@ -109,8 +109,11 @@ for an opinion.
   this with the decision above: that research uses the request's words and
   the repository, and the attached file stays closed.
 
-**Stopping point.** Release 2.16.1 is written. Next: pass `check.sh`, then
-report ready to close.
+**Stopping point.** Release 2.16.1 is written and `check.sh` passes, with the
+private names check skipped because `AFK_PRIVATE_TERMS` is not set. Reported
+ready to close. At close, the reply gives the Project instructions whole.
+Unverified until a thread in an updated repository opens with an attachment:
+that the new wording holds.
 
 ### Fail The Check When A Task Block Disappears
 
