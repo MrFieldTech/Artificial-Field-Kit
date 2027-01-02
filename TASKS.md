@@ -287,7 +287,8 @@ paragraph and a slug form in `HOUSE.md`, the slug form in `session-open`, and
 **Left unproven.** No session has run the skill from start to finish. The
 owner's first real run is the proof agreed in round 4.
 
-**Stopping point.** Built and waiting on the full check.
+**Stopping point.** Built, and `bash check.sh` passes in full. Ready to
+close, waiting on the owner.
 
 ### Fail The Check When A Task Block Disappears
 
