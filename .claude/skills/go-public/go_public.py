@@ -350,7 +350,7 @@ def cmd_scan(args):
                     for match in RISKY.finditer(body.decode("utf-8", "replace")):
                         if live:
                             found.add("workflows", match.group(1), path, path, live)
-            if body.startswith(b"version https://git-lfs"):
+            if body.startswith(b"version ") and b"//git-lfs" in body[:40]:
                 found.add("unread", "large file stored elsewhere", shown, shown, today)
             if b"\0" in body[:8000] and not body.startswith((b"\xff\xfe", b"\xfe\xff")):
                 found.add("unread", "binary file", shown, shown, today)
