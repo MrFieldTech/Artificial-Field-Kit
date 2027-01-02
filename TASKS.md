@@ -408,6 +408,68 @@ documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
 
+### Keep Threads With Attachments On Session Open
+
+DROPPED | GRM / MRFIELDTECH | 270101 220645
+HOLDING | GRM / MRFIELDTECH | 261231 181423
+
+**Slug:** `coord-thread-fail`
+**Status:** DONE
+**Opened:** 2026-12-31
+**Grilled:** round 1 answered by GRM / MRFIELDTECH, 2027-01-01
+**Close asked:** by GRM / MRFIELDTECH, 270101 220430
+**Closed:** 2027-01-01
+
+**Why.** GRM / MRFIELDTECH, 2026-12-31: the coordinator's rules work well
+since 2.16.0, but a thread opened with `/session-open <slug>` and an attached
+file started on the request instead of `session-open`. The owner stopped it
+and told it to find the skill and follow it, and it did at once. They ask
+for an opinion.
+
+**Background.** Checked by the session, 2026-12-31:
+
+- The owner's screenshot, described in
+  `.claude/imported/session-import/image-261231181423.md`, shows the thread's
+  first reply: it would read the attached file, then recommend changes. Its
+  checklist named opening the session only together with reading the file,
+  and had no claim and no round of questions.
+- After the correction it stopped at step 4 on a slug question, with the
+  file already read, and went on researching the request while it waited.
+- This task's own thread opened with no attachment, and there the host ran
+  `/session-open` as a command and loaded the skill's text. The owner's
+  screenshot came in a second message, which listed it as an upload. The
+  difference fits an attachment stopping the command from running, but one
+  case of each does not prove it.
+- `coordinator.md` and the Project instructions both say to run
+  `/session-open` whole. Neither says that reading its `SKILL.md` is the
+  first action, or that attachments wait. `HOUSE.md` says to read the file
+  when the skill cannot run as a command, but gives no order either.
+- Unverified: that the failing thread received `/session-open` as plain
+  text, with the skill never loaded. That thread is in another project and
+  cannot be read from here.
+
+**Decisions.** GRM / MRFIELDTECH, 2027-01-01, round 1:
+
+- The fix goes in the Project instructions and the kit's own rules, with no
+  hook: reading the skill's file is the first action, and the request and its
+  attachments wait.
+- A thread opens an attached file only after claiming the task's branch, or
+  earlier only when no slug was given and the file is needed to choose the
+  task.
+- While a question holds up the claim, a thread may research the request but
+  reports nothing until the claim, so waiting time is used. The session reads
+  this with the decision above: that research uses the request's words and
+  the repository, and the attached file stays closed.
+
+- The update to the emilkowalski skills mirror, offered before the release,
+  is done in this task rather than in one of its own.
+
+**Outcome.** Release 2.17.0: The skill comes first in `HOUSE.md` holds the
+rule, `session-open`, `coordinator.md`, `references.md` and the Project
+instructions follow it, and the emilkowalski skills mirror is at `f5ea3bc`.
+`bash check.sh` passed, its private names check skipped because
+`AFK_PRIVATE_TERMS` was not set.
+
 ### Put The Coordinator On Rails
 
 DROPPED | GRM / MRFIELDTECH | 261230 211004

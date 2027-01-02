@@ -19,7 +19,9 @@ the rules this skill applies. Below, the owner, the authority file, the default
 branch and the integration branch are what Session Settings says they are.
 
 Every session works on the branch of one task, `task/<task-slug>`. Run these
-steps in order. Do not skip ahead to the work. The exceptions are
+steps in order. Do not skip ahead to the work, and leave any attached file
+unopened until step 5 claims the branch, by The skill comes first in
+`.claude/afk/HOUSE.md`. The exceptions are
 `/session-open temp`, which opens a temporary session by Temporary Session,
 `/session-open import`, which imports by Import, `/session-open
 backfill`, which writes a missing reference by Backfill, and `/session-open

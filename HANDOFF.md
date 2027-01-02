@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2027-01-01 | GRM / MRFIELDTECH | `coord-thread-fail`, DONE, merged into `preview`: release 2.17.0 has a session read its skill before the request and its attachments, and refreshes the emilkowalski skills mirror to `f5ea3bc` | `c7a48fb..9fdc498` |
 | 2026-12-30 | GRM / MRFIELDTECH | `coordinator-rails`, DONE, merged into `preview` and then `main` at MrFieldTech's request, with 2.14.0 to 2.15.0: release 2.16.0 has every task wait for an answered round and a request to close, which `afk.sh ready` checks before a merge, and makes the coordinator's rules an optional file with rewritten Project instructions | `8d019cc..15d3b8a` |
 | 2026-12-30 | GRM / MRFIELDTECH | `cloud-update-vff8913c`, DONE, merged into `preview`: release 2.15.0 refreshes the Cloudflare security audit skill to `ff8913c`, rebuilt upstream around a scripted unit review, and stops `afk.sh status` listing untouched files as added when `MANIFEST` is long | `344d4fa..917d13b` |
 | 2026-12-30 | GRM / MRFIELDTECH | `github-inquiry`, DONE, merged into `preview`: GitHub stopped starting this repository's checks, so its workflow is removed and a merge rests on the session's own passing `check.sh`, which now fails without `age` | `fcd45d9..fb4a92d` |
@@ -377,7 +378,20 @@ None.
   the owner. The rule could say: keep every changelog entry, newest on top,
   and take the higher version. Open a task for it?
 
+- **Should `session-open` have a task that edits instruction files read
+  `writing-for-agents.md` before its first edit?** Raised by GRM /
+  MRFIELDTECH, 2027-01-01, in `coord-thread-fail`. `HOUSE.md` names the
+  practice, and the session still read it only after writing the rules. A
+  line at step 6, where the work starts, would have caught it. This is a
+  change to a kit-owned file. Open a task for it?
+
 ## Flagged As Unverified
+
+**A thread opened with an attachment reads its skill first from 2.17.0.**
+Nothing enforces it, and that an attachment is what kept the skill from
+loading is inferred from one thread with a file and one without. Verified
+by: the next thread opened with an attachment in a repository and Project on
+2.17.0.
 
 **No session has used the security audit skill at `ff8913c`.** Upstream's
 own tests passed here, and the scripts that run programs, reach the network
