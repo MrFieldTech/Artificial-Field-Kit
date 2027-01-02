@@ -13,6 +13,7 @@ file at the same time.
 
 | Date | Developer | Tasks touched | Work commits |
 |---|---|---|---|
+| 2027-01-02 | GRM / MRFIELDTECH | `go-public-practice`, DONE, merged into `preview`: release 2.18.0 adds `/go-public`, a skill run only when asked, which reviews a private repository whole, twice, and publishes it in place or as a clean copy with no history | `d8b144f..7c74897` |
 | 2027-01-01 | GRM / MRFIELDTECH | `coord-thread-fail`, DONE, merged into `preview`: release 2.17.0 has a session read its skill before the request and its attachments, and refreshes the emilkowalski skills mirror to `f5ea3bc` | `c7a48fb..9fdc498` |
 | 2026-12-30 | GRM / MRFIELDTECH | `coordinator-rails`, DONE, merged into `preview` and then `main` at MrFieldTech's request, with 2.14.0 to 2.15.0: release 2.16.0 has every task wait for an answered round and a request to close, which `afk.sh ready` checks before a merge, and makes the coordinator's rules an optional file with rewritten Project instructions | `8d019cc..15d3b8a` |
 | 2026-12-30 | GRM / MRFIELDTECH | `cloud-update-vff8913c`, DONE, merged into `preview`: release 2.15.0 refreshes the Cloudflare security audit skill to `ff8913c`, rebuilt upstream around a scripted unit review, and stops `afk.sh status` listing untouched files as added when `MANIFEST` is long | `344d4fa..917d13b` |
@@ -64,6 +65,13 @@ file at the same time.
 None.
 
 ## Decisions Made
+
+- **Going public is a skill of its own, `/go-public`, run only when
+  asked.** GRM / MRFIELDTECH, 2027-01-01, in `go-public-practice`: work that
+  cannot be undone must never start on its own, and its exceptions to the
+  rules must reach nothing else. Anything that has to go means a clean copy
+  with no history, never a force push, and only the owner makes a repository
+  public. The full decisions are in that task's block.
 
 - **The coordinator is given little to do, and the firm stops are in the
   threads.** GRM / MRFIELDTECH, 2026-12-30, in `coordinator-rails`: nothing
@@ -175,7 +183,8 @@ None.
   record. It leaves no session log line, the pull request is the record, and
   `session-close` step 9 still promotes when asked during a close.
 - **Recurring kinds of work are plain files the protocol reaches, not
-  skills.** MrFieldTech, 2026-10-11, adopted six skills from a public
+  skills.** (Superseded 2027-01-01 for going public alone: `/go-public`,
+  above.) MrFieldTech, 2026-10-11, adopted six skills from a public
   collection and asked that none need a command to remember. Five are
   practices in `.claude/kit/practices/`, named in `HOUSE.md` and run by the
   session skills at fixed points, and the pull request body is written into
@@ -304,6 +313,11 @@ None.
 
 ## Open Questions
 
+- **Should `check.sh` run one section when given its number?** Raised by
+  GRM / MRFIELDTECH, 2027-01-02, in `go-public-practice`. A full run takes a
+  minute and a half, so the new section was first tried from a copy outside
+  the script, and a failure in section 1 showed only at the full run. Open a
+  task for it?
 - **Should `session-close` stop waiting for a check GitHub never starts?**
   Raised by GRM / MRFIELDTECH, 2026-12-30, in `github-inquiry`. Step 8
   waits for every check with no limit, so three closes here sat for over an
@@ -386,6 +400,15 @@ None.
   change to a kit-owned file. Open a task for it?
 
 ## Flagged As Unverified
+
+**No session has run `/go-public` from start to finish.** `check.sh` tests
+its script on a made-up repository. Creating the copy, swapping the names,
+moving a site's hosting and the second session's review are untried.
+Verified by: the owner's first real run.
+
+**How gitleaks is found in other environments.** One cloud session could not
+reach its releases page and installed 8.16.0 from Ubuntu's packages, which
+prints no version of its own. Verified by: a run in another environment.
 
 **A thread opened with an attachment reads its skill first from 2.17.0.**
 Nothing enforces it, and that an attachment is what kept the skill from

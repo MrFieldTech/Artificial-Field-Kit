@@ -181,6 +181,239 @@ documentation for where it reads instruction files and skills.
 
 ## Closed Tasks
 
+### Add A Self-Contained Practice For Making A Repository Public
+
+DROPPED | GRM / MRFIELDTECH | 270102 051043
+HOLDING | GRM / MRFIELDTECH | 261231 174528
+
+**Slug:** `go-public-practice`
+**Status:** DONE
+**Opened:** 2026-12-31
+**Grilled:** round 5 answered by GRM / MRFIELDTECH, 2027-01-02
+**Close asked:** by GRM / MRFIELDTECH, 270102 051013
+**Closed:** 2027-01-02
+
+**Why.** GRM / MRFIELDTECH, 2026-12-31, from a temporary session that asked
+what in AFK supports making a private repository public. AFK has pieces and
+no process. The owner wants one, as a skill or section of AFK that is self
+contained and used only when called upon, because some of its steps, such as
+a force push, break rules that hold everywhere else. It is to be grilled
+over many rounds, both ways, until it is bulletproof, before anything is
+built.
+
+**What the temporary session found.**
+
+- What helps today: the mirrored `security-audit` skill, installed
+  everywhere; `implementing-secret-scanning-with-gitleaks`, by name only and
+  unreviewed; the credential rules, which commit nothing to a public
+  repository; and a prompt for secret scanning with push protection, given
+  only once a repository is already public.
+- What is missing: a review before going public of the whole history, pull
+  request text, names, email addresses and license; a review of AFK's own
+  files, `TASKS.md`, `HANDOFF.md`, `.claude/references/` and
+  `.claude/imported/`, which become public too; a way out of `kit standard`
+  for a repository holding encrypted credentials, whose old versions stay
+  in the history; and any allowed way to rewrite history, since `HOUSE.md`
+  forbids every force push.
+- This repository's own `go-public` task, in September, did a review of
+  commits, file versions and pull request text by hand. It is the only
+  precedent.
+- Only `check.sh` here checks for private names, and it is not installed.
+
+**Decisions.**
+
+- GRM / MRFIELDTECH, 2026-12-31: build it, on this task, now.
+- GRM / MRFIELDTECH, 2026-12-31: it is self contained and runs only when
+  called upon, so its exceptions to the rules reach nothing else.
+- GRM / MRFIELDTECH, 2026-12-31, round 1, each as recommended except where
+  said:
+  - Private work is left alone. The skill never speaks up, warns or checks
+    while a repository is being built in private; it acts only when run.
+  - A history the review finds nothing private in is published as it is. One
+    that holds something private is not rewritten: a clean copy is published
+    as a new repository and the original stays private. No force push.
+  - The owner makes the repository public by hand, once told it is ready.
+  - Any credential stops it. Everything else is shown as categories with
+    counts, ruled on by category, and opened up only when the owner asks, so
+    a review never asks one question per name. A public business's own
+    address or site is not a finding.
+  - A credential found in plaintext in any version is replaced at its
+    service first, even one that looks dead or was deleted.
+  - AFK stays in a repository that goes public. `TASKS.md`, `HANDOFF.md` and
+    the session references are reviewed and kept. The only thing removed is
+    a copy under `.claude/imported/` that came from another, private
+    repository.
+  - Credentials are searched for by an established scanner over the whole
+    history and by the session's reading. It stops when no scanner runs.
+  - Private names come from the owner at each run and are never saved in the
+    repository.
+  - A second, fresh session repeats the review without the first one's
+    findings, and both must agree.
+- GRM / MRFIELDTECH, 2027-01-01, round 2:
+  - The form is a skill of its own, `/go-public`. This supersedes, for this
+    one case, the 2026-10-11 decision that recurring work is plain files and
+    not skills: that one wanted nothing to remember and no name to clash,
+    and this work must never start on its own. The close adds it to
+    `HANDOFF.md`.
+  - Anything that has to be removed means a clean copy, never only a change
+    to today's files. So a repository is published in place only when
+    nothing at all had to go.
+  - `.claude/imported/` is dropped from a public release, whole. Nothing is
+    lost, because the private original keeps it, which is what the
+    2026-10-17 decision to keep copies wanted. Under the rule above, a
+    repository holding that folder always gets a clean copy.
+  - A clean copy holds today's files as one first commit. The original is
+    renamed with `.OLD` at the end and stays private, and the copy takes its
+    name. Old commits, pull requests, issues and releases stay behind.
+  - Actions logs and stored build files are deleted before a repository is
+    published in place, once the owner approves the count: no scan of the
+    repository reads them, everyone could, and they can be built again.
+  - Names, email addresses and session links on commits and pull requests
+    are one category, "who made it", accepted unless the owner objects.
+  - Encrypted credentials: every value replaced and the files removed. The
+    owner asked whether it matters when they are encrypted. Reopened in
+    round 3, question 1, because a clean copy never publishes them.
+  - Findings are only in the session's reply. The repository records the
+    date, the commit reviewed and that it passed.
+  - The review covers license, README, a way to report security problems and
+    whether a stranger's pull request could reach a workflow's secrets. Only
+    the last stops it.
+  - Once public, the session checks the page as a visitor, has secret
+    scanning with push protection turned on, and corrects AFK's settings.
+
+- GRM / MRFIELDTECH, 2027-01-01, round 3:
+  - Any credential in the history, plain or encrypted, means a clean copy.
+    Plain ones are replaced at their service too. Encrypted ones need not
+    be, because the public never gets them, which replaces round 2's answer.
+  - The name swap stays, with the original at `<name>.OLD`, archived so it
+    is read only. Nothing goes public until the owner confirms that every
+    old local copy, project and session is deleted or pointed elsewhere. The
+    owner works only in the browser, so for them it is projects and
+    sessions; the skill still asks about local copies for everyone else.
+  - The copy waits until no other task branch or pull request is open.
+  - What a review says to change is changed only in the copy, while it is
+    private.
+  - The session lists the original's settings, sets what it can on the copy
+    and gives the owner steps for the rest.
+  - The second session is opened with `/go-public review`, the owner's
+    wording. It reviews first, then asks for the first report and lists
+    every difference.
+  - A change after both reviews passed is reviewed on its own by one
+    session.
+  - A run opens a task, `go-public-<yymmddhhmmss>`, whose block says what
+    step it is on and never what was found. Its entry in `TASKS.md` is the
+    one change made in the original.
+
+- GRM / MRFIELDTECH, 2027-01-01, round 4:
+  - AFK's notes are kept in the copy, with one line on top. A number that
+    belongs to the original gets a `p` for private, such as `27p`, so the
+    copy's own numbers start at 1 and match its pull requests.
+  - The newest version is built and released again on the copy.
+  - The run below is right, except where changes are made, which their note
+    in the same message reopened: round 5, question 1.
+  - The categories are right as listed in the run.
+  - The security audit skill is offered at each run, never run unasked.
+  - A tested script searches, counts, makes the copy and proves it holds no
+    old commit. The session judges.
+  - Proven on a made-up repository with planted secrets and names, all of
+    which it has to find, and then by the owner on one real repository.
+  - The second session starts on several words, because nobody should have
+    to remember one: `review`, `check`, `double-check`, `verify` or the like
+    after `/go-public`. `/go-public` alone, in a repository whose run is
+    waiting for its second review, offers that review.
+
+- GRM / MRFIELDTECH, 2027-01-02, round 5, which ends the grilling:
+  - Changes are made in the original, on the run's task branch, and merged
+    before the copy is taken. This replaces round 3's answer.
+  - Pull request and issue numbers gain the `p` in every file. Commit codes
+    stay as they are, covered by the note.
+  - The owner's yes to making the copy also closes the run's task in the
+    original and merges it into the default branch. The copy opens its own
+    task for the rest.
+  - Build it.
+
+**Facts looked up, 2026-12-31,** from GitHub's documentation on repository
+visibility and on removing sensitive data:
+
+- Going public shows everyone the Actions history and logs, erases stars and
+  watchers, turns off push rulesets, and lets anyone fork.
+- After a history rewrite and a force push, the old commits stay reachable
+  through pull requests, cached pages and forks. `refs/pull/` cannot be
+  pushed to. Only GitHub Support can clear it, and it helps only where
+  replacing the credential does not remove the risk.
+- GitHub's first step for an exposed credential is to replace it. After
+  that, a rewrite is generally not needed.
+- `check.sh` is public already and holds no private name. The list of names
+  is what is private: it comes from `AFK_PRIVATE_TERMS`, which was not set
+  in this session. The check can be shipped; the list cannot.
+
+- A cloud session could not download Gitleaks from its own releases page,
+  which the network refused, and could install an older version, 8.16.0,
+  from Ubuntu's packages. The skill has to try more than one source and say
+  which version ran.
+- A credential scanner reports no names, email addresses, IP addresses or
+  old repository names. Those are found only by separate searches.
+- Session references are where private details gather: a repository's
+  earlier names, addresses looked up, and links to sessions. Commit messages
+  carry a session link each, and pull request text names who asked.
+- Text removed from today's files stays in every earlier commit.
+
+- GitHub sends the old address on to a renamed repository until a new one
+  takes the old name. Then the old address is the new repository, and GitHub
+  advises against reusing a name. So after a swap, a local copy or a session
+  made from the original still points at the old address, and one push from
+  it would put old commits in the public repository.
+
+**The run, as understood so far,** agreed in round 4:
+
+1. The owner types `/go-public`. The session opens its task and asks for
+   the private names to search for.
+2. It reviews today's files, the whole history, pull requests, issues,
+   releases, and Actions logs, and reports categories with counts.
+   The categories: credentials; people, by name, email address or phone
+   number; clients and other projects, earlier names included; places, such
+   as street and IP addresses, servers and private links; who made it;
+   business details, such as prices, contracts and plans; and other
+   people's work whose license does not allow publishing.
+3. The owner rules on each category and replaces any plain credential.
+4. With nothing to remove, the repository is published in place, its logs
+   and build files deleted first. Otherwise the session makes a private
+   clean copy under a temporary name, `<name>-public`, and makes the
+   changes there.
+5. `/go-public review`, in a fresh session, reviews what will be published.
+6. Once both agree, the owner renames the original to `<name>.OLD`, renames
+   the copy to `<name>`, and archives the original. Swapping last means a
+   failed review leaves the original as it was.
+7. The session sets up the copy's settings and newest release.
+8. The owner confirms old projects, sessions and local copies are gone,
+   then makes it public.
+9. The session checks it as a visitor and turns on secret scanning.
+
+If something private turns up after that, the owner makes the repository
+private again at once and replaces any credential, and the run starts over.
+
+**Built, 2027-01-02, as release 2.18.0.** `.claude/skills/go-public/`, a
+paragraph and a slug form in `HOUSE.md`, the slug form in `session-open`, and
+`check.sh` section 8. Settled while building:
+
+- The note about old numbers sits under `## Open Tasks` and `## Session Log`
+  rather than above them, because every kit update rewrites the text above
+  those headings from the template and would have erased it.
+- An update is fetched by the release a repository already has, which does
+  not know of a new skill directory, so the installer now fetches it itself.
+- Hosting: Cloudflare Pages' documentation, read 2027-01-02, gives deleting a
+  project and making it again as the way to point it at another repository,
+  so the site is down in between. Its connection is by the repository's id,
+  which a rename does not change. The skill has the session read the host's
+  own documentation before giving steps, and lets the owner pick the time.
+- The run closes its task before the second review in both cases, in place
+  too, so the two cases differ in as little as possible.
+
+**Left unproven.** No session has run the skill from start to finish. The
+owner's first real run is the proof agreed in round 4.
+
+**Closed, 2027-01-02,** with `bash check.sh` passing in full.
+
 ### Keep Threads With Attachments On Session Open
 
 DROPPED | GRM / MRFIELDTECH | 270101 220645

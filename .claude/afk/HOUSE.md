@@ -147,6 +147,15 @@ later than the last time the task was taken. Write each line when it
 happens, never ahead of it and never to get past the check. The owner reads
 them as the record of what they said.
 
+`/go-public` takes a private repository public, by
+`.claude/skills/go-public/SKILL.md`. Like the two session skills it runs only
+when the owner asks, and in a tool or host that cannot run it as a command it
+is read and followed the same way, as it is when a request opened with
+`/session-open` asks for a repository to be made public. It opens a session
+of its own. Its section What it may do that no other session may
+lists its exceptions to these rules, which hold only while it runs. No
+session raises going public on its own.
+
 `/session-open temp` opens a temporary session instead, for questions about
 the repository. It reads the state and answers, and it writes, commits and
 pushes nothing and takes no branch, except that it merges the integration
@@ -520,7 +529,8 @@ never in a kit-owned file.
   setting says, because they open a temporary session, an import, a
   backfill and a coordinator's ledger, and only those take slugs of the
   form `import-<yymmddhhmmss>`, `backfill-<yymmddhhmmss>` and
-  `coord-<yymmddhhmmss>`.
+  `coord-<yymmddhhmmss>`. Only `/go-public` takes one of the form
+  `go-public-<yymmddhhmmss>`.
 - **Regenerate.** Commands that rewrite the generated files, run in the order
   given, or `none`.
 - **Generated files.** The paths those commands write, or `none`.

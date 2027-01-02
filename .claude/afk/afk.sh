@@ -18,7 +18,7 @@
 #       Pass only when the task's block in TASKS.md records the owner's
 #       answered round and their request to close. Changes nothing.
 #
-# Kit-owned files are everything under .claude/afk/ and the two skill
+# Kit-owned files are everything under .claude/afk/ and the three skill
 # directories, and the outside skills and agents the kit mirrors under
 # vendor/ that a repository installs: every one vendor/SOURCES marks
 # everywhere, and the ones its CLAUDE.md names under Security skills. Each
@@ -46,7 +46,7 @@
 
 set -euo pipefail
 
-AFK_DIRS=(".claude/afk" ".claude/skills/session-open" ".claude/skills/session-close")
+AFK_DIRS=(".claude/afk" ".claude/skills/session-open" ".claude/skills/session-close" ".claude/skills/go-public")
 MANIFEST=".claude/afk/MANIFEST"
 # Installed only where the Coordinator setting is yes.
 COORDINATOR_FILES=(".claude/afk/coordinator.md" ".claude/afk/templates/project-instructions.txt")
@@ -163,7 +163,18 @@ fetch_source() {
   GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 --filter=blob:none --sparse \
     -- "$source" "$into" >/dev/null 2>&1 || return 1
   git -C "$into" sparse-checkout set --no-cone /VERSION /.claude/afk/ /.claude/kit/ \
-    /.claude/skills/session-open/ /.claude/skills/session-close/ /vendor/SOURCES >/dev/null 2>&1
+    /.claude/skills/session-open/ /.claude/skills/session-close/ /.claude/skills/go-public/ \
+    /vendor/SOURCES >/dev/null 2>&1
+}
+
+# An update is fetched by the release the repository has, whose sparse clone
+# leaves out a directory the kit has gained since. Check out every one this
+# release installs.
+sparse_own() {
+  local src="$1"
+  [ "$(git -C "$src" config --bool core.sparseCheckout 2>/dev/null)" = true ] || return 0
+  GIT_TERMINAL_PROMPT=0 git -C "$src" sparse-checkout add "${AFK_DIRS[@]/#//}" >/dev/null 2>&1 \
+    || die "could not fetch the whole kit"
 }
 
 # Check out, in a sparse clone of the kit, the mirrors a plan installs.
@@ -656,6 +667,15 @@ cmd_install() {
   target="$(cd "$target" && pwd)"
   git -C "$target" rev-parse --git-dir >/dev/null 2>&1 || die "$target is not a git repository"
   [ "$src" != "$target" ] || die "this is the kit's own repository, which runs on its source files"
+  sparse_own "$src"
+
+  # go-public came in 2.18.0. One that no manifest lists is the repository's
+  # own skill, and may be the only copy of it.
+  local public=".claude/skills/go-public"
+  if [ -e "$target/$public" ] \
+    && { [ ! -f "$target/$MANIFEST" ] || ! grep -qF "  $public/" "$target/$MANIFEST"; }; then
+    die "$public holds a skill of the repository's own, where the kit installs one. Rename or remove it first; nothing was changed"
+  fi
 
   # A release before 2.0.0 is moved when the target has its manifest and
   # none of its own.

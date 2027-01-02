@@ -9,6 +9,27 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.18.0
+
+The new skill `/go-public` takes a private repository public.
+
+- It runs only when the owner asks. Its exceptions to the house rules are
+  listed in the skill and hold only while it runs. None is a force push.
+- The review covers every version of every file, including merges and pull
+  requests that never merged, commit and tag messages, and the text of pull
+  requests, issues and releases. Gitleaks looks for credentials, and the
+  review stops when it cannot run. Findings are reported as categories with
+  counts, in the reply alone.
+- Anything that has to go means a clean copy: one commit, no history, made
+  and proven by `go_public.py`. The original keeps its history, private and
+  archived, as `<name>.OLD`. Its pull request and issue numbers gain a `p`
+  in the copy, whose own start at 1.
+- A second session repeats the review before anything is published, started
+  by `/go-public review`, `check`, `verify` or the like.
+- An update now installs a skill directory the kit has gained since the
+  release a repository is on. A repository with a `go-public` skill of its
+  own is told to rename it, and nothing is changed.
+
 ## 2.17.0
 
 A thread opened with an attached file no longer starts on the file instead of

@@ -4,7 +4,7 @@
 
 The session protocol and house rules shared by MrFieldTech's repositories, installed
 into each one as a pinned copy. This repository is the source. The files under
-`.claude/afk/` and the two skills in `.claude/skills/` are edited here and
+`.claude/afk/` and the three skills in `.claude/skills/` are edited here and
 nowhere else, and this repository's own sessions run on them directly.
 `README.md` says what the kit is and how it is installed.
 
