@@ -67,6 +67,7 @@ HOLDING | GRM / MRFIELDTECH | 261231 174528
 **Status:** ACTIVE
 **Opened:** 2026-12-31
 **Grilled:** round 5 answered by GRM / MRFIELDTECH, 2027-01-02
+**Close asked:** by GRM / MRFIELDTECH, 270102 051013
 
 **Why.** GRM / MRFIELDTECH, 2026-12-31, from a temporary session that asked
 what in AFK supports making a private repository public. AFK has pieces and
