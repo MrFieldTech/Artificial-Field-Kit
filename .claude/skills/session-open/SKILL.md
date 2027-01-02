@@ -211,7 +211,8 @@ A task slug is lowercase letters, digits and hyphens, no longer than the Task
 slug limit, unique among tasks, none of the Reserved slugs, never `temp`,
 `import`, `backfill` or `coord`, and of the form `import-<yymmddhhmmss>`,
 `backfill-<yymmddhhmmss>` or `coord-<yymmddhhmmss>` only when Import,
-Backfill or Coordinator Ledger opens it.
+Backfill or Coordinator Ledger opens it, and `go-public-<yymmddhhmmss>` only
+when `/go-public` does.
 
 A task branch the owner did not name or choose is never taken. A parked branch
 and one another session is working look the same, and two sessions on one task

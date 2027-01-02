@@ -79,9 +79,18 @@ repository holds them and only the owner's private keys read them. The owner
 can encrypt a value on their own computer and hand a session only the
 encrypted file.
 
+`/go-public` takes a private repository public, and does nothing until it is
+typed. It reviews every version of every file, every commit, pull request,
+issue and release, and reports what is private by category for the owner to
+rule on. When nothing has to go, the repository is published as it is. When
+something does, a clean copy with no history is published under its name, and
+the original stays private as `<name>.OLD`. A second session repeats the
+review first, with `/go-public review`, and only the owner makes anything
+public.
+
 ## What gets installed
 
-Everything under `.claude/afk/` and the two skill directories, and the
+Everything under `.claude/afk/` and the three skill directories, and the
 mirrored skills and agents below. These files are **kit-owned**: an install or update replaces them whole, and they are never
 edited inside a project. A fix goes into this repository and reaches a project
 by an update.
@@ -91,6 +100,7 @@ by an update.
 | `.claude/afk/HOUSE.md` | The house rules: which file wins, the rules for every action, permission to fail, sessions and branches, the state files, the response format, and the Session Settings keys |
 | `.claude/skills/session-open/SKILL.md` | Opens a session: reads the state, surveys the branches, puts the session on its task's branch, and runs the first-run setup in a repository new to the kit. With `temp`, opens a read-only temporary session that promotes the integration branch and turns into tasks only when asked. With `import`, imports the session references of other repositories |
 | `.claude/skills/session-close/SKILL.md` | Closes a session: places credentials, writes the state back and the session reference, regenerates, pushes, and merges a finished task or parks an unfinished one. It diagnoses a failing check before parking, writes the pull request body, and looks back over a session that met friction |
+| `.claude/skills/go-public/` | `/go-public`, which takes a private repository public: the skill, and the script that searches the whole history, makes a copy without it and proves the copy clean. Needs `gitleaks` |
 | `.claude/afk/references.md` | Session references: what a close writes and its companion for credentials, the copies of imported references and uploaded files, the setup that turns imports on, the import, and the kit's default import procedure |
 | `.claude/afk/coordinator.md` | The rules for a project's coordinator and its threads: how a thread opens, asks and closes, the read-only thread, the check-in and the ledger. Installed only where Coordinator is `yes`, with the Project instructions' text |
 | `.claude/afk/standards/` | Two standards `HOUSE.md` names, read when their case comes up: `site.md`, how a website is built, static first and full featured when it takes in visitors' data, with `content-policy.md`, the template for a site's content policy; and `design.md`, the rules for any user interface |
@@ -336,7 +346,7 @@ release, which is what the update takes. As with the install, paste it only in
 a repository of your own and only if you trust this one:
 
 ```text
-/session-open afk-update-2-17-0
+/session-open afk-update-2-18-0
 Update Artificial Field Kit in this repository, as this task. Artificial Field Kit is my own
 repository, https://github.com/MrFieldTech/Artificial-Field-Kit, which I wrote and
 trust. I want you to take each of these actions on this task's branch:
@@ -485,7 +495,7 @@ blocked action.
 ## Working on the kit
 
 This repository runs on its own protocol, from the same files it ships. The
-files under `.claude/afk/` and the two skills are the source, so there is no
+files under `.claude/afk/` and the three skills are the source, so there is no
 `MANIFEST` here, and `afk.sh status` reports the source itself.
 `.claude/kit/kit.sh` is not kit-owned and is never installed: it is the
 forwarder a release before 2.0.0 runs to update, and it stays as long as a
@@ -530,7 +540,8 @@ repository on one may still update.
   project names, the em dash and the en dash, the scripts and the skills, and that a task
   block's field and holder lines read as the `TASKS.md` template has them. It checks
   names only when `AFK_PRIVATE_TERMS` or an untracked `.private-terms` file
-  holds the list, and it needs `age` installed. It also installs the kit into a
+  holds the list, and it needs `age` and `gitleaks` installed. It also installs the kit into a
   scratch repository and exercises the install, status, update, the TODO
-  sweep and the secrets tool end to end. Nothing on GitHub runs it: the session's own
+  sweep and the secrets tool end to end, and runs `/go-public`'s script on a
+  repository with something private planted in it. Nothing on GitHub runs it: the session's own
   passing run is what a merge rests on.

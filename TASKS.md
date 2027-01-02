@@ -66,7 +66,7 @@ HOLDING | GRM / MRFIELDTECH | 261231 174528
 **Slug:** `go-public-practice`
 **Status:** ACTIVE
 **Opened:** 2026-12-31
-**Grilled:** round 4 answered by GRM / MRFIELDTECH, 2027-01-01
+**Grilled:** round 5 answered by GRM / MRFIELDTECH, 2027-01-02
 
 **Why.** GRM / MRFIELDTECH, 2026-12-31, from a temporary session that asked
 what in AFK supports making a private repository public. AFK has pieces and
@@ -197,6 +197,16 @@ built.
     after `/go-public`. `/go-public` alone, in a repository whose run is
     waiting for its second review, offers that review.
 
+- GRM / MRFIELDTECH, 2027-01-02, round 5, which ends the grilling:
+  - Changes are made in the original, on the run's task branch, and merged
+    before the copy is taken. This replaces round 3's answer.
+  - Pull request and issue numbers gain the `p` in every file. Commit codes
+    stay as they are, covered by the note.
+  - The owner's yes to making the copy also closes the run's task in the
+    original and merges it into the default branch. The copy opens its own
+    task for the rest.
+  - Build it.
+
 **Facts looked up, 2026-12-31,** from GitHub's documentation on repository
 visibility and on removing sensitive data:
 
@@ -257,34 +267,27 @@ visibility and on removing sensitive data:
 If something private turns up after that, the owner makes the repository
 private again at once and replaces any credential, and the run starts over.
 
-**To check while building.** Whether a host that builds from the original,
-such as a static site's, follows the renamed original rather than the copy,
-and how each is pointed at the copy without the live site going down.
+**Built, 2027-01-02, as release 2.18.0.** `.claude/skills/go-public/`, a
+paragraph and a slug form in `HOUSE.md`, the slug form in `session-open`, and
+`check.sh` section 8. Settled while building:
 
-**Round 5, open questions.**
+- The note about old numbers sits under `## Open Tasks` and `## Session Log`
+  rather than above them, because every kit update rewrites the text above
+  those headings from the template and would have erased it.
+- An update is fetched by the release a repository already has, which does
+  not know of a new skill directory, so the installer now fetches it itself.
+- Hosting: Cloudflare Pages' documentation, read 2027-01-02, gives deleting a
+  project and making it again as the way to point it at another repository,
+  so the site is down in between. Its connection is by the repository's id,
+  which a rename does not change. The skill has the session read the host's
+  own documentation before giving steps, and lets the owner pick the time.
+- The run closes its task before the second review in both cases, in place
+  too, so the two cases differ in as little as possible.
 
-1. Round 3 said changes are made only in the copy. In round 4 the owner
-   said they should happen before the copy. Which stands?
-   a. Before: they are made in the original on the run's task branch and
-      merged, and the copy is taken from the result. What was removed is
-      still in the original's history (recommended)
-   b. Only in the copy, while it is private
-2. Which numbers get the `p`?
-   a. Pull request and issue numbers, in every file of the repository.
-      Commit codes stay as they are, covered by the line on top
-      (recommended)
-   b. The same, and commit codes too
-   c. Only in AFK's own files
-3. How does the run's task cross from the original to the copy?
-   a. The owner's yes to making the copy also closes the task in the
-      original and merges it into the default branch. The copy opens its own
-      task for the rest (recommended)
-   b. The owner asks for each of these on its own
-4. Is the understanding shared, so that building starts?
-   a. Yes, with the answers above (recommended)
-   b. Not yet, the owner names what is still unclear
+**Left unproven.** No session has run the skill from start to finish. The
+owner's first real run is the proof agreed in round 4.
 
-**Stopping point.** Round 5 of grilling is asked and waits on the owner.
+**Stopping point.** Built and waiting on the full check.
 
 ### Fail The Check When A Task Block Disappears
 

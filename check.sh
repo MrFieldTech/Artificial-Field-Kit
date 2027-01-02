@@ -24,7 +24,10 @@
 #    age is not installed. The Node decrypter is tested when
 #    node is installed, fully when CHECK_NODE_MODULES names a node_modules
 #    directory holding the age-encryption package.
-# 8. This repository's own TODO.md is current.
+# 8. The script behind /go-public finds everything planted in a made-up
+#    repository, and its copy carries no history. Fails when gitleaks is
+#    not installed.
+# 9. This repository's own TODO.md is current.
 #
 # Exits non-zero on the first section that fails, after printing why.
 
@@ -32,7 +35,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 AFK_ROOT="$(pwd)"
 
-AFK_OWNED=(.claude/afk .claude/skills/session-open .claude/skills/session-close)
+AFK_OWNED=(.claude/afk .claude/skills/session-open .claude/skills/session-close .claude/skills/go-public)
 
 fail() {
   printf 'check: %s\n' "$*" >&2
@@ -106,13 +109,13 @@ echo "check: no em dash or en dash"
 # turns LF into CRLF unless .gitattributes says otherwise, and bash cannot
 # run afk.sh with CRLF endings.
 bash -n .claude/afk/afk.sh
-for script in todo_sweep.py secrets.py; do
-  python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' ".claude/afk/$script"
+for script in .claude/afk/todo_sweep.py .claude/afk/secrets.py .claude/skills/go-public/go_public.py; do
+  python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' "$script"
 done
 if command -v node >/dev/null 2>&1; then
   node --check .claude/afk/secrets-decrypt.mjs
 fi
-for skill in session-open session-close; do
+for skill in session-open session-close go-public; do
   file=".claude/skills/$skill/SKILL.md"
   [ "$(sed -n 1p "$file")" = "---" ] || fail "$file does not open with frontmatter"
   grep -qx "name: $skill" "$file" || fail "$file does not name itself $skill"
@@ -282,6 +285,26 @@ status="$(cd "$repo" && bash .claude/afk/afk.sh status)"
 status="$(cd "$repo" && bash .claude/afk/afk.sh status)"
 [ "$status" = "$version, current" ] || fail "status after update reads '$status'"
 echo "check: install, status, and update work"
+
+# An update is fetched by the release a repository has, whose sparse clone
+# knows nothing of a skill the kit gained since, and the skill must still
+# arrive. One of the repository's own by that name stops the install.
+narrow="$scratch/narrow"
+git clone --quiet --sparse "file://$scratch/kit" "$narrow"
+git -C "$narrow" sparse-checkout set --no-cone /VERSION /.claude/afk/ /.claude/kit/ \
+  /.claude/skills/session-open/ /.claude/skills/session-close/ /vendor/SOURCES
+[ ! -e "$narrow/.claude/skills/go-public" ] || fail "the narrow clone is not narrow, so it tests nothing"
+taken="$scratch/taken"
+git init --quiet "$taken"
+mkdir -p "$taken/.claude/skills/go-public" && printf 'ours\n' > "$taken/.claude/skills/go-public/SKILL.md"
+AFK_SOURCE="$scratch/kit" bash "$narrow/.claude/afk/afk.sh" install "$taken" >/dev/null 2>&1 \
+  && fail "install replaced a go-public skill of the repository's own"
+[ "$(cat "$taken/.claude/skills/go-public/SKILL.md")" = ours ] && [ ! -e "$taken/.claude/afk" ] \
+  || fail "an install stopped by the repository's own go-public skill changed something"
+rm -r "$taken/.claude"
+AFK_SOURCE="$scratch/kit" bash "$narrow/.claude/afk/afk.sh" install "$taken" >/dev/null
+[ -f "$taken/.claude/skills/go-public/go_public.py" ] || fail "an update fetched by an older release left out go-public"
+echo "check: a skill the kit gained reaches a repository on an older release"
 
 # The kit's pointer at the top of AGENTS.md, for tools other than Claude
 # Code: written when missing, added above a repository's own text, rewritten
@@ -884,7 +907,126 @@ else
   fail "age is not installed, so the secrets tool cannot be tested. Install it, such as with: sudo apt-get install -y age"
 fi
 
-# 8. This repository keeps its own TODO.md by the sweep it ships. This file is
+# 8. The script behind /go-public, on a made-up repository with something
+# private planted in every place one can hide. Each must be found, the copy
+# must hold none of the history, and a copy that does must be refused.
+# Credentials are made here, at random, so this public file holds none.
+command -v gitleaks >/dev/null 2>&1 \
+  || fail "gitleaks is not installed, so /go-public cannot be tested. Install it, such as with: sudo apt-get install -y gitleaks"
+gp="$AFK_ROOT/.claude/skills/go-public/go_public.py"
+pub="$scratch/pub"
+mkdir -p "$pub/text"
+fake() { printf 'ghp_%s' "$(python3 -c 'import secrets, string; print("".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(36)))')"; }
+src="$pub/src"
+git init --quiet -b main "$src"
+g() { git -C "$src" -c user.name="Pat Planted" -c user.email=pat@planted-mail.net "$@"; }
+save() { g add -A -f && g commit --quiet -m "$1"; }
+mkdir -p "$src/docs" "$src/.github/workflows"
+cat > "$src/TASKS.md" <<'PUB'
+# Tasks
+
+## Open Tasks
+
+### One
+
+Done in pull request 27, after #3 and issues 4 and 5. Not #999.
+
+## Closed Tasks
+PUB
+cat > "$src/HANDOFF.md" <<'PUB'
+# Session Handoff
+
+## Session Log
+
+See https://github.com/someone/plain-app/pull/12.
+PUB
+printf '.a { color: #123; }\n/* see PR #7 */\n' > "$src/style.css"
+printf 'the #123 entry\n' > "$src/notes.md"
+printf '#!/bin/sh\n' > "$src/run.sh" && chmod +x "$src/run.sh"
+printf 'on:\n  pull_request_target:\n' > "$src/.github/workflows/ci.yml"
+printf 'Call 555-201-4477 or write kim@private-client.org\n8.8.4.4 and 192.0.2.7\n' > "$src/docs/contact.md"
+printf '\000\001' > "$src/logo.bin"
+save "first"
+fake > "$src/gone.txt" && save "a deleted credential"
+rm "$src/gone.txt" && save "remove it"
+printf 'key = "%s" # gitleaks:allow\n' "$(fake)" > "$src/hushed.py" && save "a hushed one"
+rm "$src/hushed.py" && save "remove that"
+printf 'copied\n' > "$src/Zephyr-Ledger.md" && save "a private name in a file name"
+rm "$src/Zephyr-Ledger.md" && g commit --quiet -a -m "for client zephyr ledger, $(fake)"
+mkdir -p "$src/.claude/imported/other" && printf 'a copy\n' > "$src/.claude/imported/other/a.md"
+printf 'x\n' > "$src/prod.secrets.md" && save "what never goes"
+unclean="$(g rev-parse HEAD)"
+rm -r "$src/.claude/imported" "$src/prod.secrets.md" && save "take it out"
+# A merge that adds what neither side had, which git log -p leaves out.
+g checkout --quiet -b side && printf 's\n' > "$src/side.md" && save "side"
+g checkout --quiet main && printf 'm\n' > "$src/main.md" && save "main"
+g merge --quiet --no-commit --no-ff side >/dev/null 2>&1
+fake > "$src/evil.txt" && save "merge" && rm "$src/evil.txt" && save "after"
+# A closed pull request that never merged, reachable by its ref alone.
+g checkout --quiet -b closed && fake > "$src/pr.txt" && save "closed" \
+  && g update-ref refs/pull/9/head HEAD && g checkout --quiet main && g branch --quiet -D closed
+g tag -a v1 -m "tagged $(fake)"
+printf 'Zephyr_Ledger asked. %s\nsee someone/hidden-thing\n' "$(fake)" > "$pub/text/pull-9.md"
+printf 'projects: Zephyr Ledger\nPat Planted\n' > "$pub/names"
+git clone --quiet --mirror "file://$src" "$pub/src.git"
+scan() { python3 "$gp" scan "$pub/src.git" --names "$pub/names" --text "$pub/text" --owner someone --name plain-app "$@"; }
+found="$(scan --details credentials)" || fail "the go-public scan did not run"
+for spot in gone.txt hushed.py evil.txt pr.txt prod.secrets.md "commit message" "tag message" "text pull-9.md"; do
+  grep -qF "$spot" <<< "$found" || fail "the go-public scan missed the credential in: $spot"
+done
+grep -q 'ghp_' <<< "$found" && fail "the go-public scan printed a credential"
+while IFS='|' read -r category want; do
+  grep -qF "$want" <<< "$(scan --details "$category")" || fail "the go-public scan missed $want under $category"
+done <<'PUB'
+people|555-201-4477
+people|kim@private-client.org
+people|pat planted
+projects|in a file name: zephyr-ledger
+projects|name the owner gave: zephyr ledger
+projects|name the owner gave: zephyr_ledger
+projects|someone/hidden-thing
+places|8.8.4.4
+author|pat@planted-mail.net
+afk|.claude/imported/other/a.md
+workflows|pull_request_target
+unread|logo.bin
+PUB
+grep -qF 192.0.2.7 <<< "$(scan --details places)" && fail "the go-public scan reported an address kept for examples"
+grep -q '^Credentials \[credentials\]: none$' <<< "$(python3 "$gp" scan "$pub/src.git" --names "$pub/names" --since "$(g rev-parse HEAD)" 2>&1)" \
+  && fail "the go-public scan with --since left out a pull request the commit does not reach"
+mkdir -p "$pub/bin"
+for tool in git python3; do ln -s "$(command -v "$tool")" "$pub/bin/$tool"; done
+status=0
+PATH="$pub/bin" python3 "$gp" scan "$pub/src.git" --names "$pub/names" >/dev/null 2>&1 || status=$?
+[ "$status" = 2 ] || fail "the go-public scan ran on without gitleaks"
+cp "$pub/names" "$src/names"
+python3 "$gp" scan "$pub/src.git" --names "$src/names" >/dev/null 2>&1 && fail "the go-public scan took a names file kept in a repository"
+rm "$src/names"
+
+reviewed="$(g rev-parse HEAD)"
+publish() {
+  python3 "$gp" copy "$pub/src.git" --commit "$1" --into "$2" --branch main \
+    --author "someone <1+someone@users.noreply.example>" --last-number 50 --owner someone --name plain-app
+}
+publish "$unclean" "$pub/unclean" >/dev/null 2>&1 && fail "go-public copied a commit holding files that must not go"
+publish "$reviewed" "$pub/new" >/dev/null || fail "go-public did not copy the reviewed commit"
+new="$pub/new"
+grep -qF 'pull request 27p, after #3p and issues 4p and 5p. Not #999.' "$new/TASKS.md" || fail "go-public did not renumber TASKS.md"
+grep -qF 'plain-app/pull/12p.' "$new/HANDOFF.md" || fail "go-public did not renumber a pull request address"
+grep -qF 'color: #123;' "$new/style.css" && grep -qF 'PR #7p' "$new/style.css" || fail "go-public renumbered a color, or missed a comment"
+for file in TASKS.md HANDOFF.md; do
+  grep -q 'pull requests and issues of the$' "$new/$file" || fail "go-public left its note out of $file"
+done
+[ -x "$new/run.sh" ] || fail "go-public lost a file's execute bit"
+[ "$(git -C "$new" log --all --format='%an %ae %cn %ce')" = "someone 1+someone@users.noreply.example someone 1+someone@users.noreply.example" ] \
+  || fail "go-public's copy is not one commit by the author given"
+git clone --quiet --mirror "file://$new" "$pub/new.git"
+python3 "$gp" prove "$pub/src.git" "$pub/new.git" --commit "$reviewed" >/dev/null || fail "go-public refused a clean copy"
+git -C "$src" push --quiet "$pub/new.git" main:refs/heads/old 2>/dev/null
+python3 "$gp" prove "$pub/src.git" "$pub/new.git" --commit "$reviewed" >/dev/null 2>&1 && fail "go-public passed a copy holding old commits"
+echo "check: go-public finds everything planted, and its copy carries no history"
+
+# 9. This repository keeps its own TODO.md by the sweep it ships. This file is
 # excluded because the fixtures above are TODOs by design, and vendor/ because
 # its mirrors are upstream's.
 python3 .claude/afk/todo_sweep.py --exclude check.sh --exclude 'vendor/*' --check
