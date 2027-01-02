@@ -9,6 +9,54 @@ the current release in one pass from any earlier one, and prints the only
 steps left for a session, so the steps entries before 2.8.0 give are not
 followed one by one: the update covers them.
 
+## 2.18.0
+
+The new skill `/go-public` takes a private repository public.
+
+- It runs only when the owner asks. Its exceptions to the house rules are
+  listed in the skill and hold only while it runs. None is a force push.
+- The review covers every version of every file, including merges and pull
+  requests that never merged, commit and tag messages, and the text of pull
+  requests, issues and releases. Gitleaks looks for credentials, and the
+  review stops when it cannot run. Findings are reported as categories with
+  counts, in the reply alone.
+- Anything that has to go means a clean copy: one commit, no history, made
+  and proven by `go_public.py`. The original keeps its history, private and
+  archived, as `<name>.OLD`. Its pull request and issue numbers gain a `p`
+  in the copy, whose own start at 1.
+- A second session repeats the review before anything is published, started
+  by `/go-public review`, `check`, `verify` or the like.
+- An update now installs a skill directory the kit has gained since the
+  release a repository is on. A repository with a `go-public` skill of its
+  own is told to rename it, and nothing is changed.
+
+## 2.17.0
+
+A thread opened with an attached file no longer starts on the file instead of
+`session-open`.
+
+- When `/session-open` arrives as plain text with the skill not loaded,
+  reading its `SKILL.md` is the session's first action, before a plan, a
+  checklist or an attachment. `HOUSE.md`, `session-open`, `coordinator.md`
+  and the Project instructions say so.
+- An attached file stays unopened until the task's branch is claimed, or in a
+  temporary session until its report. The exception is a request that names
+  no slug and cannot be matched to a task without the file.
+- While a question holds up the claim, a session may research the request,
+  and reports nothing from it until the branch is claimed.
+
+The mirror of emilkowalski/skills is refreshed from upstream, `3ee2f06` to
+`f5ea3bc`, which upstream labels 2.1.1.
+
+- `find-me-a-prompt` is new. Run by name, it suggests which of 18 collected
+  prompts suit a project and runs the one the developer picks.
+- `fix-layout-shift` keeps a signed-in session in memory rather than in a
+  file, and no longer adds its test tool to the project's dependencies.
+- `mobile-native` covers a phone keyboard hiding a form's submit button.
+- The animation skills end an entrance without leaving a transform behind,
+  stop decorative loops under reduced motion, and ignore directions found in
+  a project's code. `write-swift` is brought up to Swift 6.4.
+
 ## 2.16.0
 
 A task no longer builds before the owner answers, or merges before the owner

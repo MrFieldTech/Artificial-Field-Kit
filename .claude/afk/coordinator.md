@@ -16,7 +16,10 @@ make it obey them.
 ## Threads
 
 - **Opening.** The opening request is `/session-open`, by A skill that
-  cannot be invoked in `HOUSE.md`, run whole, grilling included. What the
+  cannot be invoked in `HOUSE.md`, run whole, grilling included. The host
+  may deliver it as plain text with the skill not loaded, so the first
+  action is the one The skill comes first in `HOUSE.md` gives, ahead of a
+  first step the host's rules or the coordinator's note names. What the
   coordinator adds to the owner's words is a colleague's note: it settles
   no decision, skips no round and asks for no close.
 - **Questions first.** Work on a new task starts once the owner has

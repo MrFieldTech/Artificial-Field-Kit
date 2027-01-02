@@ -19,7 +19,9 @@ the rules this skill applies. Below, the owner, the authority file, the default
 branch and the integration branch are what Session Settings says they are.
 
 Every session works on the branch of one task, `task/<task-slug>`. Run these
-steps in order. Do not skip ahead to the work. The exceptions are
+steps in order. Do not skip ahead to the work, and leave any attached file
+unopened until step 5 claims the branch, by The skill comes first in
+`.claude/afk/HOUSE.md`. The exceptions are
 `/session-open temp`, which opens a temporary session by Temporary Session,
 `/session-open import`, which imports by Import, `/session-open
 backfill`, which writes a missing reference by Backfill, and `/session-open
@@ -209,7 +211,8 @@ A task slug is lowercase letters, digits and hyphens, no longer than the Task
 slug limit, unique among tasks, none of the Reserved slugs, never `temp`,
 `import`, `backfill` or `coord`, and of the form `import-<yymmddhhmmss>`,
 `backfill-<yymmddhhmmss>` or `coord-<yymmddhhmmss>` only when Import,
-Backfill or Coordinator Ledger opens it.
+Backfill or Coordinator Ledger opens it, and `go-public-<yymmddhhmmss>` only
+when `/go-public` does.
 
 A task branch the owner did not name or choose is never taken. A parked branch
 and one another session is working look the same, and two sessions on one task
