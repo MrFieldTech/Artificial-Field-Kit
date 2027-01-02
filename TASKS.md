@@ -66,7 +66,7 @@ HOLDING | GRM / MRFIELDTECH | 261231 174528
 **Slug:** `go-public-practice`
 **Status:** ACTIVE
 **Opened:** 2026-12-31
-**Grilled:** round 3 answered by GRM / MRFIELDTECH, 2027-01-01
+**Grilled:** round 4 answered by GRM / MRFIELDTECH, 2027-01-01
 
 **Why.** GRM / MRFIELDTECH, 2026-12-31, from a temporary session that asked
 what in AFK supports making a private repository public. AFK has pieces and
@@ -179,6 +179,24 @@ built.
     step it is on and never what was found. Its entry in `TASKS.md` is the
     one change made in the original.
 
+- GRM / MRFIELDTECH, 2027-01-01, round 4:
+  - AFK's notes are kept in the copy, with one line on top. A number that
+    belongs to the original gets a `p` for private, such as `27p`, so the
+    copy's own numbers start at 1 and match its pull requests.
+  - The newest version is built and released again on the copy.
+  - The run below is right, except where changes are made, which their note
+    in the same message reopened: round 5, question 1.
+  - The categories are right as listed in the run.
+  - The security audit skill is offered at each run, never run unasked.
+  - A tested script searches, counts, makes the copy and proves it holds no
+    old commit. The session judges.
+  - Proven on a made-up repository with planted secrets and names, all of
+    which it has to find, and then by the owner on one real repository.
+  - The second session starts on several words, because nobody should have
+    to remember one: `review`, `check`, `double-check`, `verify` or the like
+    after `/go-public`. `/go-public` alone, in a repository whose run is
+    waiting for its second review, offers that review.
+
 **Facts looked up, 2026-12-31,** from GitHub's documentation on repository
 visibility and on removing sensitive data:
 
@@ -211,12 +229,17 @@ visibility and on removing sensitive data:
   made from the original still points at the old address, and one push from
   it would put old commits in the public repository.
 
-**The run, as understood so far,** put to the owner in round 4:
+**The run, as understood so far,** agreed in round 4:
 
 1. The owner types `/go-public`. The session opens its task and asks for
    the private names to search for.
 2. It reviews today's files, the whole history, pull requests, issues,
    releases, and Actions logs, and reports categories with counts.
+   The categories: credentials; people, by name, email address or phone
+   number; clients and other projects, earlier names included; places, such
+   as street and IP addresses, servers and private links; who made it;
+   business details, such as prices, contracts and plans; and other
+   people's work whose license does not allow publishing.
 3. The owner rules on each category and replaces any plain credential.
 4. With nothing to remove, the repository is published in place, its logs
    and build files deleted first. Otherwise the session makes a private
@@ -234,48 +257,34 @@ visibility and on removing sensitive data:
 If something private turns up after that, the owner makes the repository
 private again at once and replaces any credential, and the run starts over.
 
-**Round 4, open questions.**
+**To check while building.** Whether a host that builds from the original,
+such as a static site's, follows the renamed original rather than the copy,
+and how each is pointed at the copy without the live site going down.
 
-1. Carried from round 3, where the owner answered a but was unsure: what
-   happens to AFK's notes in the copy, which cite old commits and pull
-   requests by number, when the copy's own numbers start again at 1?
-   a. They are kept, with one line on top saying that earlier numbers and
-      commits belong to the private original (recommended)
-   b. They keep only open tasks, decisions and open questions
-2. Carried the same way: the copy's Releases page starts empty. What goes
-   on it?
-   a. The newest version, built and released again (recommended)
-   b. Nothing, until the next version
-   c. Every old version
-3. Is the run above right?
-   a. Yes (recommended)
-   b. Yes, with changes the owner names
-   c. No, swap the names first and review afterwards
-4. Are these the categories? Credentials. People: names, email addresses,
-   phone numbers. Clients and other projects, earlier names included.
-   Places: street and IP addresses, servers, private links. Who made it.
-   Business details: prices, contracts, plans. Other people's work whose
-   license does not allow publishing.
-   a. Yes (recommended)
-   b. Yes, with more the owner names
-5. Does a run look for security holes in the code, which strangers could
-   then read?
-   a. It offers the security audit skill, and the owner decides, since a
-      full audit is long and costly (recommended)
-   b. Always
-   c. Never
-6. How much is a script?
-   a. Searching, counting, making the copy and proving it holds no old
-      commit are a script `check.sh` tests. Judging is the session's
-      (recommended)
-   b. Instructions only
-7. How is it proven before its release?
-   a. On a made-up repository with planted secrets and names, which it has
-      to find, every one. Then the owner runs it for real on one repository
-      (recommended)
-   b. On a real repository only
+**Round 5, open questions.**
 
-**Stopping point.** Round 4 of grilling is asked and waits on the owner.
+1. Round 3 said changes are made only in the copy. In round 4 the owner
+   said they should happen before the copy. Which stands?
+   a. Before: they are made in the original on the run's task branch and
+      merged, and the copy is taken from the result. What was removed is
+      still in the original's history (recommended)
+   b. Only in the copy, while it is private
+2. Which numbers get the `p`?
+   a. Pull request and issue numbers, in every file of the repository.
+      Commit codes stay as they are, covered by the line on top
+      (recommended)
+   b. The same, and commit codes too
+   c. Only in AFK's own files
+3. How does the run's task cross from the original to the copy?
+   a. The owner's yes to making the copy also closes the task in the
+      original and merges it into the default branch. The copy opens its own
+      task for the rest (recommended)
+   b. The owner asks for each of these on its own
+4. Is the understanding shared, so that building starts?
+   a. Yes, with the answers above (recommended)
+   b. Not yet, the owner names what is still unclear
+
+**Stopping point.** Round 5 of grilling is asked and waits on the owner.
 
 ### Fail The Check When A Task Block Disappears
 
