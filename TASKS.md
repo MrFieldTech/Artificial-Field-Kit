@@ -59,15 +59,139 @@ Then the detail block, as prose.
 
 ## Open Tasks
 
+### Fail The Check When A Task Block Disappears
+
+**Slug:** `task-block-guard`
+**Status:** TODO
+**Opened:** 2026-12-01
+
+**Why.** MrFieldTech, 2026-12-01, answering the retrospective of
+`close-state`: open a task for later. A script rewriting one block in
+`TASKS.md` cut from the first `**Decisions left open.**` in the file
+instead of the one in its own block and dropped three other tasks.
+`check.sh`'s task block format check passed, and the loss was caught only
+by hand.
+
+**Background.** The proposal: `check.sh` fails when a slug in the default
+branch's `TASKS.md` is missing from the working tree's.
+
+**Decisions left open.**
+
+1. What the check compares against: the default branch, the integration
+   branch, or the task branch's merge base.
+2. Whether it also runs in `afk.sh` for installed repositories, which
+   would make it a kit change and a release.
+
+**Stopping point.** Not started. First step: grill the open decisions.
+
+### Review The Mirrored Cybersecurity Skills
+
+**Slug:** `security-skill-review`
+**Status:** TODO
+**Opened:** 2026-11-11
+
+**Why.** MrFieldTech, 2026-11-11, in `vendored-skills`: the 818 skills
+mirrored from mukul975/Anthropic-Cybersecurity-Skills are not reviewed
+before mirroring; each is read when a repository first names it under
+Security skills, and all of them are to be reviewed eventually. Some hold
+offensive security procedures.
+
+**Decisions left open.**
+
+1. What a review checks for, and what it does with a skill that fails:
+   leave it out of the mirror, mark it, or warn a repository that names it.
+2. Where the results are recorded, so a later refresh knows which skills
+   changed since their review.
+
+**Stopping point.** Not started. Waits on `vendored-skills` merging. First
+step: grill the open decisions.
+
+### Build The Private Terms List
+
+**Slug:** `private-terms`
+**Status:** TODO
+**Opened:** 2026-11-11
+
+**Why.** MrFieldTech, 2026-11-11, at the close of `unique-name`: the
+`AFK_PRIVATE_TERMS` repository secret should be built out. Not urgent.
+Since `github-inquiry` removed CI, a repository secret has no reader, so the
+list has to reach sessions another way.
+
+**Background.** `check.sh` section 1 reads the `AFK_PRIVATE_TERMS`
+environment variable, or an untracked `.private-terms` file, as one extended
+regular expression matched case-sensitively by `grep -E`, and fails when it
+matches anything in the kit-owned files, `.claude/references/` or
+`.claude/imported/`. Without it the names part is skipped with a line in
+the log. MrFieldTech found on 2026-11-11 that the secret, then named
+`KIT_PRIVATE_TERMS`, never existed, so CI has never checked names. A
+session reads the same list from its environment to redact a reference at
+close, which needs it set as an environment variable as well, where it is
+stored in plain text.
+
+**Decisions left open.**
+
+1. Which terms go in: the names of MrFieldTech's other projects and
+   repositories, their domains and hosts, the names of clients and other
+   people. Not `MrFieldTech`, which this repository's references name as
+   the developer.
+2. Whether the list is set in the cloud environment, which is now the only
+   way a cloud session can check names or redact.
+3. Whether `check.sh` should fail, rather than skip, when the secret is empty, so
+   a missing list is never silent again.
+
+The first run of `check.sh` with the list may fail on a name already in the
+repository; fixing that is part of the task.
+
+**Stopping point.** Not started. First step: MrFieldTech writes the list;
+the session tests it against `bash check.sh` before it is saved.
+
+### Rebuild The Kit Around A Vendor-Neutral Layout
+
+**Slug:** `neutral-layout`
+**Status:** TODO
+**Opened:** 2026-11-13
+
+**Why.** MrFieldTech, 2026-11-13, in `vendor-neutral-update`: the kit is
+used only in Claude Code today, but MrFieldTech may move to another
+vendor's tool, and the repository is public. `vendor-neutral-update` made
+the `.claude/` layout reachable from any tool through an `AGENTS.md`
+pointer; this task would move the kit itself out of `.claude/`.
+
+**Background.** The trade-off, as given to MrFieldTech on 2026-11-13. For:
+no vendor's name in any path, a later move to another tool costs little,
+and tools that read `.agents/skills/` would list the skills as commands.
+Against: a breaking release and a migration for every installed
+repository, like 2.0.0's; Claude Code finds skills only in
+`.claude/skills/` as far as was checked, so each skill needs a copy there
+that can drift or a link that breaks on Windows and in the `MANIFEST`
+checksums; the shared conventions were still moving, with sources
+disagreeing on paths; and no other vendor's tool could be tested from a
+Claude Code session.
+
+**Decisions left open.**
+
+1. Whether to do it at all, decided when MrFieldTech picks another tool or
+   another user asks, and tested in that tool.
+2. The layout: which folder holds the kit and the skills, and how Claude
+   Code still finds them.
+3. How installed repositories migrate.
+
+**Stopping point.** Not started. First step: check each target tool's own
+documentation for where it reads instruction files and skills.
+
+## Closed Tasks
+
 ### Add A Self-Contained Practice For Making A Repository Public
 
+DROPPED | GRM / MRFIELDTECH | 270102 051043
 HOLDING | GRM / MRFIELDTECH | 261231 174528
 
 **Slug:** `go-public-practice`
-**Status:** ACTIVE
+**Status:** DONE
 **Opened:** 2026-12-31
 **Grilled:** round 5 answered by GRM / MRFIELDTECH, 2027-01-02
 **Close asked:** by GRM / MRFIELDTECH, 270102 051013
+**Closed:** 2027-01-02
 
 **Why.** GRM / MRFIELDTECH, 2026-12-31, from a temporary session that asked
 what in AFK supports making a private repository public. AFK has pieces and
@@ -288,130 +412,7 @@ paragraph and a slug form in `HOUSE.md`, the slug form in `session-open`, and
 **Left unproven.** No session has run the skill from start to finish. The
 owner's first real run is the proof agreed in round 4.
 
-**Stopping point.** Built, and `bash check.sh` passes in full. Ready to
-close, waiting on the owner.
-
-### Fail The Check When A Task Block Disappears
-
-**Slug:** `task-block-guard`
-**Status:** TODO
-**Opened:** 2026-12-01
-
-**Why.** MrFieldTech, 2026-12-01, answering the retrospective of
-`close-state`: open a task for later. A script rewriting one block in
-`TASKS.md` cut from the first `**Decisions left open.**` in the file
-instead of the one in its own block and dropped three other tasks.
-`check.sh`'s task block format check passed, and the loss was caught only
-by hand.
-
-**Background.** The proposal: `check.sh` fails when a slug in the default
-branch's `TASKS.md` is missing from the working tree's.
-
-**Decisions left open.**
-
-1. What the check compares against: the default branch, the integration
-   branch, or the task branch's merge base.
-2. Whether it also runs in `afk.sh` for installed repositories, which
-   would make it a kit change and a release.
-
-**Stopping point.** Not started. First step: grill the open decisions.
-
-### Review The Mirrored Cybersecurity Skills
-
-**Slug:** `security-skill-review`
-**Status:** TODO
-**Opened:** 2026-11-11
-
-**Why.** MrFieldTech, 2026-11-11, in `vendored-skills`: the 818 skills
-mirrored from mukul975/Anthropic-Cybersecurity-Skills are not reviewed
-before mirroring; each is read when a repository first names it under
-Security skills, and all of them are to be reviewed eventually. Some hold
-offensive security procedures.
-
-**Decisions left open.**
-
-1. What a review checks for, and what it does with a skill that fails:
-   leave it out of the mirror, mark it, or warn a repository that names it.
-2. Where the results are recorded, so a later refresh knows which skills
-   changed since their review.
-
-**Stopping point.** Not started. Waits on `vendored-skills` merging. First
-step: grill the open decisions.
-
-### Build The Private Terms List
-
-**Slug:** `private-terms`
-**Status:** TODO
-**Opened:** 2026-11-11
-
-**Why.** MrFieldTech, 2026-11-11, at the close of `unique-name`: the
-`AFK_PRIVATE_TERMS` repository secret should be built out. Not urgent.
-Since `github-inquiry` removed CI, a repository secret has no reader, so the
-list has to reach sessions another way.
-
-**Background.** `check.sh` section 1 reads the `AFK_PRIVATE_TERMS`
-environment variable, or an untracked `.private-terms` file, as one extended
-regular expression matched case-sensitively by `grep -E`, and fails when it
-matches anything in the kit-owned files, `.claude/references/` or
-`.claude/imported/`. Without it the names part is skipped with a line in
-the log. MrFieldTech found on 2026-11-11 that the secret, then named
-`KIT_PRIVATE_TERMS`, never existed, so CI has never checked names. A
-session reads the same list from its environment to redact a reference at
-close, which needs it set as an environment variable as well, where it is
-stored in plain text.
-
-**Decisions left open.**
-
-1. Which terms go in: the names of MrFieldTech's other projects and
-   repositories, their domains and hosts, the names of clients and other
-   people. Not `MrFieldTech`, which this repository's references name as
-   the developer.
-2. Whether the list is set in the cloud environment, which is now the only
-   way a cloud session can check names or redact.
-3. Whether `check.sh` should fail, rather than skip, when the secret is empty, so
-   a missing list is never silent again.
-
-The first run of `check.sh` with the list may fail on a name already in the
-repository; fixing that is part of the task.
-
-**Stopping point.** Not started. First step: MrFieldTech writes the list;
-the session tests it against `bash check.sh` before it is saved.
-
-### Rebuild The Kit Around A Vendor-Neutral Layout
-
-**Slug:** `neutral-layout`
-**Status:** TODO
-**Opened:** 2026-11-13
-
-**Why.** MrFieldTech, 2026-11-13, in `vendor-neutral-update`: the kit is
-used only in Claude Code today, but MrFieldTech may move to another
-vendor's tool, and the repository is public. `vendor-neutral-update` made
-the `.claude/` layout reachable from any tool through an `AGENTS.md`
-pointer; this task would move the kit itself out of `.claude/`.
-
-**Background.** The trade-off, as given to MrFieldTech on 2026-11-13. For:
-no vendor's name in any path, a later move to another tool costs little,
-and tools that read `.agents/skills/` would list the skills as commands.
-Against: a breaking release and a migration for every installed
-repository, like 2.0.0's; Claude Code finds skills only in
-`.claude/skills/` as far as was checked, so each skill needs a copy there
-that can drift or a link that breaks on Windows and in the `MANIFEST`
-checksums; the shared conventions were still moving, with sources
-disagreeing on paths; and no other vendor's tool could be tested from a
-Claude Code session.
-
-**Decisions left open.**
-
-1. Whether to do it at all, decided when MrFieldTech picks another tool or
-   another user asks, and tested in that tool.
-2. The layout: which folder holds the kit and the skills, and how Claude
-   Code still finds them.
-3. How installed repositories migrate.
-
-**Stopping point.** Not started. First step: check each target tool's own
-documentation for where it reads instruction files and skills.
-
-## Closed Tasks
+**Closed, 2027-01-02,** with `bash check.sh` passing in full.
 
 ### Keep Threads With Attachments On Session Open
 
